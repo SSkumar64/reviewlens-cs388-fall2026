@@ -65,3 +65,9 @@ Shiva drafts data, evaluation, simulation, and statistical limitations. Ashok dr
 ## Shiva implementation checkpoint — November 27
 
 A01 is implemented and verified on the full dataset. A02 candidate manifests are generated and leakage checks pass; Ashok review remains before final freeze. A03/A04 utilities and command interfaces are implemented and tested, and 7,000 shared simulation batches are prepared. Real-model evaluation, E3 outcomes, and A05 result figures await Ashok’s predictions. See [the handoff](SHIVA_HANDOFF.md) and aggregate reports.
+
+## Combined implementation checkpoint — November 27
+
+Ashok B01–B05 are implemented and verified under the user’s authorization to execute both roles. All 44 model/fold runs, full evaluation, and all 7,000 simulation groups completed. Shiva’s A03–A05 real-output evaluations and figures now exist. The local demo and saved-artifact parity checks pass; the final suite has 33 checks. See [Ashok handoff](ASHOK_HANDOFF.md) and [measured results](MEASURED_RESULTS.md).
+
+X01 model evidence and X09 batch/group display/export are implemented. J01 independent human coding remains open (100-case private pack prepared). J02–J05 report, video, and submission remain. Automated execution/review does not imply a personal human signoff.

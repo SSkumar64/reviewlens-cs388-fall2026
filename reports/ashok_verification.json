@@ -1,0 +1,10 @@
+{
+  "all_candidates_converged": true,
+  "broken_local_links": 0,
+  "correctness_tests": 33,
+  "model_fold_artifact_pairs_verified": 44,
+  "private_rows_models_and_caches_excluded": true,
+  "public_files_reviewed": 126,
+  "single_recipe_for_all_runs": true,
+  "status": "passed"
+}

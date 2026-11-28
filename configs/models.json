@@ -1,0 +1,28 @@
+{
+  "settings_version": "1.0",
+  "seed": 42,
+  "solver": "liblinear",
+  "max_iter": 2000,
+  "tfidf": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_features": 100000,
+    "sublinear_tf": true,
+    "lowercase": true,
+    "stop_words": null
+  },
+  "embedding": {
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "max_sequence_length": 256,
+    "normalize_embeddings": true,
+    "dimension": 384,
+    "batch_size": 64,
+    "torch_threads": 6,
+    "device": "cpu"
+  },
+  "classifier_threads": 6
+}

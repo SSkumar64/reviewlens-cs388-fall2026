@@ -1,3 +1,3 @@
 # Research implementation
 
-reviewlens now implements Shiva’s data, family audit, manifests, metrics, prediction validation, simulation, and plotting utilities. Model/encoder/training/demo modules remain Ashok’s tasks. See ../docs/SHIVA_HANDOFF.md for installation and exact commands.
+reviewlens includes audited data/manifests, evaluation, simulation, frozen embeddings, four model wrappers, resumable training, measured-result synthesis, and a local Streamlit demo. See ../docs/ASHOK_HANDOFF.md for exact setup and commands.

@@ -38,3 +38,6 @@ Thumbs.db
 *.egg-info/
 build/
 dist/
+
+# Local Streamlit credentials
+.streamlit/secrets.toml

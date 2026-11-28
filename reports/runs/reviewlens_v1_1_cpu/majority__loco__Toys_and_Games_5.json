@@ -1,0 +1,59 @@
+{
+  "artifact_sha256": "3f66b44c2693dc376c651ef79c20ac861e54af17898424548213b50e3c79c4d2",
+  "candidates": [
+    {
+      "C": null,
+      "converged": true,
+      "fit_seconds": 0.0035930000012740493,
+      "validation_metrics": {
+        "accuracy": 0.5001820167455406,
+        "auprc": 0.4998179832544594,
+        "auroc": 0.5,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.4998179832544594,
+        "f1_cg": 0.0,
+        "fn": 2746,
+        "fp": 0,
+        "macro_f1": 0.33341421984955105,
+        "n": 5494,
+        "n_cg": 2746,
+        "n_or": 2748,
+        "precision_cg": null,
+        "recall_cg": 0.0,
+        "threshold": 0.5,
+        "tn": 2748,
+        "tp": 0,
+        "undefined_policy": "null for undefined ratios/ranking; fixed two-label macro-F1 uses zero for undefined class F1"
+      }
+    }
+  ],
+  "counts": {
+    "source_control_test": 5492,
+    "target_test": 3787,
+    "train": 25632,
+    "validation": 5494
+  },
+  "embedding_encoding_cost": "Shared frozen-cache construction recorded separately; not included in cached fold timings.",
+  "feature_count": 0,
+  "fold_id": "loco__Toys_and_Games_5",
+  "inference_seconds_by_role": {
+    "source_control_test": 5.4500007536262274e-05,
+    "target_test": 3.749999450519681e-05,
+    "validation": 8.800008799880743e-06
+  },
+  "model_id": "majority",
+  "prediction_sha256": "798722ebcc4b2e3bcbeb97c7cedf3537de67e637ee63643a6667cc7696a6e74d",
+  "preprocessing_seconds": 2.5099958293139935e-05,
+  "protocol_version": "1.1",
+  "recipe_hash": "b012c804ba5ecf5e347f67988cc14337e9b67806501f4988e35e3a9b2e29ebae",
+  "rss_note": "Point samples during the run; not a continuously measured peak.",
+  "run_id": "reviewlens_v1_1_cpu",
+  "sampled_process_rss_max_mib": 367.125,
+  "selected_C": null,
+  "test_metrics_used_for_selection": false,
+  "threshold_selection": {
+    "selected_on": "majority_control_retain_all",
+    "threshold": 1.01
+  },
+  "total_fold_seconds": 0.10860829998273402
+}

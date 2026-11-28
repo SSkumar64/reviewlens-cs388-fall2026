@@ -22,7 +22,7 @@ MarkItDown extracts supporting documents. Parse review CSVs as structured tables
 
 ## Current implementation boundary
 
-Implemented: download/profiling/document conversion, family-aware data preparation, candidate manifests, evaluation/threshold/bootstrap utilities, simulation preparation/controls, and preparation plots. Model training and the application remain Ashok’s implementation. The handoff records tested command contracts.
+Implemented: download/profiling/document conversion, family-aware data preparation, candidate manifests, evaluation/threshold/bootstrap utilities, simulation preparation/controls, and preparation plots. Ashok’s models, pinned embeddings, training CLI, and local demo are now implemented as well. The handoff records tested command contracts.
 
 | Module | Owner | Responsibility |
 |---|---|---|
@@ -80,7 +80,7 @@ Output:
 
 ## Planned commands
 
-Preparation, evaluation, simulation, and plot commands are implemented; train/demo commands remain future targets. See SHIVA_HANDOFF.md for complete runnable commands:
+Preparation, evaluation, simulation, plots, training, embeddings, and the demo are implemented. See SHIVA_HANDOFF.md for complete runnable commands:
 
 ```text
 python -m reviewlens.prepare --config configs/protocol.json

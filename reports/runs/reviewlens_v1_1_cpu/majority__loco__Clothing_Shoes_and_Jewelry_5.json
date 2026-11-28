@@ -1,0 +1,59 @@
+{
+  "artifact_sha256": "5a43a06198d38f8f61cc3121bd7d2dd659724fdf46ee2803a69f47a5f18726b8",
+  "candidates": [
+    {
+      "C": null,
+      "converged": true,
+      "fit_seconds": 0.014369699987582862,
+      "validation_metrics": {
+        "accuracy": 0.5001822821728035,
+        "auprc": 0.4998177178271965,
+        "auroc": 0.5,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.4998177178271965,
+        "f1_cg": 0.0,
+        "fn": 2742,
+        "fp": 0,
+        "macro_f1": 0.3334143377885784,
+        "n": 5486,
+        "n_cg": 2742,
+        "n_or": 2744,
+        "precision_cg": null,
+        "recall_cg": 0.0,
+        "threshold": 0.5,
+        "tn": 2744,
+        "tp": 0,
+        "undefined_policy": "null for undefined ratios/ranking; fixed two-label macro-F1 uses zero for undefined class F1"
+      }
+    }
+  ],
+  "counts": {
+    "source_control_test": 5482,
+    "target_test": 3845,
+    "train": 25592,
+    "validation": 5486
+  },
+  "embedding_encoding_cost": "Shared frozen-cache construction recorded separately; not included in cached fold timings.",
+  "feature_count": 0,
+  "fold_id": "loco__Clothing_Shoes_and_Jewelry_5",
+  "inference_seconds_by_role": {
+    "source_control_test": 8.38999985717237e-05,
+    "target_test": 5.370000144466758e-05,
+    "validation": 3.2999669201672077e-06
+  },
+  "model_id": "majority",
+  "prediction_sha256": "0d8683a4fd96a96268875e6e41e7edcc73e9ec468e598b4c6410615aee4d65d4",
+  "preprocessing_seconds": 2.659996971487999e-05,
+  "protocol_version": "1.1",
+  "recipe_hash": "b012c804ba5ecf5e347f67988cc14337e9b67806501f4988e35e3a9b2e29ebae",
+  "rss_note": "Point samples during the run; not a continuously measured peak.",
+  "run_id": "reviewlens_v1_1_cpu",
+  "sampled_process_rss_max_mib": 334.86328125,
+  "selected_C": null,
+  "test_metrics_used_for_selection": false,
+  "threshold_selection": {
+    "selected_on": "majority_control_retain_all",
+    "threshold": 1.01
+  },
+  "total_fold_seconds": 0.11437969998223707
+}

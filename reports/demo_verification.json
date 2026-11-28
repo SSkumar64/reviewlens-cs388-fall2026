@@ -1,0 +1,19 @@
+{
+  "health_endpoint": "200 ok",
+  "original_average_check": 3.0,
+  "real_model_app_smoke": "two supplied reviews scored with the real saved default artifact",
+  "saved_model_checks": [
+    {
+      "model_id": "tfidf_logreg",
+      "passed": true,
+      "saved_prediction_parity_max_abs_difference": 0.0
+    },
+    {
+      "model_id": "minilm_logreg",
+      "passed": true,
+      "saved_prediction_parity_max_abs_difference": 4.220611649896622e-07
+    }
+  ],
+  "scope": "Scoring parity and application mechanics; the two smoke inputs are not a correctness benchmark.",
+  "status": "passed"
+}

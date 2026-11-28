@@ -1,0 +1,41 @@
+{
+  "ci_high": -0.1386109046778473,
+  "ci_low": -0.1482737332499279,
+  "confidence": 0.95,
+  "difference": "B minus A",
+  "estimate": -0.14343608449656964,
+  "family_units": 40314,
+  "macro_category": true,
+  "metric": "f1_cg",
+  "provenance": {
+    "bootstrap_replicates": 1000,
+    "prediction_files": {
+      "minilm_logreg__loco__Books_5.csv": "97aa0c07b2459c55274c68e202b9d3a1de9801dba71721fe1fb8288d119cde49",
+      "minilm_logreg__loco__Clothing_Shoes_and_Jewelry_5.csv": "efa2c6726b7791c91e727aaadb4a039338fd15c11f2fde86085d2e1c3d9917e9",
+      "minilm_logreg__loco__Electronics_5.csv": "c0eacd4ccb029216a484adf7b84ff42e01dd23d9d280e4818088d1dc51a87d5e",
+      "minilm_logreg__loco__Home_and_Kitchen_5.csv": "bea019abd8b1420dd062d9ee841f58a2a1275c540049b605e353999838aa7241",
+      "minilm_logreg__loco__Kindle_Store_5.csv": "e8823d1bf26b02f6b6983ca026fa459eda35526354f770584e36211652f91c0e",
+      "minilm_logreg__loco__Movies_and_TV_5.csv": "671d0a0d82542c0d0c9ea4c0c2f48fe4ec1467ce3d69d870c22a7cff078d63ce",
+      "minilm_logreg__loco__Pet_Supplies_5.csv": "475514df45af75ae69fdbe02317566c418cce487fad4f4d58f62016610fc9a9d",
+      "minilm_logreg__loco__Sports_and_Outdoors_5.csv": "79a09072550efede65b27fbe6d7cfe608d0d30c6624d28b50033a2b11046e24a",
+      "minilm_logreg__loco__Tools_and_Home_Improvement_5.csv": "65a8006c576e6520e34ff716506139a1fc38111e4ab3b44f2d65ae2ca93d34b5",
+      "minilm_logreg__loco__Toys_and_Games_5.csv": "24183e26de3294291ba65cd0bd1ce579908c37f002599bcf19032644d56fbbc5",
+      "tfidf_logreg__loco__Books_5.csv": "5da91d0a2ae3743dacd4d1cff38e94357748812f32bfd27bb5c3cca20e0026fe",
+      "tfidf_logreg__loco__Clothing_Shoes_and_Jewelry_5.csv": "a6fffd95fcb4b8583d791f9fd0430af7afb2027a41b9007a6636118ef61ffbe8",
+      "tfidf_logreg__loco__Electronics_5.csv": "d23b1cd1b0cd8d3335968f64d136be991a35455fca825e4c5566b286bf25ffe9",
+      "tfidf_logreg__loco__Home_and_Kitchen_5.csv": "3f89eeee3cd4a05419a2fbf270176dc05902fc11cd03bd2d0fc0148f27f9fdc7",
+      "tfidf_logreg__loco__Kindle_Store_5.csv": "df0f88416770f6a5d8696a88f5b27b8ed294b7be4ee0a8463ace544af6bfc40f",
+      "tfidf_logreg__loco__Movies_and_TV_5.csv": "681783585218fcea12bdfd07e7bc822fbb19fddbffac0e6b32ff7864858cf15c",
+      "tfidf_logreg__loco__Pet_Supplies_5.csv": "1871071daa7c89a33d4eb3fc4b47d216cce44b476fe1f0b0a92a87d1924478af",
+      "tfidf_logreg__loco__Sports_and_Outdoors_5.csv": "3b8e2cca44be7e02e85f6ce6091fdfe9814de1fd1fb531f2cd770b0755bb46ba",
+      "tfidf_logreg__loco__Tools_and_Home_Improvement_5.csv": "f3482298db669d99ada9448e8d222784a49f4932e76ead386e2a5ad58d747f52",
+      "tfidf_logreg__loco__Toys_and_Games_5.csv": "b8ad3ca8622f803c40c0aba27f043078fde0aab483cb33bc98ed49709caa97d1"
+    },
+    "prepared_rows_sha256": "17f560068d62870180501a0ab49af12c5a94c974836dfbf37780761e4c546b24",
+    "seed": 42
+  },
+  "replicates": 1000,
+  "scope": "paired family resampling within fixed category/label-signature strata",
+  "seed": 42,
+  "valid_replicates": 1000
+}
