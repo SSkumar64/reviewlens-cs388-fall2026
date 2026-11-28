@@ -1,0 +1,76 @@
+{
+  "stage": "preparation_only",
+  "markitdown_version": "0.1.9",
+  "requested_dependency_group": "all",
+  "python_version": "3.14.4",
+  "format_checks": [
+    {
+      "format": ".pdf",
+      "passed": true,
+      "characters": 24000,
+      "method": "provided handout converted with MarkItDown; critical markers checked"
+    },
+    {
+      "format": ".csv",
+      "passed": true,
+      "characters": 55
+    },
+    {
+      "format": ".docx",
+      "passed": true,
+      "characters": 16
+    },
+    {
+      "format": ".html",
+      "passed": true,
+      "characters": 40
+    },
+    {
+      "format": ".json",
+      "passed": true,
+      "characters": 29
+    },
+    {
+      "format": ".pptx",
+      "passed": true,
+      "characters": 43
+    },
+    {
+      "format": ".txt",
+      "passed": true,
+      "characters": 16
+    },
+    {
+      "format": ".xlsx",
+      "passed": true,
+      "characters": 47
+    },
+    {
+      "format": ".xml",
+      "passed": true,
+      "characters": 44
+    },
+    {
+      "format": ".zip",
+      "passed": true,
+      "characters": 120
+    }
+  ],
+  "external_tools": {
+    "ffmpeg": false,
+    "exiftool": false
+  },
+  "not_exercised": [
+    ".xls",
+    ".epub",
+    ".msg",
+    "image metadata/LLM descriptions",
+    "audio transcription",
+    "YouTube transcripts",
+    "Azure services",
+    "third-party plugins/OCR",
+    "MCP integration"
+  ],
+  "service_credentials_configured_by_setup": false,
+  "models_trained": false
+}

@@ -1,0 +1,4 @@
+# All upstream MarkItDown extras, plus the locally verified XML compatibility set.
+markitdown[all]==0.1.9
+beautifulsoup4==4.13.5
+lxml==6.0.2

@@ -1,0 +1,66 @@
+{
+  "source_url": "https://osf.io/download/3vds7/",
+  "source_file": "fake_reviews_dataset.csv",
+  "sha256": "ea03422988824bc917b5f7217e3867e27b597c647d5261adfae73cd7a85e1e1a",
+  "columns": [
+    "category",
+    "rating",
+    "label",
+    "text_"
+  ],
+  "raw_rows": 40432,
+  "labels": {
+    "CG": 20216,
+    "OR": 20216
+  },
+  "categories": {
+    "Books_5": 4370,
+    "Clothing_Shoes_and_Jewelry_5": 3848,
+    "Electronics_5": 3988,
+    "Home_and_Kitchen_5": 4056,
+    "Kindle_Store_5": 4730,
+    "Movies_and_TV_5": 3588,
+    "Pet_Supplies_5": 4254,
+    "Sports_and_Outdoors_5": 3946,
+    "Tools_and_Home_Improvement_5": 3858,
+    "Toys_and_Games_5": 3794
+  },
+  "ratings": {
+    "1": 2155,
+    "2": 1967,
+    "3": 3786,
+    "4": 7965,
+    "5": 24559
+  },
+  "rating_by_label": {
+    "1": {
+      "CG": 1063,
+      "OR": 1092
+    },
+    "2": {
+      "CG": 962,
+      "OR": 1005
+    },
+    "3": {
+      "CG": 1952,
+      "OR": 1834
+    },
+    "4": {
+      "CG": 3920,
+      "OR": 4045
+    },
+    "5": {
+      "CG": 12319,
+      "OR": 12240
+    }
+  },
+  "missing_text": 0,
+  "exact_duplicate_text_rows": 20,
+  "normalized_duplicate_text_rows": 27,
+  "normalized_unique_rows": 40405,
+  "conflicting_normalized_text_labels": 0,
+  "normalized_texts_with_multiple_category_or_rating_values": 9,
+  "normalization": "Unicode casefold, strip, collapse whitespace",
+  "contains_product_ids": false,
+  "interpretation": "Dataset facts only. OR/CG are source labels; no model performance has been measured."
+}

@@ -1,0 +1,10 @@
+# Proposed ML environment; resolve and lock when implementation starts.
+# The planning/preparation stage has not installed or tested these dependencies.
+numpy
+pandas
+scikit-learn
+scipy
+sentence-transformers
+matplotlib
+joblib
+streamlit

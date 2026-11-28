@@ -1,0 +1,35 @@
+# Local environments, caches, credentials
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Course materials and downloaded datasets stay local, including existing files.
+/*.pdf
+/*.zip
+/Formatting_Instructions_For_NeurIPS_2026*/
+/tmp/
+/materials/
+/docs/source/*
+!/docs/source/README.md
+/data/raw/*
+!/data/raw/README.md
+/data/processed/*
+!/data/processed/README.md
+
+# Model artifacts, prediction rows, review excerpts, and large run outputs
+/models/
+/outputs/
+/artifacts/
+/reports/private/
+/report/build/
+*.joblib
+*.npy
+*.npz
+*.parquet
+*.log
