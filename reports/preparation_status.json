@@ -72,5 +72,17 @@
     "MCP integration"
   ],
   "service_credentials_configured_by_setup": false,
-  "models_trained": false
+  "models_trained": false,
+  "repository": {
+    "url": "https://github.com/SSkumar64/reviewlens-cs388-fall2026",
+    "visibility": "PUBLIC",
+    "default_branch": "main"
+  },
+  "quality_checks": {
+    "public_files_reviewed": 30,
+    "broken_local_document_links": 0,
+    "invalid_data_cases_rejected": 3,
+    "dependency_consistency": "51 packages compatible",
+    "dataset_audit_reconciled": true
+  }
 }

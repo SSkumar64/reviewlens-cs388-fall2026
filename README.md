@@ -8,7 +8,7 @@ ReviewLens studies whether NLP detectors distinguish original Amazon reviews fro
 
 ## Start here with your teammate
 
-1. Read the [project plan](docs/PROJECT_PLAN.md) together and claim **Shiva (data/evaluation)** and **Ashok (models/demo)** in the [task board](docs/TASKS.md).
+1. Read the [project plan](docs/PROJECT_PLAN.md) together. The [task board](docs/TASKS.md) assigns **Shiva to data/evaluation** and **Ashok to models/demo**.
 2. Agree on the [experiment protocol](docs/EXPERIMENT_PROTOCOL.md) before training or examining test outcomes.
 3. Follow the [timeline](docs/TIMELINE.md), [technical interfaces](docs/TECHNICAL_APPROACH.md), and [collaboration workflow](CONTRIBUTING.md).
 4. Check the [course requirements](docs/COURSE_REQUIREMENTS.md) and [report/video plan](docs/REPORT_AND_VIDEO.md).

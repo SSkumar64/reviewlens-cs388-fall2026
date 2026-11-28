@@ -9,7 +9,7 @@ Status: [x] verified complete; [ ] future work. Dates are 2026, America/Chicago.
 - [x] P01: Verify official dataset access, checksum, schema, counts, and duplicates.
 - [x] P02: Write protocol, shared interfaces, schedule, and rubric checklist.
 - [x] P03: Verify MarkItDown conversion and dependency lock; save conversion manifest.
-- [ ] P04: Validate helper scripts/documentation and publish the public repository.
+- [x] P04: Validate helper scripts/documentation and publish the public repository.
 
 ## Core assignments
 
