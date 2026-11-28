@@ -61,3 +61,7 @@ Begin extensions only after their gate. Scope priority is documented in PROJECT_
 ## Report ownership
 
 Shiva drafts data, evaluation, simulation, and statistical limitations. Ashok drafts models, architecture, runtime, and demo. Both write introduction, related work, synthesis, and conclusion; both review all sections. Contributions should be comparable and documented.
+
+## Shiva implementation checkpoint — November 27
+
+A01 is implemented and verified on the full dataset. A02 candidate manifests are generated and leakage checks pass; Ashok review remains before final freeze. A03/A04 utilities and command interfaces are implemented and tested, and 7,000 shared simulation batches are prepared. Real-model evaluation, E3 outcomes, and A05 result figures await Ashok’s predictions. See [the handoff](SHIVA_HANDOFF.md) and aggregate reports.

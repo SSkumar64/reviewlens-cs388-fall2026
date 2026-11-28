@@ -1,0 +1,25 @@
+{
+  "checkpoint": "2026-11-27",
+  "owner": "Shiva",
+  "branch": "shiva/data-evaluation",
+  "protocol_version": "1.1",
+  "model_results_available": false,
+  "tasks": {
+    "A01": "implemented_verified_full_data",
+    "A02": "candidate_manifests_reproduced_awaiting_Ashok_review",
+    "A03": "implemented_verified_synthetic_fixtures_waiting_real_predictions",
+    "A04": "implemented_7000_batches_prepared_waiting_real_predictions",
+    "A05": "preparation_figure_done_model_result_figures_pending"
+  },
+  "verification": {
+    "correctness_tests": 21,
+    "processed_artifacts_reproduced": 15,
+    "clean_reviews": 40405,
+    "manifests": 11,
+    "similarity_edges": 105,
+    "non_singleton_families": 74,
+    "family_rows": 165,
+    "simulation_batches": 7000,
+    "working_model_performance_claims": 0
+  }
+}

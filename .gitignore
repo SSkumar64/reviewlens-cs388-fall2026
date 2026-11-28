@@ -33,3 +33,8 @@ Thumbs.db
 *.npz
 *.parquet
 *.log
+
+# Package/build metadata
+*.egg-info/
+build/
+dist/

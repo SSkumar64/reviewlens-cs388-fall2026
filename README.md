@@ -4,7 +4,7 @@
 
 ReviewLens studies whether NLP detectors distinguish original Amazon reviews from generated reviews across product categories, and whether filtering reduces rating distortion without disproportionately excluding original negative reviews.
 
-**Current stage:** detailed research plan and runnable preparation utilities. Model training, experiments, application, report, and video are planned work. No model performance results have been produced.
+**Current stage:** Shiva’s audited data pipeline, candidate split manifests, metrics, simulation utilities, and correctness tests are implemented. Ashok’s model training and application remain planned work. No benchmark model performance results have been produced. See the [implementation handoff](docs/SHIVA_HANDOFF.md).
 
 ## Start here with your teammate
 
@@ -46,7 +46,7 @@ On macOS/Linux, use `.venv/bin/python` instead of `.venv\Scripts\python.exe`.
 
 `requirements-tools.txt` requests **all MarkItDown format extras**. Service-backed capabilities require their own credentials or runtime tools; installing extras does not activate paid services. See the [capability matrix](docs/MARKITDOWN.md). `requirements-tools-lock.txt` captures the exact locally installed preparation environment.
 
-Future ML dependencies are listed separately in `requirements-ml.in`; installation and model execution belong to the task board. They have not been validated by the preparation work.
+Shiva’s verified evaluation dependencies are pinned in `requirements-eval.txt`. Encoder/demo dependencies remain proposed in `requirements-ml.in`; their setup and model execution belong to Ashok’s tasks.
 
 ## Microsoft MarkItDown
 
@@ -80,3 +80,15 @@ The script accepts a local format supported by the installed MarkItDown package.
 **Friday, December 4, 2026, 11:59 p.m. America/Chicago:** one Canvas ZIP with code and a 6–8-page NeurIPS 2026 report PDF, excluding references. Include the unlisted 5–6-minute YouTube video link near the top of the PDF. One teammate submits after both join the appropriate FP-Team group. The ZIP excludes datasets and video files.
 
 This public repository contains original planning documents, helper scripts, and aggregate metadata. It does not redistribute the course PDFs, downloaded review texts, model caches, or credentials.
+
+## Run Shiva’s implementation
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r requirements-eval.txt
+.venv\Scripts\python.exe -m pip install --no-deps --editable .
+.venv\Scripts\python.exe -m reviewlens.prepare --config configs/protocol.json
+.venv\Scripts\python.exe -m reviewlens.simulate --prepare-batches
+.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+The data download command above is required first. Candidate manifests await Ashok’s review; the [handoff](docs/SHIVA_HANDOFF.md) describes exact prediction fields and the next commands. Tests use synthetic fixtures and do not create model-performance reports.

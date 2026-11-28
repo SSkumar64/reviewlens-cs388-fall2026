@@ -1,6 +1,6 @@
-# Experiment protocol v1.0
+# Experiment protocol v1.1
 
-Status: planned, not executed. Both teammates review and freeze this protocol before final evaluation. Constants live in [protocol.json](../configs/protocol.json).
+Status: preparation implemented; candidate manifests await Ashok review before final freeze. No model performance evaluation has run. Constants live in [protocol.json](../configs/protocol.json).
 
 ## Labels and questions
 
@@ -108,3 +108,9 @@ Textual patterns are observed associations, not proof of model reasoning. Store 
 Formatting/typo tests, character-feature ablations, calibration, newer generators, and new industries are extensions with separate acceptance criteria. Do not delay the December 2 draft.
 
 Save predictions, metrics, threshold decisions, batch IDs, seeds, source/config/model revisions, and run manifests. A teammate reproduces a small run before packaging. No model results currently exist.
+
+## Implemented near-duplicate rule and artifact provenance
+
+Before inspecting model test scores, v1.1 registers word-trigram set Jaccard >=0.85 for reviews with at least ten word tokens, exact nonempty token sequences for shorter reviews, connected-component families, and source quarantine for a family intersecting a held-out category. The global-frequency prefix index is only candidate retrieval; every retained edge receives an exact Jaccard check. Under the shared global shingle order, a qualifying pair’s first common shingle lies in both prefixes of length n-ceil(t*n)+1. The length filter retains pairs with smaller cardinality >=ceil(t*larger cardinality). Tests compare indexed results against exhaustive pair checking. Semantic paraphrases are outside this rule.
+
+Family assignment is deterministic; stratified family allocation minimizes incremental squared deviation from category/label role targets. All processed rows and manifests are hashed, and the evaluator/simulator verify these hashes before accepting predictions. Row contracts add family_id and n_words; run_id groups the same experimental run across folds.

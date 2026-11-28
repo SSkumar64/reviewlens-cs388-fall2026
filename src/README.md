@@ -1,3 +1,3 @@
-# Planned research implementation
+# Research implementation
 
-Modules and ownership are specified in ../docs/TECHNICAL_APPROACH.md and ../docs/TASKS.md. No models or application are implemented at this stage. Add reviewlens modules here and update installation instructions when runnable.
+reviewlens now implements Shiva’s data, family audit, manifests, metrics, prediction validation, simulation, and plotting utilities. Model/encoder/training/demo modules remain Ashok’s tasks. See ../docs/SHIVA_HANDOFF.md for installation and exact commands.

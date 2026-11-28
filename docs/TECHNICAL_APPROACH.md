@@ -22,9 +22,9 @@ MarkItDown extracts supporting documents. Parse review CSVs as structured tables
 
 ## Current implementation boundary
 
-Implemented preparation: dataset download/checksum, profiling, local-document conversion, and planning/configuration files. Model/evaluation/application modules below are **planned contracts**, not implemented functionality.
+Implemented: download/profiling/document conversion, family-aware data preparation, candidate manifests, evaluation/threshold/bootstrap utilities, simulation preparation/controls, and preparation plots. Model training and the application remain Ashok’s implementation. The handoff records tested command contracts.
 
-| Planned module | Owner | Responsibility |
+| Module | Owner | Responsibility |
 |---|---|---|
 | src/reviewlens/data.py | Shiva | Validation, normalized identity, deduplication |
 | src/reviewlens/splits.py | Shiva | Split manifests and overlap checks |
@@ -39,13 +39,13 @@ Implemented preparation: dataset download/checksum, profiling, local-document co
 
 ## Row contract v1
 
-Processed fields: row_id (full SHA-256 of normalized text), text (original), category, rating (integer 1–5), label (OR/CG), y (0/1), raw_row_number.
+Processed fields: row_id (full SHA-256 of normalized text), text (original), category, rating (integer 1–5), label (OR/CG), y (0/1), raw_row_number, family_id, n_words.
 
 Shiva owns this interface. Changes require agreement. Preserve dropped-duplicate/conflict provenance. Processed rows stay in ignored data/processed/.
 
 ## Split contract
 
-Columns: protocol_version,dataset_sha256,fold_id,row_id,role.
+Columns: protocol_version,dataset_sha256,fold_id,row_id,family_id,role.
 
 Roles: train,validation,source_control_test,target_test; E1 uses test instead of E2's two test roles. Each included row has at most one role per fold. No family crosses roles. Quarantined rows are audited separately. Shiva shares counts/hashes; Ashok trains from those manifests.
 
@@ -80,7 +80,7 @@ Output:
 
 ## Planned commands
 
-These are future implementation targets, not runnable preparation commands:
+Preparation, evaluation, simulation, and plot commands are implemented; train/demo commands remain future targets. See SHIVA_HANDOFF.md for complete runnable commands:
 
 ```text
 python -m reviewlens.prepare --config configs/protocol.json
