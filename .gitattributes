@@ -12,3 +12,6 @@ reports/figures/*.svg linguist-generated=true
 
 # Preserve the unmodified official stylesheet bytes for its provenance hash.
 report/neurips_2026.sty -text
+*.tex text eol=lf
+*.bib text eol=lf
+report/neurips_2026.sty whitespace=-blank-at-eol
