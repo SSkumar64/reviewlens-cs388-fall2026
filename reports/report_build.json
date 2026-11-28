@@ -1,0 +1,21 @@
+{
+  "final": false,
+  "pdf": "output/pdf/ReviewLens_Report_DRAFT.pdf",
+  "pdf_sha256": "a3709ee4bbce7392f29a96c8c17ca849557f0c38286fc0fcbf559a226a8191b5",
+  "content_pages": 7,
+  "reference_pages": 1,
+  "sources_sha256": {
+    "report/main.tex": "11e2ed36f786d4a506f614719b7574e58ffee7acce3256c2038a92d2d3093021",
+    "report/metadata.tex": "2dd8f03be099735410415f6c243925a93813ae522bdef72495102a966877acb6",
+    "report/references.bib": "1c097a65d11daad0ec2d1396a93fb5b1d0cf6bff1b30195268a830698ff23cec",
+    "report/neurips_2026.sty": "c3fc2894e83d2517ca18b66741d6c595986d97957dc08ec08bb2125a7ec4555a",
+    "reports/figures/category_transfer.png": "4f1b810ca35a6ca4a17ff8b1946840a59b4d1d97e880c435746adc23b07dffa1",
+    "reports/figures/rating_simulation.png": "cf614c9edb7eaf696fc1a13607dc4915fbe884f5ec3ae125ffd55a0af3cd94ef"
+  },
+  "style_sha256": "c3fc2894e83d2517ca18b66741d6c595986d97957dc08ec08bb2125a7ec4555a",
+  "video_url": null,
+  "video_duration_seconds": null,
+  "team_confirmed_unlisted_and_playback": false,
+  "video_verification": "User-supplied assertions only; builder does not remotely verify visibility, content, or duration.",
+  "visual_review": "Re-render and inspect the current PDF after changes; compilation is not visual proof."
+}

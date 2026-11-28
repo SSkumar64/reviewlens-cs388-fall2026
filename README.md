@@ -4,9 +4,9 @@
 
 ReviewLens tests whether generated-review detectors generalize across product categories and whether filtering reduces rating distortion while preserving original customer criticism.
 
-**Implemented:** reproducible data preparation, four classifiers, pinned frozen MiniLM cache, 44 model/fold runs, evaluation, 7,000 simulated review groups, measured figures, and a local CSV/paste demonstration. **33 correctness tests pass.** Human error coding, the final report, video, and Canvas submission remain.
+**Implemented:** reproducible data preparation, four classifiers, pinned frozen MiniLM cache, 44 model/fold runs, evaluation, 7,000 simulated review groups, measured figures, and a local CSV/paste demonstration. **38 correctness tests pass.** The seven-content-page NeurIPS review report, error analysis, ten-slide presentation, and timed two-speaker script are prepared. Team review, author details, recording/upload, the final video link, and Canvas submission remain.
 
-Start with [measured results](docs/MEASURED_RESULTS.md), [Ashok's implementation handoff](docs/ASHOK_HANDOFF.md), and [task assignments](docs/TASKS.md).
+Start with [the report and submission guide](docs/SUBMISSION.md), [the recording script](docs/VIDEO_SCRIPT.md), [error analysis](docs/ERROR_ANALYSIS.md), and [measured results](docs/MEASURED_RESULTS.md), [Ashok's implementation handoff](docs/ASHOK_HANDOFF.md), and [task assignments](docs/TASKS.md).
 
 ## Start the local demo
 

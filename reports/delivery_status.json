@@ -1,0 +1,48 @@
+{
+  "status": "delivery_materials_prepared_team_recording_pending",
+  "tests": {
+    "local_passed": 38,
+    "scope": "33 core correctness/app tests plus 5 report/packaging boundary tests",
+    "command": "python -m unittest discover -s tests -v"
+  },
+  "error_analysis": {
+    "complete": true,
+    "human_independent_annotation": false,
+    "reviewed_case_ids": [
+      "001",
+      "005",
+      "006",
+      "011",
+      "016",
+      "026",
+      "036",
+      "051",
+      "055",
+      "056",
+      "061",
+      "066",
+      "076",
+      "086"
+    ]
+  },
+  "report": {
+    "content_pages": 7,
+    "reference_pages": 1,
+    "template": "NeurIPS 2026 unmodified preprint style",
+    "final": false
+  },
+  "presentation": {
+    "slides": 10,
+    "target_seconds": 335,
+    "narration_words": 748,
+    "recording_status": "team will record; no recording created",
+    "page_id": "page_625c56155c44819192bc032d73eebccb"
+  },
+  "pending": [
+    "Team review and final author details",
+    "Record 5-6 minutes, upload Unlisted, verify actual playback/duration",
+    "Insert real video URL and rebuild final PDF/ZIP",
+    "Join FP-Team group and submit once on Canvas"
+  ],
+  "canvas_submitted": false
+}

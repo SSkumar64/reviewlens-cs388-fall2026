@@ -41,3 +41,6 @@ dist/
 
 # Local Streamlit credentials
 .streamlit/secrets.toml
+
+# Submission archives are local deliverables, not repository source.
+/output/submission/
