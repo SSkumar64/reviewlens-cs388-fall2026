@@ -1,0 +1,59 @@
+{
+  "artifact_sha256": "06c5e2153e1ef1e425a618ec7df8d171d603eaf7adf25b0a4327ae7aed84ba99",
+  "candidates": [
+    {
+      "C": null,
+      "converged": true,
+      "fit_seconds": 0.006684300024062395,
+      "validation_metrics": {
+        "accuracy": 0.5002744739249771,
+        "auprc": 0.49972552607502285,
+        "auroc": 0.5,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.49972552607502285,
+        "f1_cg": 0.0,
+        "fn": 2731,
+        "fp": 0,
+        "macro_f1": 0.3334552994267594,
+        "n": 5465,
+        "n_cg": 2731,
+        "n_or": 2734,
+        "precision_cg": null,
+        "recall_cg": 0.0,
+        "threshold": 0.5,
+        "tn": 2734,
+        "tp": 0,
+        "undefined_policy": "null for undefined ratios/ranking; fixed two-label macro-F1 uses zero for undefined class F1"
+      }
+    }
+  ],
+  "counts": {
+    "source_control_test": 5461,
+    "target_test": 3988,
+    "train": 25491,
+    "validation": 5465
+  },
+  "embedding_encoding_cost": "Shared frozen-cache construction recorded separately; not included in cached fold timings.",
+  "feature_count": 0,
+  "fold_id": "loco__Electronics_5",
+  "inference_seconds_by_role": {
+    "source_control_test": 4.8900023102760315e-05,
+    "target_test": 3.210012800991535e-05,
+    "validation": 2.400018274784088e-06
+  },
+  "model_id": "majority",
+  "prediction_sha256": "36e3a3a78b33418ef1153120b1d35c9a67f8ed798e1cd0875aa66bb1e1e33409",
+  "preprocessing_seconds": 2.8299866244196892e-05,
+  "protocol_version": "1.1",
+  "recipe_hash": "2b589a4bbfd1f880d7671f84322d18c59b17964ebc4742946c78a46b21a5dc07",
+  "rss_note": "Point samples during the run; not a continuously measured peak.",
+  "run_id": "reproduction_cpu_v2",
+  "sampled_process_rss_max_mib": 335.38671875,
+  "selected_C": null,
+  "test_metrics_used_for_selection": false,
+  "threshold_selection": {
+    "selected_on": "majority_control_retain_all",
+    "threshold": 1.01
+  },
+  "total_fold_seconds": 0.18086640001274645
+}

@@ -1,0 +1,59 @@
+{
+  "artifact_sha256": "75e0fdb87f64b6afe699a69094d75efe78eb48a7e5ac507b1dff71543e437006",
+  "candidates": [
+    {
+      "C": null,
+      "converged": true,
+      "fit_seconds": 0.006572100101038814,
+      "validation_metrics": {
+        "accuracy": 0.5002734731084777,
+        "auprc": 0.49972652689152236,
+        "auroc": 0.5,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.49972652689152236,
+        "f1_cg": 0.0,
+        "fn": 2741,
+        "fp": 0,
+        "macro_f1": 0.333454854781869,
+        "n": 5485,
+        "n_cg": 2741,
+        "n_or": 2744,
+        "precision_cg": null,
+        "recall_cg": 0.0,
+        "threshold": 0.5,
+        "tn": 2744,
+        "tp": 0,
+        "undefined_policy": "null for undefined ratios/ranking; fixed two-label macro-F1 uses zero for undefined class F1"
+      }
+    }
+  ],
+  "counts": {
+    "source_control_test": 5481,
+    "target_test": 3857,
+    "train": 25582,
+    "validation": 5485
+  },
+  "embedding_encoding_cost": "Shared frozen-cache construction recorded separately; not included in cached fold timings.",
+  "feature_count": 0,
+  "fold_id": "loco__Tools_and_Home_Improvement_5",
+  "inference_seconds_by_role": {
+    "source_control_test": 4.830001853406429e-05,
+    "target_test": 3.71001660823822e-05,
+    "validation": 3.2999087125062943e-06
+  },
+  "model_id": "majority",
+  "prediction_sha256": "23edb5c3a1b928713ca628b1a3f364cf605e3712a2e5e71f71f95f767aeebe1d",
+  "preprocessing_seconds": 4.779989831149578e-05,
+  "protocol_version": "1.1",
+  "recipe_hash": "2b589a4bbfd1f880d7671f84322d18c59b17964ebc4742946c78a46b21a5dc07",
+  "rss_note": "Point samples during the run; not a continuously measured peak.",
+  "run_id": "reproduction_cpu_v2",
+  "sampled_process_rss_max_mib": 365.20703125,
+  "selected_C": null,
+  "test_metrics_used_for_selection": false,
+  "threshold_selection": {
+    "selected_on": "majority_control_retain_all",
+    "threshold": 1.01
+  },
+  "total_fold_seconds": 0.19712519994936883
+}
