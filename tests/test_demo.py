@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 import numpy as np
 from streamlit.testing.v1 import AppTest
-from reviewlens.demo_logic import parse_csv_bytes,parse_pasted,score_rows,filter_rows,summarize_rows,group_summaries,export_csv
+from reviewlens.demo_logic import parse_csv_bytes,parse_pasted,score_rows,filter_rows,summarize_rows,group_summaries,export_csv,draw_sample,rating_distribution,flagged_label_counts
 from reviewlens.models import ReviewModel
 from reviewlens.io import ROOT
 from test_models import fixture_rows,SETTINGS
@@ -43,6 +43,22 @@ class DemoLogicTests(unittest.TestCase):
         for value in [b'bad,rating\ntext,5\n',b'text,text\na,b\n',b'\xff']:
             with self.assertRaises(ValueError):parse_csv_bytes(value)
         with self.assertRaises(ValueError):parse_pasted("one\ntwo","5")
+
+    def test_sample_is_seeded_balanced_and_scoreable(self):
+        records=[{"text":f"review number {i}","rating":str(1+i%5),"category":"Electronics_5","label":"CG" if i%2 else "OR"} for i in range(60)]
+        first=draw_sample(records,size=20);second=draw_sample(records,size=20)
+        self.assertEqual(first,second);self.assertEqual(len(first),20)
+        self.assertEqual(sum(row["benchmark_label"]=="CG" for row in first),10)
+        scored=filter_rows(score_rows(self.model(),first),0.5)
+        counts=flagged_label_counts(scored)
+        self.assertEqual(counts["total_cg"],10);self.assertLessEqual(counts["flagged_cg"],counts["flagged"])
+        self.assertEqual(sum(item["All reviews"] for item in rating_distribution(scored)),20)
+
+    def test_label_counts_absent_without_benchmark_labels(self):
+        rows,_=parse_pasted("excellent sturdy\npoor broken","5,1")
+        scored=filter_rows(score_rows(self.model(),rows),0.5)
+        self.assertIsNone(flagged_label_counts(scored))
+        self.assertEqual(rating_distribution(filter_rows(scored,1.01))[4],{"stars":5,"All reviews":1,"Retained":1})
 
 class AppTests(unittest.TestCase):
     def test_no_model_has_clear_setup_state(self):

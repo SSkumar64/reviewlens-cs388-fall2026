@@ -96,3 +96,32 @@ def export_csv(filtered):
     writer=csv.DictWriter(output,fieldnames=fields,extrasaction="ignore",lineterminator="\n")
     writer.writeheader();writer.writerows(filtered)
     return output.getvalue().encode("utf-8")
+
+def draw_sample(records,size=200,seed=388):
+    """Seeded, label-balanced draw of benchmark rows (dicts with text, rating, category, label)."""
+    rng=np.random.default_rng(seed)
+    chosen=[]
+    for label in ("OR","CG"):
+        pool=[row for row in records if row.get("label")==label]
+        take=min(size//2,len(pool))
+        chosen+=[pool[i] for i in rng.choice(len(pool),take,replace=False)]
+    rows=[]
+    for number,i in enumerate(rng.permutation(len(chosen)),1):
+        row=chosen[i]
+        rows.append({"row_id":f"sample-{number}","text":row["text"],"rating":_rating(row.get("rating")),
+                     "category":str(row.get("category","")).strip(),"group_id":"Sample reviews",
+                     "n_words":len(tokens(row["text"])),"benchmark_label":row["label"]})
+    return rows
+
+def rating_distribution(filtered):
+    """Star counts (1-5) for all reviews and for retained reviews."""
+    rated=[row for row in filtered if row["rating"] is not None]
+    return [{"stars":star,"All reviews":sum(r["rating"]==star for r in rated),
+             "Retained":sum(r["rating"]==star and r["status"]=="Retained" for r in rated)} for star in range(1,6)]
+
+def flagged_label_counts(filtered):
+    """Benchmark-label breakdown of flagged rows; None when rows carry no benchmark label."""
+    if not any("benchmark_label" in row for row in filtered):return None
+    flagged=[row for row in filtered if row["status"]=="Flagged"]
+    return {"flagged":len(flagged),"flagged_cg":sum(row.get("benchmark_label")=="CG" for row in flagged),
+            "total_cg":sum(row.get("benchmark_label")=="CG" for row in filtered)}
