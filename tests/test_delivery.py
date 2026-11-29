@@ -41,4 +41,28 @@ class DeliveryTests(unittest.TestCase):
             with self.assertRaises(ValueError):package.validate_receipt(root,receipt,True)
             source.write_text("version two")
             with self.assertRaises(ValueError):package.validate_receipt(root,receipt,False)
+
+    def test_zip_includes_shared_configuration_and_excludes_local_secrets(self):
+        import zipfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            public=["README.md","PLAN.md","AGENTS.md","CLAUDE.md",".claude/settings.json",".streamlit/config.toml","report/main.tex"]
+            private=[".claude/settings.local.json",".streamlit/secrets.toml",".env"]
+            for name in [*public,*private]:
+                path=root/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text("synthetic")
+            pdf=root/"output/pdf/report.pdf";pdf.parent.mkdir(parents=True);pdf.write_bytes(b"synthetic pdf")
+            receipt={"final":False,"content_pages":7,"pdf":"output/pdf/report.pdf",
+                     "pdf_sha256":package.sha_bytes(pdf.read_bytes()),
+                     "sources_sha256":{"report/main.tex":package.sha_bytes((root/"report/main.tex").read_bytes())}}
+            (root/"reports").mkdir()
+            (root/"reports/report_build.json").write_text(json.dumps(receipt))
+            with patch.object(package,"ROOT",root),patch("sys.argv",["create_submission.py"]):
+                package.main()
+            with zipfile.ZipFile(root/"output/submission/ReviewLens_REVIEW_NOT_FOR_SUBMISSION.zip") as archive:
+                names=set(archive.namelist())
+                self.assertTrue({"code/"+name for name in public}.issubset(names))
+                self.assertFalse({"code/"+name for name in private}&names)
+                self.assertIsNone(archive.testzip())
+
 if __name__=="__main__":unittest.main()

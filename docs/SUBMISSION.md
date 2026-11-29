@@ -19,7 +19,7 @@ Install Tectonic separately and make it available on PATH. The build uses the of
 .venv\\Scripts\\python.exe scripts/create_submission.py
 ```
 
-The builder checks the unmodified style hash, six-to-eight content pages, separate references, final first-page video hyperlink when provided, and overflowing TeX boxes. Always inspect the newly compiled PDF visually after editing. The ZIP builder checks source/PDF hashes and verifies ZIP CRC and bytes. It never includes dataset rows, downloaded weights, trained artifacts, private results, caches, or video files.
+The builder checks the unmodified style hash, six-to-eight content pages, separate references, final first-page video hyperlink when provided, and overflowing TeX boxes. Always inspect the newly compiled PDF visually after editing. The ZIP builder checks source/PDF hashes and verifies ZIP CRC and bytes. It includes PLAN.md, shared agent instructions, the Streamlit theme, and shared Claude settings; local Claude settings and Streamlit secrets remain excluded. It never includes dataset rows, downloaded weights, trained artifacts, private results, caches, or video files.
 
 ## Finish after recording
 

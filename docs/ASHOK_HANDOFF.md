@@ -27,7 +27,7 @@ The default is the fast TF-IDF text model. Models load from models/RUN/iid/*.job
 ## Reproduce the full run from the public branch
 
 ```powershell
-git clone --branch ashok/models-demo https://github.com/SSkumar64/reviewlens-cs388-fall2026.git
+git clone --branch main https://github.com/SSkumar64/reviewlens-cs388-fall2026.git
 cd reviewlens-cs388-fall2026
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
@@ -37,16 +37,16 @@ python -m venv .venv
 .venv\Scripts\python.exe -m reviewlens.prepare
 .venv\Scripts\python.exe -m reviewlens.simulate --prepare-batches
 .venv\Scripts\python.exe -m reviewlens.embeddings
-.venv\Scripts\python.exe -m reviewlens.train --experiment all --model all --all-folds --run-id reproduction_cpu
-.venv\Scripts\python.exe -m reviewlens.evaluate --predictions outputs/experiments/reproduction_cpu/predictions --compare tfidf_logreg minilm_logreg --output reports/evaluation_results.json
-.venv\Scripts\python.exe -m reviewlens.simulate --predictions outputs/experiments/reproduction_cpu/predictions --summary reports/simulation_results.json
-.venv\Scripts\python.exe -m reviewlens.results --run-id reproduction_cpu
+.venv\Scripts\python.exe -m reviewlens.train --experiment all --model all --all-folds --run-id reproduction_cpu_v2
+.venv\Scripts\python.exe -m reviewlens.evaluate --predictions outputs/experiments/reproduction_cpu_v2/predictions --compare tfidf_logreg minilm_logreg --output reports/evaluation_results.json
+.venv\Scripts\python.exe -m reviewlens.simulate --predictions outputs/experiments/reproduction_cpu_v2/predictions --summary reports/simulation_results.json
+.venv\Scripts\python.exe -m reviewlens.results --run-id reproduction_cpu_v2 --case-pack outputs/analysis/reproduction_cpu_v2/human_error_coding.csv
 .venv\Scripts\python.exe -m streamlit run src/reviewlens/demo.py
 ```
 
-Use a new run ID for a changed code/configuration recipe. Completed identical model/fold outputs are checksum-verified and reused. The published aggregate receipts describe reviewlens_v1_1_cpu; reproduction outputs have their own run ID/receipts. The pinned environment was verified on Windows/Python 3.14.4. The CPU PyTorch command is intended for Windows/Linux; other platforms may require the platform-specific official PyTorch install.
+Use a new run ID for a changed code/configuration recipe. Recipe version 2 canonically hashes JSON values and writes new JSON receipts with LF; historical version-1 receipts are preserved and are not relabeled as new runs. Completed identical version-2 model/fold outputs are checksum-verified and reused. Existing matching coding packs retain their original bytes and annotation columns; a differing pack requires a new --case-pack path. The published aggregate receipts describe reviewlens_v1_1_cpu; reproduction outputs have their own run ID/receipts. The pinned environment was verified on Windows/Python 3.14.4. The CPU PyTorch command is intended for Windows/Linux; other platforms may require the platform-specific official PyTorch install.
 
-The fast TF-IDF-only path needs requirements-test.txt and the local package, plus download/prepare/train --experiment iid --model tfidf_logreg. It does not require MiniLM weights.
+The fast TF-IDF-only path needs requirements-test.txt and the local package, plus download/prepare/train --experiment iid --model tfidf_logreg --run-id quickstart_v2. It does not require MiniLM weights.
 
 ## Measured outcomes
 
@@ -68,7 +68,7 @@ Local/ignored: raw reviews, processed rows/manifests, embedding matrix and downl
 
 ## Tests and remaining project work
 
-Run python -m unittest discover -s tests -v. The 33 checks use synthetic fixtures; they need no review dataset or model download. They cover saved model parity, probability orientation, training-only vocabularies, cache checks, validation selection, CSV upload, missing ratings, grouping, and empty retained results. GitHub's synthetic test workflow uses the lightweight requirements-test.txt.
+Run python -m unittest discover -s tests -v. The 48 checks use synthetic fixtures; they need no review dataset or model download. They cover saved model parity, probability orientation, training-only vocabularies, cache checks, validation selection, CSV upload, missing ratings, grouping, empty retained results, annotation preservation, canonical recipe resume, run-ID validation, and submission boundaries. GitHub's synthetic test workflow uses the lightweight requirements-test.txt.
 
 J01 human coding remains uncompleted: the private pack has 80 error cases and 20 successes, with blank independent-code columns. J02–J05 report, recording, and final Canvas submission remain separate deliverables. Do not claim manual agreement or independently verified honesty from automated outputs.
 

@@ -46,7 +46,7 @@ Reproduce on CPU, following the README "Reproduce" section: MiniLM encoding took
 | B1 | Ashok (Claude) | New venv; CPU PyTorch 2.15.0; `requirements-models.txt`; `pip install --no-deps -e .`. Run download, prepare, simulate batches, embeddings, train, evaluate, simulate in a terminal. Compare with `reports/reproducibility_check.json` and `reports/results_summary.json`. | Hashes and headline numbers match, or every difference is explained in the PR |
 | B2 | Ashok (Claude, Opus) | One review of `src/reviewlens/` for correctness bugs only (leakage, score orientation, threshold rule, bootstrap, simulation controls, demo math). File a GitHub issue, most severe first; no fixes yet. | Issue filed |
 | B3 | Shiva (Codex) + Ashok | Fix accepted findings in your own area (Shiva: data, splits, metrics, simulation; Ashok: models, embeddings, train, demo). Rerun only affected steps; flag changed numbers for Phase E. | Issue closed; CI green |
-| B4 | Shiva | Put the private 100-case error pack (`reports/private/`) in Google Drive `reviewlens-shared/private/`. | Ashok can open it |
+| B4 | Shiva | Put the existing private 100-case error pack (`outputs/analysis/human_error_coding.csv`) in Google Drive `reviewlens-shared/private/`. | Ashok can open it |
 
 ## Phase C: UI redesign (Mon Nov 30, 3.5-hour cap)
 
@@ -141,5 +141,7 @@ Do not change files.
 ## Log
 
 Blockers from the daily 15-minute check-in go here, newest first.
+
+- Nov 29, B3 validation fixes (direct user request): preserve existing coding packs, canonicalize new recipe JSON hashes, reject unsafe run IDs, include shared instructions/theme in submission ZIPs, correct B4's source path and main-branch reproduction commands, and restore local pip. All 48 tests passed; all 44 saved model/prediction pairs and the 100-case coding pack were verified unchanged. Historical model-run receipts and measured results remain unchanged. The separate B2 review and remaining human/video tasks are still open.
 
 - Nov 29, A4 (Shiva/Codex): reviewed the setup-only diff; no deletions, private data, or secrets added. Added Codex notes and project-anchored Claude read-deny patterns. All 38 local tests and structural setup checks passed; native Codex prompt diagnostics loaded the project instructions without a model call. Claude rule syntax was checked against its official documentation; this review did not run a live Claude refusal test. No experiment code or reported numbers changed.

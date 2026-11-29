@@ -7,11 +7,14 @@ import os
 from pathlib import Path
 import textwrap
 import numpy as np
-from .io import ROOT,read_processed,write_json,write_csv,sha256_file,stable_seed
+from .io import ROOT,read_processed,write_json,write_csv,sha256_file,stable_seed,validate_run_id
 from .metrics import paired_bootstrap
 
 TEXT_MODELS=["tfidf_logreg","minilm_logreg"]
 NAMES={"majority":"Majority","metadata_logreg":"Metadata","tfidf_logreg":"TF-IDF","minilm_logreg":"MiniLM"}
+CASE_FIELDS=["case_id","model_id","row_id","category","rating","y_true","score_cg","correct","text",
+             "shiva_tags","ashok_tags","reconciled_tags"]
+ANNOTATION_FIELDS=["shiva_tags","ashok_tags","reconciled_tags"]
 
 def target_scores(prediction_dir,rows,run_id):
     source={row["row_id"]:row for row in rows}
@@ -68,6 +71,7 @@ def summarize(evaluation,simulation,run_reports):
     return result
 
 def make_case_pack(rows,scores,path,seed):
+    """Reuse matching packs without rewriting any annotation; never replace a mismatch."""
     cases=[]
     for model in TEXT_MODELS:
         for category in sorted({row["category"] for row in rows}):
@@ -80,10 +84,45 @@ def make_case_pack(rows,scores,path,seed):
                     cases.append({"case_id":f"case-{len(cases)+1:03d}","model_id":model,"row_id":row["row_id"],
                         "category":category,"rating":row["rating"],"y_true":row["y"],"score_cg":scores[model][row["row_id"]],
                         "correct":correct,"text":row["text"],"shiva_tags":"","ashok_tags":"","reconciled_tags":""})
-    write_csv(path,cases,["case_id","model_id","row_id","category","rating","y_true","score_cg","correct","text","shiva_tags","ashok_tags","reconciled_tags"])
+    path=Path(path)
+    reused=path.exists()
+    if reused:
+        message=("Existing coding pack differs from this run; refusing to replace it. "
+                 "Keep the annotated file and choose a new --case-pack path.")
+        try:
+            with path.open(encoding="utf-8-sig",newline="") as stream:
+                reader=csv.DictReader(stream,strict=True)
+                fields=reader.fieldnames or []
+                if len(fields)!=len(set(fields)) or not set(CASE_FIELDS).issubset(fields):
+                    raise FileExistsError(message)
+                existing=list(reader)
+            actual={item["case_id"]:item for item in existing}
+            expected={item["case_id"]:item for item in cases}
+            if len(actual)!=len(existing) or set(actual)!=set(expected):
+                raise FileExistsError(message)
+            immutable=[name for name in CASE_FIELDS if name not in ANNOTATION_FIELDS]
+            if any(str(actual[case_id].get(name))!=str(item[name])
+                   for case_id,item in expected.items() for name in immutable):
+                raise FileExistsError(message)
+        except (KeyError,csv.Error,UnicodeError) as exc:
+            raise FileExistsError(message) from exc
+        # Preserve the complete original bytes, row order, added columns, and tags.
+        annotation_rows=existing
+    else:
+        path.parent.mkdir(parents=True,exist_ok=True)
+        # Exclusive creation also prevents concurrent runs from replacing a new pack.
+        with path.open("x",encoding="utf-8",newline="") as stream:
+            writer=csv.DictWriter(stream,fieldnames=CASE_FIELDS,lineterminator="\n")
+            writer.writeheader();writer.writerows(cases)
+        annotation_rows=cases
+    counts={name:sum(bool((item.get(name) or "").strip()) for item in annotation_rows)
+            for name in ANNOTATION_FIELDS}
+    status=("annotation entries preserved; completion and independent agreement are not verified"
+            if any(counts.values()) else "unannotated; independent human coding is still required")
     return {"model_cases":len(cases),"unique_reviews":len({item["row_id"] for item in cases}),
             "errors":sum(not item["correct"] for item in cases),"successes":sum(item["correct"] for item in cases),
-            "coding_status":"unannotated; independent human coding is still required","private_file_sha256":sha256_file(path)}
+            "coding_status":status,"annotation_counts":counts,"reused_existing_pack":reused,
+            "private_file_sha256":sha256_file(path)}
 
 def figures(summary,evaluation,output_dir):
     os.environ.setdefault("MPLCONFIGDIR",str(ROOT/".cache/matplotlib"))
@@ -161,14 +200,14 @@ def markdown(summary,comparison,embedding,case_pack,run_id="reviewlens_v1_1_cpu"
     lines+=["","The positive/negative attack magnitudes differ because the original star distribution is skewed high; raw directional errors are not matched attack-severity estimates. Batches are category-matched simulations, not actual product histories. OR reference means are not objective product-quality truth. Oracle recovery is exact by construction. Conditional batch intervals and repeated use of source reviews must be disclosed.",
         "","## Runtime and limitations","",f"Frozen encoding took {embedding['encoding_seconds']:.1f} seconds on the recorded CPU configuration. {embedding['truncated_reviews']:,} of {embedding['identity']['rows']:,} reviews ({embedding['truncation_fraction']:.2%}) exceeded the 256-token limit. Fold classifier timings exclude this separately recorded shared encoding cost.",
         "","The source labels compare original Amazon text with an older generator. Success here does not establish detection of paid human reviews, current generators, restaurant/hospital/doctor reviews, or truthful experience. Near-duplicate checks cover the registered lexical rule, not unknown generation families or semantic paraphrases.",
-        "","## Human analysis still to do","",f"A private coding pack contains {case_pack['model_cases']} model cases ({case_pack['errors']} errors, {case_pack['successes']} successes; {case_pack['unique_reviews']} unique reviews). Human coding columns are blank. No independent human coding or agreement result is claimed.",
+        "","## Human analysis status","",f"A private coding pack contains {case_pack['model_cases']} model cases ({case_pack['errors']} errors, {case_pack['successes']} successes; {case_pack['unique_reviews']} unique reviews). Status: {case_pack['coding_status']}. Filled fields alone do not establish independent human coding or agreement.",
         "","## Evidence","", "- reports/evaluation_results.json: complete populations, per-category/rating/length outcomes, and 21 per-fold paired comparisons.",
         "- reports/results_summary.json: compact observed outcome tables.",
         "- reports/macro_category_comparison.json: paired overall fixed-category comparison.",
         "- reports/simulation_results.json: category/condition/control results and conditional batch intervals.",
         f"- reports/runs/{run_id}/: settings, selection, timings, and artifact hashes.",
         "- reports/figures/: measured result plots.",
-        "- outputs/analysis/human_error_coding.csv: private review text and blank human tags (not committed)."]
+        f"- {case_pack.get('path','outputs/analysis/human_error_coding.csv')}: private coding pack (not committed)."]
     return "\n".join(lines)+"\n"
 
 def main():
@@ -176,13 +215,24 @@ def main():
     parser.add_argument("--run-id",default="reviewlens_v1_1_cpu")
     parser.add_argument("--evaluation",type=Path,default=ROOT/"reports/evaluation_results.json")
     parser.add_argument("--simulation",type=Path,default=ROOT/"reports/simulation_results.json")
+    parser.add_argument("--case-pack",type=Path,default=ROOT/"outputs/analysis/human_error_coding.csv",
+                        help="Private coding CSV; existing matching packs are reused without rewriting.")
     args=parser.parse_args()
+    try:
+        validate_run_id(args.run_id)
+    except ValueError as exc:
+        parser.error(str(exc))
     evaluation=json.loads(args.evaluation.read_text());simulation=json.loads(args.simulation.read_text())
     run_root=ROOT/"reports/runs"/args.run_id
     run_reports=[json.loads(path.read_text()) for path in run_root.glob("*.json") if path.name!="run_manifest.json"]
     summary=summarize(evaluation,simulation,run_reports)
     rows=sorted(read_processed(ROOT/"data/processed/reviews.csv"),key=lambda row:row["row_id"])
     scores,input_hashes=target_scores(ROOT/"outputs/experiments"/args.run_id/"predictions",rows,args.run_id)
+    case_pack=make_case_pack(rows,scores,args.case_pack,42)
+    try:
+        case_pack["path"]=args.case_pack.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        case_pack["path"]=args.case_pack.name
     comparison_path=ROOT/"reports/macro_category_comparison.json"
     provenance={"prediction_files":input_hashes,"prepared_rows_sha256":sha256_file(ROOT/"data/processed/reviews.csv"),"seed":42,"bootstrap_replicates":1000}
     if comparison_path.exists() and json.loads(comparison_path.read_text()).get("provenance")==provenance:
@@ -190,13 +240,13 @@ def main():
     else:
         comparison={**paired_bootstrap(rows,[scores["tfidf_logreg"][row["row_id"]] for row in rows],[scores["minilm_logreg"][row["row_id"]] for row in rows],replicates=1000,seed=42,macro_category=True),"provenance":provenance}
         write_json(comparison_path,comparison)
-    case_pack=make_case_pack(rows,scores,ROOT/"outputs/analysis/human_error_coding.csv",42)
     summary["human_coding_pack"]=case_pack
     summary["evidence_sha256"]={"evaluation":sha256_file(args.evaluation),"simulation":sha256_file(args.simulation)}
     write_json(ROOT/"reports/results_summary.json",summary)
     embedding=json.loads((ROOT/"reports/embedding_cache.json").read_text())
     figures(summary,evaluation,ROOT/"reports/figures")
     (ROOT/"docs/MEASURED_RESULTS.md").write_text(markdown(summary,comparison,embedding,case_pack,args.run_id),encoding="utf-8")
-    print("Wrote measured results, figures, and the private unannotated case pack.",flush=True)
+    action="Reused the existing" if case_pack["reused_existing_pack"] else "Created a new"
+    print(f"Wrote measured results and figures. {action} private coding pack; annotation counts: {case_pack['annotation_counts']}.",flush=True)
 
 if __name__=="__main__":main()

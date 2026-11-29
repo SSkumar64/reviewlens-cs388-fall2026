@@ -10,7 +10,7 @@ import platform
 import time
 import psutil
 from threadpoolctl import threadpool_limits
-from .io import ROOT,read_processed,sha256_file,write_json,write_csv,verify_prepared_artifacts
+from .io import ROOT,read_processed,sha256_file,sha256_json_file,validate_run_id,write_json,write_csv,verify_prepared_artifacts
 from .models import ReviewModel,MODEL_IDS,labels
 from .metrics import classification_metrics,select_filter_threshold
 from .predictions import REQUIRED_FIELDS
@@ -19,14 +19,17 @@ PREDICTION_FIELDS=["protocol_version","run_id","model_id","fold_id","role","row_
 
 def recipe(protocol_path,settings_path,preparation_report,settings):
     return {
-        "protocol_sha256":sha256_file(protocol_path),"settings_sha256":sha256_file(settings_path),
-        "preparation_report_sha256":sha256_file(preparation_report),
+        "recipe_version":2,"json_hashing":"canonical UTF-8 JSON with sorted keys",
+        "protocol_json_sha256":sha256_json_file(protocol_path),
+        "settings_json_sha256":sha256_json_file(settings_path),
+        "preparation_report_json_sha256":sha256_json_file(preparation_report),
         "code_sha256":{name:sha256_file(Path(__file__).with_name(name)) for name in ["models.py","embeddings.py","train.py"]},
         "versions":{name:version(name) for name in ["numpy","scikit-learn","scipy","joblib"]},
         "python":platform.python_version(),"solver":settings["solver"],
     }
 
 def train_fold(rows,manifest,protocol,settings,model_id,run_id,output_root,model_root,report_root,recipe_hash,embedding_lookup=None):
+    validate_run_id(run_id)
     fold=manifest[0]["fold_id"]
     prediction_path=Path(output_root)/(model_id+"__"+fold+".csv")
     artifact_path=Path(model_root)/fold/(model_id+".joblib")
@@ -135,8 +138,10 @@ def main():
     parser.add_argument("--category")
     parser.add_argument("--run-id",default="reviewlens_v1_1_cpu")
     args=parser.parse_args()
-    if not args.run_id or any(character not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-" for character in args.run_id):
-        parser.error("Run ID must use letters, digits, dots, underscores, or hyphens.")
+    try:
+        validate_run_id(args.run_id)
+    except ValueError as exc:
+        parser.error(str(exc))
     protocol,preparation=verify_prepared_artifacts(args.config,args.processed,args.manifests,args.preparation_report)
     settings=json.loads(args.settings.read_text())
     rows=read_processed(args.processed)
