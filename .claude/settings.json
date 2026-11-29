@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./data/**)",
+      "Read(./models/**)",
+      "Read(./outputs/**)",
+      "Read(./output/**)",
+      "Read(./reports/runs/**)",
+      "Read(./reports/private/**)",
+      "Read(./reports/evaluation_results.json)",
+      "Read(./reports/simulation_results.json)",
+      "Read(./.venv/**)"
+    ]
+  }
+}

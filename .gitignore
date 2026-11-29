@@ -44,3 +44,6 @@ dist/
 
 # Submission archives are local deliverables, not repository source.
 /output/submission/
+
+# Personal AI tool settings
+.claude/settings.local.json
