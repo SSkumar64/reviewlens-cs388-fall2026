@@ -1,0 +1,145 @@
+# ReviewLens: remaining-work plan
+
+Agreed by Ashok and Shiva on Nov 29, 2026. Source of truth for task IDs. Each person owns their tasks; each PR is reviewed by the other person's AI tool. Deadline: Fri Dec 4, 11:59 p.m. Central (target 8 p.m.).
+
+## Already done (on `main`, PR #2)
+
+Pipeline, splits, M0-M3 across E1 + E2 (44 runs), E3 simulation (7,000 groups), 38 tests + CI, Streamlit demo, a 7-page report draft, video script and slides. Headline numbers: `docs/MEASURED_RESULTS.md`.
+
+Gaps that matter for the grade: no human error analysis; the UI is plain with only 4 example rows; the report spends a paragraph on MarkItDown.
+
+## Task status
+
+- [x] A1 A2 A3 (Ashok) · [x] A4 (Shiva)
+- [ ] B1 B2 (Ashok) · [ ] B3 (both) · [ ] B4 (Shiva)
+- [ ] C1 C2 (Ashok) · [ ] C3 (Shiva)
+- [ ] D1 D3 (Ashok) · [ ] D2 D4 (Shiva)
+- [ ] E2 E4 (Ashok) · [ ] E1 E3 (Shiva)
+- [ ] F1 F3 (Ashok) · [ ] F2 F4 (Shiva)
+
+## Phases at a glance (about 20 hours)
+
+| Phase | When | What happens | Who | Hours (Shiva / Ashok) |
+| --- | --- | --- | --- | --- |
+| A. Agent setup | Sun Nov 29 | `AGENTS.md`, `CLAUDE.md`, read-block rules, `PLAN.md`. No deletions. | Ashok writes; Shiva reviews | 0.5 / 1.0 |
+| B. Reproduce + review | Nov 29-30 | Full run on Ashok's machine (also makes the model files the UI needs), plus a code review | Ashok runs and reviews; each fixes their own area | 0.75 / 3.0 |
+| C. UI redesign | Mon Nov 30 | 3-tab Streamlit app, sample loader, results tab | Ashok builds; Shiva tests | 0.5 / 3.5 |
+| D. Human error analysis | Tue Dec 1 | Code 40 cases (20 double-coded), agreement, write-up | Shiva leads; Ashok double-codes | 2.5 / 1.5 |
+| E. Report final edits | Wed Dec 2 | Claims check, error-analysis results, remove MarkItDown paragraph, AI-use statement, names | Shiva integrates; Ashok reviews | 2.0 / 1.5 |
+| F. Video + submit | Dec 3-4 | Record and upload; final PDF and ZIP; Canvas | Ashok records; Shiva builds and submits | 1.5 / 2.0 |
+
+## Phase A: Agent setup (Sun Nov 29)
+
+| ID | Owner (tool) | What to do | Done when |
+| --- | --- | --- | --- |
+| A1 | Ashok (Claude) | Branch `setup/agents`. Write `AGENTS.md` (under 60 lines): state, docs that matter, never-open list, code map, commands, rules. | A fresh session in either tool states the rules without opening other docs |
+| A2 | Ashok (Claude) | `CLAUDE.md` = `@AGENTS.md` + Claude notes. `.claude/settings.json` read-deny rules for large/private paths. Ignore `.claude/settings.local.json`. | Claude refuses to read a denied file |
+| A3 | Ashok (Claude) | Add this `PLAN.md`. | Matches the agreed plan |
+| A4 | Shiva (Codex) | Review the PR with prompt C2; check Codex picks up `AGENTS.md`; fill in "Codex notes". Make the repo private if you decide to. | PR merged; CI green |
+
+## Phase B: Reproduce and review (Nov 29-30)
+
+Reproduce on CPU, following the README "Reproduce" section: MiniLM encoding took only 276 s on CPU, and staying on CPU keeps the recorded hashes comparable. The run also creates the local `models/` files the UI needs.
+
+| ID | Owner (tool) | What to do | Done when |
+| --- | --- | --- | --- |
+| B1 | Ashok (Claude) | New venv; CPU PyTorch 2.15.0; `requirements-models.txt`; `pip install --no-deps -e .`. Run download, prepare, simulate batches, embeddings, train, evaluate, simulate in a terminal. Compare with `reports/reproducibility_check.json` and `reports/results_summary.json`. | Hashes and headline numbers match, or every difference is explained in the PR |
+| B2 | Ashok (Claude, Opus) | One review of `src/reviewlens/` for correctness bugs only (leakage, score orientation, threshold rule, bootstrap, simulation controls, demo math). File a GitHub issue, most severe first; no fixes yet. | Issue filed |
+| B3 | Shiva (Codex) + Ashok | Fix accepted findings in your own area (Shiva: data, splits, metrics, simulation; Ashok: models, embeddings, train, demo). Rerun only affected steps; flag changed numbers for Phase E. | Issue closed; CI green |
+| B4 | Shiva | Put the private 100-case error pack (`reports/private/`) in Google Drive `reviewlens-shared/private/`. | Ashok can open it |
+
+## Phase C: UI redesign (Mon Nov 30, 3.5-hour cap)
+
+| ID | Owner (tool) | What to do | Done when |
+| --- | --- | --- | --- |
+| C1 | Ashok (Claude) | Restructure `demo.py` into 3 tabs (see UI plan). "Load sample" draws a seeded set of real reviews from the **local** test split at runtime, so no review text goes into Git. Results tab reads `reports/results_summary.json` and `reports/figures/*.png`. Tests for any new pure logic. | Old and new tests pass; app runs; screenshots in PR |
+| C2 | Ashok (Claude) | Design polish: spacing, hierarchy, wording, empty and error states. | Shiva approves screenshots |
+| C3 | Shiva (Codex) | Test with the sample button, 3 CSVs (valid; missing ratings; bad rows) and `examples/demo_reviews.csv`. Check one filtered average by hand. | Issues fixed or listed |
+
+**UI plan.** Keep Streamlit and theme color `#28678c`. Sidebar: model picker, threshold slider (defaults to the validation-selected value), retain-all switch.
+1. **Score reviews:** paste, upload CSV, or Load sample (200 real reviews, mixed ratings and labels). Scored table with flagged/retained, CSV export, TF-IDF term evidence.
+2. **Rating impact:** original vs estimated filtered average as two large numbers, retained/flagged counts, before/after star distribution, an explicit "no filtered average" state. For sample data only, show how many flagged reviews are CG per the benchmark labels.
+3. **Results:** headline numbers from `reports/results_summary.json` plus the 4 saved figures, each with a one-line takeaway.
+
+No new dependencies; models load only from local `models/`; keep `demo_logic.py` behavior so its tests still guard the math; keep the honest wording.
+
+## Phase D: Human error analysis (Tue Dec 1)
+
+| ID | Owner (tool) | What to do | Done when |
+| --- | --- | --- | --- |
+| D1 | Ashok (Ollama, optional) | A script sends 40 cases from the pack to a local 7-8B model with the protocol tag list; draft tags go to Drive `private/`. Runs outside chat, so no agent tokens. | Draft tags file exists |
+| D2 | Shiva | Code 40 cases (fixed seeded subset) with the tag list; draft tags are hints only. | 40 coded |
+| D3 | Ashok | Independently code 20 of the same 40, without seeing Shiva's tags. | 20 coded |
+| D4 | Shiva (Codex) | Compute tag counts and % agreement on the 20 overlaps (extend `scripts/analyze_errors.py` or add a small script). Write aggregates (IDs and tags only, no text) to `reports/error_analysis.json` and `docs/ERROR_ANALYSIS.md`. | Committed; CI green |
+
+## Phase E: Report final edits (Wed Dec 2)
+
+| ID | Owner (tool) | What to do | Done when |
+| --- | --- | --- | --- |
+| E1 | Shiva (Codex) | In `report/main.tex`, replace the MarkItDown paragraph with the D4 results; apply B3 number changes; add a short AI-use statement at the end. | Every number traces to `reports/` |
+| E2 | Ashok (Claude) | Review the models, demo and limitations sections against `docs/MEASURED_RESULTS.md`; optional UI screenshot figure if it fits. | Comments resolved |
+| E3 | Shiva | Rebuild with Tectonic (`scripts/build_report.py`) and read every page. | 6-8 content pages |
+| E4 | Ashok | Read the full PDF once as a second check. | Sign-off in PR |
+
+## Phase F: Video, final build, submit (Dec 3-4)
+
+| ID | Owner | What to do | Done when |
+| --- | --- | --- | --- |
+| F1 | Ashok | Record a 5-6 minute video from `docs/VIDEO_SCRIPT.md` with a live UI clip; upload to YouTube as unlisted; play it signed out; note the exact duration. | URL and duration shared |
+| F2 | Shiva | `build_report.py --final` with real names, URL and duration; then `create_submission.py --final` (see `docs/SUBMISSION.md`). | Final PDF and ZIP built |
+| F3 | Ashok | Check the final PDF and ZIP: first-page link works; no data or video inside. | Sign-off |
+| F4 | Shiva | Submit the ZIP on Canvas ("Final Project Report: Team Project") by 8 p.m. Dec 4; save the receipt. | Submitted |
+
+Optional, after F4 only: remove MarkItDown files and move old planning docs and status JSONs to `docs/archive/`.
+
+## How we work with the agents
+
+Both tools read `AGENTS.md` (Claude via `CLAUDE.md`). Claude Code: Sonnet for routine work, Opus for reviews, `/clear` between tasks. Codex: low or medium reasoning effort for routine work, high for reviews, a new session per task.
+
+**Per-task prompt (Codex, C3):**
+```
+Read AGENTS.md. Do task <ID> from PLAN.md and nothing else, on branch shiva/<task-id>.
+Do not open the never-open files. Run long jobs in the terminal and read only their summary.
+When done: run the task's "Done when" check and the tests, commit as "<ID>: <summary>",
+write a PR description of 10 lines or fewer, then stop.
+```
+
+**Per-task prompt (Claude, A1):**
+```
+Do task <ID> from PLAN.md and nothing else, on branch ashok/<task-id>.
+Run long jobs in the terminal and read only their summary. When done: run the task's
+"Done when" check and the tests, commit as "<ID>: <summary>", open a PR with gh
+with a description of 10 lines or fewer, then stop.
+```
+
+**Setup PR review (Codex, C2):**
+```
+Read AGENTS.md and follow its rules. Task A4: review the setup PR using only
+`git diff main...origin/setup/agents`. Check: no files deleted, no data or secrets added,
+the never-open list covers the large result files. Reply in at most 15 bullets. Do not change files.
+```
+
+**Cross-review (Codex reviewing Ashok, C4; Claude reviewing Shiva, A2):**
+```
+Read AGENTS.md. Review PR #<n> for task <ID> using only its diff
+(`gh pr diff <n>` or `git diff main...origin/<branch>`). Check it against that task's
+"Done when" in PLAN.md and the AGENTS.md rules. Reply in at most 15 bullets, most severe first.
+Do not change files.
+```
+
+**Task workflow:** pull `main` and start a new session → task prompt → the human runs the done-when check → the other person's tool reviews → merge, ticking the task in this file in the same PR.
+
+**Coordination:** one small PR per task; CI green before merging; PR descriptions say whether any reported number changed. Google Drive `reviewlens-shared/` holds `private/` (error pack, draft tags, coding sheets) and optional `models/`; no Drive paths in code. Data, model files, private excerpts and local AI settings stay out of Git. Keep AI co-author lines in commits; the report ends with an AI-use statement.
+
+## Open questions
+
+- [ ] Who creates and shares the Drive `reviewlens-shared/` folder?
+- [ ] Make the repo private now, or keep it public?
+- [ ] Who has Tectonic installed for E3 and F2?
+- [ ] Author names exactly as they should appear on the report.
+
+## Log
+
+Blockers from the daily 15-minute check-in go here, newest first.
+
+- Nov 29, A4 (Shiva/Codex): reviewed the setup-only diff; no deletions, private data, or secrets added. Added Codex notes and project-anchored Claude read-deny patterns. All 38 local tests and structural setup checks passed; native Codex prompt diagnostics loaded the project instructions without a model call. Claude rule syntax was checked against its official documentation; this review did not run a live Claude refusal test. No experiment code or reported numbers changed.
