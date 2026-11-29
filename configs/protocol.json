@@ -1,6 +1,6 @@
 {
-  "protocol_version": "1.0",
-  "status": "planned_not_executed",
+  "protocol_version": "1.1",
+  "status": "prepared_candidates_pending_partner_review_no_model_results",
   "main_track": "Behavioral Evaluation and Robustness",
   "timezone": "America/Chicago",
   "deadline": "2026-12-04T23:59:00-06:00",
@@ -9,32 +9,106 @@
     "sha256": "ea03422988824bc917b5f7217e3867e27b597c647d5261adfae73cd7a85e1e1a",
     "expected_raw_rows": 40432,
     "path": "data/raw/fake_reviews_dataset.csv",
-    "label_map": {"OR": 0, "CG": 1},
+    "label_map": {
+      "OR": 0,
+      "CG": 1
+    },
     "deduplication": "casefold_then_collapse_whitespace",
     "expected_normalized_duplicates": 27
   },
   "seed": 42,
-  "iid_split": {"train": 0.7, "validation": 0.15, "test": 0.15, "stratify": ["category", "label"]},
-  "category_shift": {"outer_folds": 10, "target_category": "entire_category_held_out", "source_split": [0.7, 0.15, 0.15]},
-  "models": ["majority", "metadata_logreg", "tfidf_logreg", "minilm_logreg"],
-  "logreg_C_grid": [0.1, 1.0, 10.0],
+  "iid_split": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15,
+    "stratify": [
+      "category",
+      "label"
+    ]
+  },
+  "category_shift": {
+    "outer_folds": 10,
+    "target_category": "entire_category_held_out",
+    "source_split": [
+      0.7,
+      0.15,
+      0.15
+    ]
+  },
+  "models": [
+    "majority",
+    "metadata_logreg",
+    "tfidf_logreg",
+    "minilm_logreg"
+  ],
+  "logreg_C_grid": [
+    0.1,
+    1,
+    10
+  ],
   "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
   "filtering": {
     "score": "estimated_probability_of_CG_label",
     "exclude_when": "score_greater_than_or_equal_to_threshold",
     "reference_threshold": 0.5,
     "validation_max_OR_exclusion": 0.05,
-    "candidate_thresholds": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.01]
+    "candidate_thresholds": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.01
+    ]
   },
   "rating_simulation": {
     "reference_OR_reviews": 50,
-    "added_CG_counts": [0, 5, 15, 50],
-    "directions": {"positive": [4, 5], "negative": [1, 2]},
+    "added_CG_counts": [
+      0,
+      5,
+      15,
+      50
+    ],
+    "directions": {
+      "positive": [
+        4,
+        5
+      ],
+      "negative": [
+        1,
+        2
+      ]
+    },
     "replicates_per_category_condition": 100,
     "same_batch_ids_for_all_methods": true,
     "empty_retained_group": "undefined_report_failure_and_coverage",
     "product_level_claims": false
   },
-  "uncertainty": {"bootstrap_replicates": 1000, "confidence_level": 0.95},
-  "test_selection_rule": "no_hyperparameter_threshold_or_model_selection_from_target_test_results"
+  "uncertainty": {
+    "bootstrap_replicates": 1000,
+    "confidence_level": 0.95
+  },
+  "test_selection_rule": "no_hyperparameter_threshold_or_model_selection_from_target_test_results",
+  "near_duplicates": {
+    "threshold": 0.85,
+    "min_tokens": 10,
+    "shingle_width": 3,
+    "candidate_retrieval": "global-frequency prefix index with exact Jaccard verification",
+    "short_review_rule": "identical nonempty token sequence",
+    "cross_category_family_policy": "quarantine related source rows in each held-out-category fold"
+  }
 }

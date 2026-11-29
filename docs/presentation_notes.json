@@ -1,0 +1,131 @@
+{
+  "title": "ReviewLens",
+  "page_id": "page_625c56155c44819192bc032d73eebccb",
+  "target_seconds": 335,
+  "slides": [
+    {
+      "n": 1,
+      "speaker": "Shiva",
+      "start": "0:00",
+      "end": "0:25",
+      "title": "ReviewLens",
+      "script": "Hi, we are Shiva and Ashok. ReviewLens studies generated product reviews and their effect on ratings. Our project follows the Behavioral Evaluation and Robustness track. We ask whether a detector transfers to unseen product categories, preserves original criticism, and improves rating estimates when generated reviews are added.",
+      "sources": [
+        "reports/results_summary.json",
+        "docs/COURSE_REQUIREMENTS.md"
+      ]
+    },
+    {
+      "n": 2,
+      "speaker": "Shiva",
+      "start": "0:25",
+      "end": "1:00",
+      "title": "The benchmark measures review source",
+      "script": "We use the official Salminen and colleagues benchmark. It starts with forty thousand four hundred thirty-two reviews across ten product categories. After removing normalized duplicates, forty thousand four hundred five remain. OR identifies original source text and CG identifies GPT-2-generated text. These labels do not independently verify honesty. The release also lacks product IDs, reviewer IDs, and timestamps. Our rating experiments therefore use simulated category groups, rather than actual product histories.",
+      "sources": [
+        "https://doi.org/10.1016/j.jretconser.2021.102771",
+        "reports/data_preparation.json"
+      ]
+    },
+    {
+      "n": 3,
+      "speaker": "Shiva",
+      "start": "1:00",
+      "end": "1:35",
+      "title": "Category transfer tests a harder question",
+      "script": "We protect evaluation boundaries by keeping detected near-duplicate families together. First, an ordinary split gives us training, validation, and test sets. Then ten outer folds each hold out an entire category. The other nine categories supply training, source validation, and source control. Only source validation chooses model regularization and filtering thresholds. Comparing the same fitted model on source control and target reveals a transfer gap. Across four models and eleven manifests, we complete forty-four runs.",
+      "sources": [
+        "configs/protocol.json",
+        "docs/PROTOCOL_FREEZE.md",
+        "reports/data_preparation.json"
+      ]
+    },
+    {
+      "n": 4,
+      "speaker": "Ashok",
+      "start": "1:35",
+      "end": "2:05",
+      "title": "Four models separate simple signals from text",
+      "script": "Our controls are a majority predictor and a logistic classifier using review length and star rating. The lexical model uses word unigrams and bigrams with TF-IDF. The semantic model freezes a pinned MiniLM sentence encoder and trains a logistic head on its embeddings. Validation chooses C from point one, one, and ten. We do not fine-tune the encoder, so the comparison concerns these specific pipelines rather than every transformer detector.",
+      "sources": [
+        "configs/models.json",
+        "https://aclanthology.org/D19-1410/",
+        "https://arxiv.org/abs/2002.10957",
+        "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+      ]
+    },
+    {
+      "n": 5,
+      "speaker": "Ashok",
+      "start": "2:05",
+      "end": "2:40",
+      "title": "The lexical model leads on unseen categories",
+      "script": "The simple lexical model leads. TF-IDF achieves generated-class F1 of point nine four three on the ordinary split and point nine one zero averaged equally across held-out categories. MiniLM reaches point eight zero seven and point seven six six. The paired target F1 difference favors TF-IDF by about fourteen percentage points, with a family-bootstrap interval that excludes zero. Both text models degrade under category shift. We interpret this as a benchmark-specific result, and do not claim that semantic models always perform worse.",
+      "sources": [
+        "reports/results_summary.json",
+        "reports/macro_category_comparison.json"
+      ]
+    },
+    {
+      "n": 6,
+      "speaker": "Shiva",
+      "start": "2:40",
+      "end": "3:10",
+      "title": "Original criticism survives more often",
+      "script": "For filtering, source validation maximizes generated-review removal while excluding at most five percent of original reviews. On targets, low-star originals are removed less often than high-star originals. TF-IDF excludes one point eight six percent of one-to-two-star originals, versus four percent of four-to-five-star originals. That is reassuring for criticism in this dataset. However, five model-category combinations exceed the source five-percent constraint after transfer. We report those violations without retuning on target labels.",
+      "sources": [
+        "reports/results_summary.json",
+        "reports/evaluation_results.json"
+      ]
+    },
+    {
+      "n": 7,
+      "speaker": "Ashok",
+      "start": "3:10",
+      "end": "3:40",
+      "title": "Short reviews remain the hardest cases",
+      "script": "Our exploratory error analysis uses the full target populations, rather than treating a selected error sample as representative. Reviews shorter than thirty words are hardest for both models. TF-IDF's error rate is about fifteen percent there, compared with under three percent for texts of a hundred words or more. MiniLM shows the same direction. Both models also make highly confident errors. These are descriptive associations, so length and confidence alone cannot tell us whether a reviewer is honest.",
+      "sources": [
+        "reports/error_analysis.json",
+        "docs/ERROR_ANALYSIS.md"
+      ]
+    },
+    {
+      "n": 8,
+      "speaker": "Shiva",
+      "start": "3:40",
+      "end": "4:20",
+      "title": "Filtering reduces simulated rating distortion",
+      "script": "Each simulation samples fifty original reference reviews, then adds generated reviews from the same category. All methods receive identical batches. Here we show fifty added reviews, or fifty percent contamination. TF-IDF lowers positive-injection star error from point two five five to point zero six six. Under negative injection it lowers error from one point three eight five to point three three six. Removing the same number of random reviews does not produce that gain. But without any generated injection, filtering still shifts the original mean slightly. Recovery therefore has a clean-data cost, and the reference remains a sampled OR average.",
+      "sources": [
+        "reports/simulation_results.json",
+        "reports/results_summary.json"
+      ]
+    },
+    {
+      "n": 9,
+      "speaker": "Ashok",
+      "start": "4:20",
+      "end": "5:05",
+      "title": "Local demonstration",
+      "script": "The local app makes this tradeoff inspectable. I upload our small synthetic CSV and choose the real TF-IDF artifact. We can see generated-source scores, apply the validation threshold, and compare the original and filtered means alongside retained counts. The app also shows weighted terms and exports scored rows. If we remove every row, the filtered rating becomes undefined. These sample texts are for demonstrating the interface and have no fraud ground truth. A displayed score does not certify honesty.",
+      "action": "Switch to the running Streamlit app. Upload examples/demo_reviews.csv, choose TF-IDF and score. Point to scores, retained count, means, and one term explanation. Briefly choose retain-all or change threshold, then show export. Pre-open the app and select the file before recording to avoid delays. Return to slide 10.",
+      "sources": [
+        "src/reviewlens/demo.py",
+        "examples/demo_reviews.csv",
+        "reports/demo_verification.json"
+      ]
+    },
+    {
+      "n": 10,
+      "speaker": "Ashok",
+      "start": "5:05",
+      "end": "5:35",
+      "title": "A useful benchmark result with clear limits",
+      "script": "Our main finding is that a lexical baseline performs strongly, but accuracy alone misses transfer failures and rating side effects. Filtering improves simulated recovery while sometimes excluding original feedback. The next validation would use newer generators, independent platforms, and real product histories. We provide reproducible code, aggregate results, and an inspection app. The supported claim is generated-source detection on this benchmark. True ratings and verified review honesty remain beyond what these data establish. Thank you.",
+      "sources": [
+        "report/main.tex"
+      ]
+    }
+  ]
+}

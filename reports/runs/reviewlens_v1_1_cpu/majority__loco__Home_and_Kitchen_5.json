@@ -1,0 +1,59 @@
+{
+  "artifact_sha256": "80e0e9470709118dd193e832a8524c78b0abe020aa1254489bfcd76ff61dec47",
+  "candidates": [
+    {
+      "C": null,
+      "converged": true,
+      "fit_seconds": 0.003118199994787574,
+      "validation_metrics": {
+        "accuracy": 0.5002749770852429,
+        "auprc": 0.4997250229147571,
+        "auroc": 0.5,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.4997250229147571,
+        "f1_cg": 0.0,
+        "fn": 2726,
+        "fp": 0,
+        "macro_f1": 0.333455522971652,
+        "n": 5455,
+        "n_cg": 2726,
+        "n_or": 2729,
+        "precision_cg": null,
+        "recall_cg": 0.0,
+        "threshold": 0.5,
+        "tn": 2729,
+        "tp": 0,
+        "undefined_policy": "null for undefined ratios/ranking; fixed two-label macro-F1 uses zero for undefined class F1"
+      }
+    }
+  ],
+  "counts": {
+    "source_control_test": 5451,
+    "target_test": 4055,
+    "train": 25444,
+    "validation": 5455
+  },
+  "embedding_encoding_cost": "Shared frozen-cache construction recorded separately; not included in cached fold timings.",
+  "feature_count": 0,
+  "fold_id": "loco__Home_and_Kitchen_5",
+  "inference_seconds_by_role": {
+    "source_control_test": 4.4199987314641476e-05,
+    "target_test": 2.7699978090822697e-05,
+    "validation": 4.500034265220165e-06
+  },
+  "model_id": "majority",
+  "prediction_sha256": "3d099609a202cb1fce435e1b8cf7428edde8823e2edeac3d680316d5b3d326c8",
+  "preprocessing_seconds": 2.2799998987466097e-05,
+  "protocol_version": "1.1",
+  "recipe_hash": "b012c804ba5ecf5e347f67988cc14337e9b67806501f4988e35e3a9b2e29ebae",
+  "rss_note": "Point samples during the run; not a continuously measured peak.",
+  "run_id": "reviewlens_v1_1_cpu",
+  "sampled_process_rss_max_mib": 346.8125,
+  "selected_C": null,
+  "test_metrics_used_for_selection": false,
+  "threshold_selection": {
+    "selected_on": "majority_control_retain_all",
+    "threshold": 1.01
+  },
+  "total_fold_seconds": 0.11651989998063073
+}

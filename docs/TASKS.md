@@ -61,3 +61,17 @@ Begin extensions only after their gate. Scope priority is documented in PROJECT_
 ## Report ownership
 
 Shiva drafts data, evaluation, simulation, and statistical limitations. Ashok drafts models, architecture, runtime, and demo. Both write introduction, related work, synthesis, and conclusion; both review all sections. Contributions should be comparable and documented.
+
+## Shiva implementation checkpoint — November 27
+
+A01 is implemented and verified on the full dataset. A02 candidate manifests are generated and leakage checks pass; Ashok review remains before final freeze. A03/A04 utilities and command interfaces are implemented and tested, and 7,000 shared simulation batches are prepared. Real-model evaluation, E3 outcomes, and A05 result figures await Ashok’s predictions. See [the handoff](SHIVA_HANDOFF.md) and aggregate reports.
+
+## Combined implementation checkpoint — November 27
+
+Ashok B01–B05 are implemented and verified under the user’s authorization to execute both roles. All 44 model/fold runs, full evaluation, and all 7,000 simulation groups completed. Shiva’s A03–A05 real-output evaluations and figures now exist. The local demo and saved-artifact parity checks pass; the final suite has 33 checks. See [Ashok handoff](ASHOK_HANDOFF.md) and [measured results](MEASURED_RESULTS.md).
+
+X01 model evidence and X09 batch/group display/export are implemented. J01 independent human coding remains open (100-case private pack prepared). J02–J05 report, video, and submission remain. Automated execution/review does not imply a personal human signoff.
+
+## Delivery preparation checkpoint — November 27
+
+J01 analysis is now available as full-population exploratory diagnostics plus fourteen disclosed assistant-assisted examples (docs/ERROR_ANALYSIS.md). The original independent two-coder study remains unperformed and no agreement statistic is claimed. J02 has a seven-content-page NeurIPS 2026 review PDF with one reference page. J03 technical checks include source/hash/page/link/ZIP guards and 38 passing local tests; final personal review is still pending. J04 has ten editable slides and a 5:35 two-speaker recording script, as requested by the team. Recording/upload is for Shiva and Ashok. J05 has a verified review ZIP and a finalizer that requires real video details. No Canvas submission is claimed. See SUBMISSION.md for the exact remaining team actions and optional roadmap scope.

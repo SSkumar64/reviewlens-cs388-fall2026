@@ -1,0 +1,59 @@
+{
+  "artifact_sha256": "e73ab06ee049028d2ae80eece5ca551c3d35f115088fc18e04ef192ac7e22902",
+  "candidates": [
+    {
+      "C": null,
+      "converged": true,
+      "fit_seconds": 0.002802100032567978,
+      "validation_metrics": {
+        "accuracy": 0.5002774181616423,
+        "auprc": 0.49972258183835766,
+        "auroc": 0.5,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.49972258183835766,
+        "f1_cg": 0.0,
+        "fn": 2702,
+        "fp": 0,
+        "macro_f1": 0.33345660749506906,
+        "n": 5407,
+        "n_cg": 2702,
+        "n_or": 2705,
+        "precision_cg": null,
+        "recall_cg": 0.0,
+        "threshold": 0.5,
+        "tn": 2705,
+        "tp": 0,
+        "undefined_policy": "null for undefined ratios/ranking; fixed two-label macro-F1 uses zero for undefined class F1"
+      }
+    }
+  ],
+  "counts": {
+    "source_control_test": 5404,
+    "target_test": 4368,
+    "train": 25226,
+    "validation": 5407
+  },
+  "embedding_encoding_cost": "Shared frozen-cache construction recorded separately; not included in cached fold timings.",
+  "feature_count": 0,
+  "fold_id": "loco__Books_5",
+  "inference_seconds_by_role": {
+    "source_control_test": 3.550003748387098e-05,
+    "target_test": 2.3200002033263445e-05,
+    "validation": 3.999972250312567e-06
+  },
+  "model_id": "majority",
+  "prediction_sha256": "678be9b29f10969c30fa6d08252e44e35072fa2a5b0dd715d7375562c76af5bd",
+  "preprocessing_seconds": 2.5099958293139935e-05,
+  "protocol_version": "1.1",
+  "recipe_hash": "b012c804ba5ecf5e347f67988cc14337e9b67806501f4988e35e3a9b2e29ebae",
+  "rss_note": "Point samples during the run; not a continuously measured peak.",
+  "run_id": "reviewlens_v1_1_cpu",
+  "sampled_process_rss_max_mib": 322.13671875,
+  "selected_C": null,
+  "test_metrics_used_for_selection": false,
+  "threshold_selection": {
+    "selected_on": "majority_control_retain_all",
+    "threshold": 1.01
+  },
+  "total_fold_seconds": 0.09481369995046407
+}

@@ -1,82 +1,88 @@
 # ReviewLens
 
-**CS388 final project, Fall 2026 | Two-person team | Main track: Behavioral Evaluation and Robustness**
+**CS388 Fall 2026 · Shiva and Ashok · Behavioral Evaluation and Robustness**
 
-ReviewLens studies whether NLP detectors distinguish original Amazon reviews from generated reviews across product categories, and whether filtering reduces rating distortion without disproportionately excluding original negative reviews.
+ReviewLens tests whether generated-review detectors generalize across product categories and whether filtering reduces rating distortion while preserving original customer criticism.
 
-**Current stage:** detailed research plan and runnable preparation utilities. Model training, experiments, application, report, and video are planned work. No model performance results have been produced.
+**Implemented:** reproducible data preparation, four classifiers, pinned frozen MiniLM cache, 44 model/fold runs, evaluation, 7,000 simulated review groups, measured figures, and a local CSV/paste demonstration. **38 correctness tests pass.** The seven-content-page NeurIPS review report, error analysis, ten-slide presentation, and timed two-speaker script are prepared. Team review, author details, recording/upload, the final video link, and Canvas submission remain.
 
-## Start here with your teammate
+Start with [the report and submission guide](docs/SUBMISSION.md), [the recording script](docs/VIDEO_SCRIPT.md), [error analysis](docs/ERROR_ANALYSIS.md), and [measured results](docs/MEASURED_RESULTS.md), [Ashok's implementation handoff](docs/ASHOK_HANDOFF.md), and [task assignments](docs/TASKS.md).
 
-1. Read the [project plan](docs/PROJECT_PLAN.md) together. The [task board](docs/TASKS.md) assigns **Shiva to data/evaluation** and **Ashok to models/demo**.
-2. Agree on the [experiment protocol](docs/EXPERIMENT_PROTOCOL.md) before training or examining test outcomes.
-3. Follow the [timeline](docs/TIMELINE.md), [technical interfaces](docs/TECHNICAL_APPROACH.md), and [collaboration workflow](CONTRIBUTING.md).
-4. Check the [course requirements](docs/COURSE_REQUIREMENTS.md) and [report/video plan](docs/REPORT_AND_VIDEO.md).
+## Start the local demo
 
-## What we are building
-
-- A reproducible dataset audit and split pipeline.
-- Metadata, TF-IDF, and frozen sentence-embedding classifiers, with a trivial control.
-- Within-category and leave-one-category-out evaluations.
-- Positive/negative rating-group analysis and validation-selected filtering thresholds.
-- Controlled rating-manipulation experiments using simulated review groups.
-- A local demonstration for CSV uploads, review scores, filtering, and adjusted averages.
-- An extension roadmap covering additional robustness checks, explanations, and transfer studies.
-
-The dataset labels indicate **original (`OR`)** or **computer-generated (`CG`)** source. They do not independently establish real-world honesty. Use “generated-review score” and “estimated filtered average” in the demonstration. Restaurants, doctors, hospitals, and present-day generators require separate validation.
-
-## Verified dataset
-
-The [authors' dataset](https://osf.io/tyue9/) contains **40,432 rows**, **10 categories**, review text, 1–5-star ratings, and balanced OR/CG labels. The actual downloaded file was inspected on November 27, 2026. There are **27 duplicate rows after case/whitespace normalization**, with no conflicting normalized-text labels. See the [data card](docs/DATA_CARD.md) and [machine-readable audit](reports/data_profile.json).
-
-The file has no product IDs. Rating experiments therefore use explicitly simulated category-matched groups; their reference averages are not verified product-quality scores. Downloaded reviews are excluded from Git and the Canvas ZIP.
-
-## Setup
-
-Python **3.12–3.14** is the intended environment range. Preparation was verified locally with Python 3.14.4. Python 3.12 is a conservative choice for the future ML environment.
+After training or on the existing prepared workspace:
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements-tools.txt
-.venv\Scripts\python.exe scripts/download_dataset.py
-.venv\Scripts\python.exe scripts/profile_dataset.py
+.venv\Scripts\python.exe -m streamlit run src/reviewlens/demo.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-On macOS/Linux, use `.venv/bin/python` instead of `.venv\Scripts\python.exe`.
+Open http://127.0.0.1:8501 . This is a local application, not a publicly hosted prediction service.
 
-`requirements-tools.txt` requests **all MarkItDown format extras**. Service-backed capabilities require their own credentials or runtime tools; installing extras does not activate paid services. See the [capability matrix](docs/MARKITDOWN.md). `requirements-tools-lock.txt` captures the exact locally installed preparation environment.
+Upload a UTF-8 CSV with text (or text_/review), and optional rating/category/group_id; or paste reviews and optional ratings. The demo supports model selection, validation-derived or custom thresholds, retain-all, original/filtered averages, grouping, weighted-term evidence, and scored CSV export. Empty retained groups have undefined ratings.
 
-Future ML dependencies are listed separately in `requirements-ml.in`; installation and model execution belong to the task board. They have not been validated by the preparation work.
+## Actual results
+
+| Model | Ordinary test CG F1 | Mean CG F1 on unseen categories |
+|---|---:|---:|
+| TF-IDF + logistic regression | 0.9429 | 0.9095 |
+| Frozen MiniLM + logistic regression | 0.8074 | 0.7660 |
+
+The full comparison includes majority and length/rating baselines. MiniLM minus TF-IDF fixed-category F1 difference is -0.1434, with a 95% paired family-bootstrap interval [-0.1483,-0.1386]. Filtering reduces simulated manipulation error, but zero-injection controls reveal a small rating shift from removing original reviews. See [measured tables and limitations](docs/MEASURED_RESULTS.md).
+
+![Measured model comparison](reports/figures/model_comparison.png)
+
+## Dataset and label meaning
+
+The [authors' benchmark](https://github.com/joolsa/FakeReviews) has 40,432 reviews across ten product categories, with original (OR) and GPT-2-generated (CG) source labels and 1–5-star ratings. Preparation removes 27 normalized duplicate rows, leaving 40,405, and groups near-identical text to protect split boundaries.
+
+OR/CG labels do not independently verify honesty. There are no product IDs. Rating experiments use explicitly simulated category-matched groups and OR reference means, not verified product-quality ratings. Restaurants, doctors, hospitals, and newer generators need separate validation.
+
+See the [data card](docs/DATA_CARD.md), [protocol](docs/EXPERIMENT_PROTOCOL.md), and [execution freeze](docs/PROTOCOL_FREEZE.md).
+
+## Reproduce
+
+The pinned environment was verified on Windows/Python 3.14.4. Start from this branch while the implementation PR is open:
+
+```powershell
+git clone --branch ashok/models-demo https://github.com/SSkumar64/reviewlens-cs388-fall2026.git
+cd reviewlens-cs388-fall2026
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+.venv\Scripts\python.exe -m pip install -r requirements-models.txt
+.venv\Scripts\python.exe -m pip install --no-deps --editable .
+.venv\Scripts\python.exe scripts/download_dataset.py
+.venv\Scripts\python.exe -m reviewlens.prepare
+.venv\Scripts\python.exe -m reviewlens.simulate --prepare-batches
+.venv\Scripts\python.exe -m reviewlens.embeddings
+.venv\Scripts\python.exe -m reviewlens.train --experiment all --model all --all-folds --run-id reproduction_cpu
+```
+
+Complete evaluation/simulation/results commands, a fast TF-IDF-only path, cache behavior, and artifact contracts are in [ASHOK_HANDOFF.md](docs/ASHOK_HANDOFF.md). Use a new run ID for a changed recipe. Trained artifacts and downloaded data stay local.
+
+## Tests
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r requirements-test.txt
+.venv\Scripts\python.exe -m pip install --no-deps --editable .
+.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Synthetic tests require no review dataset or model download. The GitHub workflow runs the same suite. Tests cover family-safe splits, hand-worked metrics, validation-only thresholds, complete prediction populations, artifact tampering, probability orientation, cache checks, saved models, and CSV/application behavior.
 
 ## Microsoft MarkItDown
 
-[Microsoft MarkItDown](https://github.com/microsoft/markitdown) converts source documents into searchable Markdown. It is used for course-material extraction and future literature notes. The review classifiers are separate components.
-
-Convert your local handout:
+[Microsoft MarkItDown](https://github.com/microsoft/markitdown) handles supporting-document extraction. Its complete optional dependency set is installed separately with requirements-tools.txt; ten local format smoke checks passed. Service-backed capabilities need their own configuration. Review CSVs stay structured for training.
 
 ```powershell
+.venv\Scripts\python.exe -m pip install -r requirements-tools.txt
 .venv\Scripts\python.exe scripts/convert_materials.py "CS388_Final_Project_Fall2026 (1).pdf" --output docs/source/course_handout.md
 ```
 
-The script accepts a local format supported by the installed MarkItDown package. It records source and output hashes plus the converter version. Converted source files stay local; the public repository contains a concise requirements summary and links to the original materials.
+See [the full capability matrix](docs/MARKITDOWN.md). Source PDFs, extracted handouts, review texts, caches, trained models, and row-level results are excluded from Git.
 
-## Planning map
+## Team documents and deliverables
 
-| Document | Purpose |
-|---|---|
-| [Project plan](docs/PROJECT_PLAN.md) | Question, hypotheses, scope, milestones, risks |
-| [Technical approach](docs/TECHNICAL_APPROACH.md) | Architecture, module ownership, data contracts, acceptance checks |
-| [Experiment protocol](docs/EXPERIMENT_PROTOCOL.md) | Splits, models, thresholds, metrics, simulation, statistical limits |
-| [Task board](docs/TASKS.md) | Two-person assignments, estimates, dependencies, completion criteria |
-| [Timeline](docs/TIMELINE.md) | November 27–December 4 milestones and cutoffs |
-| [Data card](docs/DATA_CARD.md) | Verified facts, provenance, label limitations |
-| [Report and video](docs/REPORT_AND_VIDEO.md) | Seven-page outline, figures, presentation timing |
-| [Course requirements](docs/COURSE_REQUIREMENTS.md) | Rubric mapping and submission checklist |
-| [MarkItDown capabilities](docs/MARKITDOWN.md) | Complete format/service roadmap and actual verification status |
-| [Sources](docs/SOURCES.md) | Primary literature and tooling references |
-
-## Submission target
-
-**Friday, December 4, 2026, 11:59 p.m. America/Chicago:** one Canvas ZIP with code and a 6–8-page NeurIPS 2026 report PDF, excluding references. Include the unlisted 5–6-minute YouTube video link near the top of the PDF. One teammate submits after both join the appropriate FP-Team group. The ZIP excludes datasets and video files.
-
-This public repository contains original planning documents, helper scripts, and aggregate metadata. It does not redistribute the course PDFs, downloaded review texts, model caches, or credentials.
+- [Project plan](docs/PROJECT_PLAN.md), [technical interfaces](docs/TECHNICAL_APPROACH.md), [collaboration](CONTRIBUTING.md).
+- [Shiva handoff](docs/SHIVA_HANDOFF.md), [Ashok handoff](docs/ASHOK_HANDOFF.md), [task board](docs/TASKS.md).
+- [Timeline](docs/TIMELINE.md), [report/video outline](docs/REPORT_AND_VIDEO.md), [sources](docs/SOURCES.md).
+- [Course requirements](docs/COURSE_REQUIREMENTS.md): December 4, 2026, 11:59 p.m. Central; one Canvas ZIP with code and a 6–8-page NeurIPS 2026 PDF excluding references. Include an unlisted 5–6-minute video link near the PDF top. Exclude datasets and video files.

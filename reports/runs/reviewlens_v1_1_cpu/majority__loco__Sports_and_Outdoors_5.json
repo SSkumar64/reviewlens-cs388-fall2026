@@ -1,0 +1,59 @@
+{
+  "artifact_sha256": "8ef290da8c6e91bac5659da9a60e725b3497c126b9c7a58cb5496c75a85bc144",
+  "candidates": [
+    {
+      "C": null,
+      "converged": true,
+      "fit_seconds": 0.0027122999890707433,
+      "validation_metrics": {
+        "accuracy": 0.5002741729117163,
+        "auprc": 0.49972582708828367,
+        "auroc": 0.5,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.49972582708828367,
+        "f1_cg": 0.0,
+        "fn": 2734,
+        "fp": 0,
+        "macro_f1": 0.3334551656920078,
+        "n": 5471,
+        "n_cg": 2734,
+        "n_or": 2737,
+        "precision_cg": null,
+        "recall_cg": 0.0,
+        "threshold": 0.5,
+        "tn": 2737,
+        "tp": 0,
+        "undefined_policy": "null for undefined ratios/ranking; fixed two-label macro-F1 uses zero for undefined class F1"
+      }
+    }
+  ],
+  "counts": {
+    "source_control_test": 5468,
+    "target_test": 3943,
+    "train": 25523,
+    "validation": 5471
+  },
+  "embedding_encoding_cost": "Shared frozen-cache construction recorded separately; not included in cached fold timings.",
+  "feature_count": 0,
+  "fold_id": "loco__Sports_and_Outdoors_5",
+  "inference_seconds_by_role": {
+    "source_control_test": 6.739998934790492e-05,
+    "target_test": 3.63999861292541e-05,
+    "validation": 1.4999532140791416e-06
+  },
+  "model_id": "majority",
+  "prediction_sha256": "dfab286f06fd3455fa4788104c56050925ce5d6378ab3d5b664e6bb381d9621f",
+  "preprocessing_seconds": 2.3800006601959467e-05,
+  "protocol_version": "1.1",
+  "recipe_hash": "b012c804ba5ecf5e347f67988cc14337e9b67806501f4988e35e3a9b2e29ebae",
+  "rss_note": "Point samples during the run; not a continuously measured peak.",
+  "run_id": "reviewlens_v1_1_cpu",
+  "sampled_process_rss_max_mib": 361.5625,
+  "selected_C": null,
+  "test_metrics_used_for_selection": false,
+  "threshold_selection": {
+    "selected_on": "majority_control_retain_all",
+    "threshold": 1.01
+  },
+  "total_fold_seconds": 0.1069166999659501
+}

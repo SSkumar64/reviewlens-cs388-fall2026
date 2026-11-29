@@ -1,0 +1,44 @@
+{
+  "completed_model_folds": 44,
+  "folds": [
+    "iid",
+    "loco__Books_5",
+    "loco__Clothing_Shoes_and_Jewelry_5",
+    "loco__Electronics_5",
+    "loco__Home_and_Kitchen_5",
+    "loco__Kindle_Store_5",
+    "loco__Movies_and_TV_5",
+    "loco__Pet_Supplies_5",
+    "loco__Sports_and_Outdoors_5",
+    "loco__Tools_and_Home_Improvement_5",
+    "loco__Toys_and_Games_5"
+  ],
+  "model_results_available": true,
+  "models": [
+    "majority",
+    "metadata_logreg",
+    "tfidf_logreg",
+    "minilm_logreg"
+  ],
+  "recipe": {
+    "code_sha256": {
+      "embeddings.py": "ddba70236bb3538e1ea26dd298914c29156a5b9b059a2fc6126a4b73e041f7ba",
+      "models.py": "14f82a06f8f3dafffa47051d335f990a90aa5ae57f796336badf8fb2e79370af",
+      "train.py": "4472030522c3e0ba82bacfa0c596dc01f429d1920731bacb75e98982694c2758"
+    },
+    "preparation_report_sha256": "4304b7f157d5ca3efa38bc70341b11c9635f7251008a07f8bd88da81268366be",
+    "protocol_sha256": "026aced17de133546409b14ab9e5c002bf595f47b89681f1d191124d176297de",
+    "python": "3.14.4",
+    "settings_sha256": "9852f32d0eb1c271ecc744da78ddac41fb09a153c5a75e7b1151ccb7568b0095",
+    "solver": "liblinear",
+    "versions": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    }
+  },
+  "recipe_hash": "b012c804ba5ecf5e347f67988cc14337e9b67806501f4988e35e3a9b2e29ebae",
+  "run_id": "reviewlens_v1_1_cpu",
+  "status": "completed_requested_scope"
+}

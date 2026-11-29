@@ -1,0 +1,44 @@
+"""Check the submission boundary with synthetic files; no PDF/TeX dependency."""
+import argparse,importlib.util,json,tempfile,unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+def module(name):
+    spec=importlib.util.spec_from_file_location(name,ROOT/"scripts"/(name+".py"))
+    m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+build=module("build_report");package=module("create_submission")
+class DeliveryTests(unittest.TestCase):
+    def test_video_host_and_id(self):
+        self.assertEqual(build.youtube_url("https://youtu.be/Abcdef123_-?t=2"),"https://www.youtube.com/watch?v=Abcdef123_-")
+        for value in ["https://youtube.com.evil.test/watch?v=Abcdef123_-","http://youtube.com/watch?v=Abcdef123_-",
+                      "https://youtube.com/watch?v=short","https://youtube.com/watch?v=Abcdef123_-&v=Otherid1234",
+                      "https://user@youtube.com/watch?v=Abcdef123_-"]:
+            with self.subTest(value=value),self.assertRaises(ValueError):build.youtube_url(value)
+    def test_final_needs_real_recording_assertions(self):
+        args=argparse.Namespace(final=True,shiva_name="Shiva",ashok_name="Ashok",video_url="https://youtu.be/Abcdef123_-",
+            confirm_video_unlisted=False,video_duration_seconds=335)
+        with self.assertRaises(ValueError):build.validate_final(args)
+        args.confirm_video_unlisted=True;args.video_duration_seconds=299
+        with self.assertRaises(ValueError):build.validate_final(args)
+        args.video_duration_seconds=335;build.validate_final(args)
+    def test_literal_author_text(self):
+        self.assertEqual(build.latex_text("A&B_50%"),r"A\&B\_50\%")
+        self.assertNotIn("\n",build.latex_text("Name\nSurname"))
+    def test_package_omits_downloads_and_private_text(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            for name in ["src/a.py","docs/guide.md","examples/demo_reviews.csv","data/raw/reviews.csv","outputs/private.csv",
+                         "reports/private/text.json","report/build/main.tex","docs/source/handout.md",".env","models/m.joblib"]:
+                f=root/name;f.parent.mkdir(parents=True,exist_ok=True);f.write_text("synthetic")
+            self.assertEqual({x.relative_to(root).as_posix() for x in package.source_files(root)},
+                {"src/a.py","docs/guide.md","examples/demo_reviews.csv"})
+    def test_packaging_requires_fresh_report(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);pdf=root/"output/pdf/report.pdf";pdf.parent.mkdir(parents=True);pdf.write_bytes(b"synthetic pdf")
+            source=root/"report/main.tex";source.parent.mkdir();source.write_text("version one")
+            receipt={"final":False,"content_pages":7,"pdf":"output/pdf/report.pdf","pdf_sha256":package.sha_bytes(pdf.read_bytes()),
+                "sources_sha256":{"report/main.tex":package.sha_bytes(source.read_bytes())}}
+            self.assertEqual(package.validate_receipt(root,receipt,False),pdf)
+            with self.assertRaises(ValueError):package.validate_receipt(root,receipt,True)
+            source.write_text("version two")
+            with self.assertRaises(ValueError):package.validate_receipt(root,receipt,False)
+if __name__=="__main__":unittest.main()

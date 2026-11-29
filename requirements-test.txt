@@ -1,0 +1,4 @@
+# Fast synthetic checks; no model downloads or review dataset required.
+-r requirements-eval.txt
+streamlit==1.67.0
+psutil==7.2.2

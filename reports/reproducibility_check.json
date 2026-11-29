@@ -1,0 +1,22 @@
+{
+  "artifact_hashes_equal": true,
+  "code_hashes_equal": true,
+  "correctness_tests": 21,
+  "dependencies": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  },
+  "independent_process_hash_seed": 777,
+  "model_results_available": false,
+  "near_duplicate_audits_equal": true,
+  "processed_artifacts_compared": 15,
+  "protocol_sha256": "026aced17de133546409b14ab9e5c002bf595f47b89681f1d191124d176297de",
+  "python_version": "3.14.4",
+  "reversed_input_batch_hash_equal": true,
+  "simulation_batch_sha256": "412f793b7ff4f3809c9ed0a3048b782ec51c923e15f36ca94bb1dd9a6ed46dae",
+  "simulation_batches": 7000,
+  "status": "passed",
+  "test_command": "python -m unittest discover -s tests -v"
+}

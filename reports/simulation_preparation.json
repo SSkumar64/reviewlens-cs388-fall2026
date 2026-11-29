@@ -1,0 +1,51 @@
+{
+  "batch_count": 7000,
+  "batch_file_sha256": "412f793b7ff4f3809c9ed0a3048b782ec51c923e15f36ca94bb1dd9a6ed46dae",
+  "by_category": {
+    "Books_5": 700,
+    "Clothing_Shoes_and_Jewelry_5": 700,
+    "Electronics_5": 700,
+    "Home_and_Kitchen_5": 700,
+    "Kindle_Store_5": 700,
+    "Movies_and_TV_5": 700,
+    "Pet_Supplies_5": 700,
+    "Sports_and_Outdoors_5": 700,
+    "Tools_and_Home_Improvement_5": 700,
+    "Toys_and_Games_5": 700
+  },
+  "conditions": [
+    [
+      "negative",
+      5
+    ],
+    [
+      "negative",
+      15
+    ],
+    [
+      "negative",
+      50
+    ],
+    [
+      "none",
+      0
+    ],
+    [
+      "positive",
+      5
+    ],
+    [
+      "positive",
+      15
+    ],
+    [
+      "positive",
+      50
+    ]
+  ],
+  "dataset_sha256": "ea03422988824bc917b5f7217e3867e27b597c647d5261adfae73cd7a85e1e1a",
+  "interpretation": "Category-matched simulated groups, not actual product histories or verified true ratings.",
+  "protocol_version": "1.1",
+  "seed": 42,
+  "status": "batches_only_no_model_results"
+}

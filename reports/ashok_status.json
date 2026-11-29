@@ -1,0 +1,35 @@
+{
+  "authorized_scope": "Both role implementations requested by user; no human signoff claimed",
+  "completed_extensions": [
+    "X01",
+    "X09"
+  ],
+  "completed_model_folds": 44,
+  "completed_tasks": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05"
+  ],
+  "correctness_tests": 33,
+  "demo_url": "http://127.0.0.1:8501",
+  "model_artifacts_and_predictions_local_only": true,
+  "model_results_available": true,
+  "models": [
+    "majority",
+    "metadata_logreg",
+    "tfidf_logreg",
+    "minilm_logreg"
+  ],
+  "owner": "Ashok",
+  "remaining_joint_work": [
+    "independent human error coding",
+    "6-8 page NeurIPS report",
+    "5-6 minute unlisted video",
+    "final ZIP and Canvas submission"
+  ],
+  "simulation_batches": 7000,
+  "simulation_method_batch_results": 70000,
+  "validated_prediction_groups": 128
+}

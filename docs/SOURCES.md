@@ -25,3 +25,8 @@ The seven research papers above are candidates within the handout's suggested li
 - [Older example report 2](https://www.cs.utexas.edu/~gdurrett/courses/online-course/project-ex-2.pdf)
 
 Older reports illustrate structure and analysis, not the current format/page requirements.
+
+## Evaluation implementation references
+
+- [scikit-learn average precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html): CG ranking metric convention.
+- [scikit-learn ROC AUC](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html): ranking metric implementation; undefined single-class populations are reported explicitly.

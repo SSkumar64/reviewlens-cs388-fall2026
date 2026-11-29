@@ -33,3 +33,14 @@ Thumbs.db
 *.npz
 *.parquet
 *.log
+
+# Package/build metadata
+*.egg-info/
+build/
+dist/
+
+# Local Streamlit credentials
+.streamlit/secrets.toml
+
+# Submission archives are local deliverables, not repository source.
+/output/submission/

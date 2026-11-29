@@ -1,0 +1,525 @@
+{
+  "artifacts": {
+    "duplicate_audit.csv": {
+      "rows": 27,
+      "sha256": "d90ba726634317dad36dc5501b280a0a919e10aab7d13a71cac27730aea72570"
+    },
+    "manifests/iid.csv": {
+      "rows": 40405,
+      "sha256": "809813132ce0105176a09d20cd70ae07f0ce609760e67e7f95e36819e9a662e0"
+    },
+    "manifests/loco__Books_5.csv": {
+      "rows": 40405,
+      "sha256": "cd9e78b1f2e68d19f150a8d331c1bd61929de518fb1e2a09e199678c8e6ac6c6"
+    },
+    "manifests/loco__Clothing_Shoes_and_Jewelry_5.csv": {
+      "rows": 40405,
+      "sha256": "ec1f85d49235e71af6f13d3d23ea3f4a97f324b4bd023622b1b6a32a5c606950"
+    },
+    "manifests/loco__Electronics_5.csv": {
+      "rows": 40405,
+      "sha256": "fb328ea9ee0be47f1114551160edce0987ab74f57454fe59e2bd8ac353d07f97"
+    },
+    "manifests/loco__Home_and_Kitchen_5.csv": {
+      "rows": 40405,
+      "sha256": "ae81bf395b8bf3ccaca8a26a1d93f63080397bf9fa5a3ad300549d5300a7e22d"
+    },
+    "manifests/loco__Kindle_Store_5.csv": {
+      "rows": 40405,
+      "sha256": "1a62bfe0b07d1aa0141cc550bb7da92f98be1f516c7ed4d7742a89d32396aff4"
+    },
+    "manifests/loco__Movies_and_TV_5.csv": {
+      "rows": 40405,
+      "sha256": "6f588dc4ce2e0101feffdd0d5bfe563b278045e300f46479303d1c40107d2597"
+    },
+    "manifests/loco__Pet_Supplies_5.csv": {
+      "rows": 40405,
+      "sha256": "3575c6e5f0fc947f6da273aa17f26537c856d52f159716f808e9fc143473fc7b"
+    },
+    "manifests/loco__Sports_and_Outdoors_5.csv": {
+      "rows": 40405,
+      "sha256": "c8553000c9b00c8c4c9bcf8e1bd147acae7425e6d5d2e49302956d23089fd12a"
+    },
+    "manifests/loco__Tools_and_Home_Improvement_5.csv": {
+      "rows": 40405,
+      "sha256": "2381cffda8f5782efb6ce2d8094ab324c1ce00dccf5ab0baba12748e1752b227"
+    },
+    "manifests/loco__Toys_and_Games_5.csv": {
+      "rows": 40405,
+      "sha256": "bae63eb0acc34ba6f405b9ba7f58b623c766c83f9d141bfaaa00980214d5d99d"
+    },
+    "near_duplicate_edges.csv": {
+      "rows": 105,
+      "sha256": "a07d8827eefd67e9e29b6604db89cdccb3c65556a69a45439df3185d57506cae"
+    },
+    "quarantine.csv": {
+      "rows": 0,
+      "sha256": "fcec63abf41fded916f0378515055c2aec6d230b0bbbce48af29a4ecf60c2ed4"
+    },
+    "reviews.csv": {
+      "rows": 40405,
+      "sha256": "17f560068d62870180501a0ab49af12c5a94c974836dfbf37780761e4c546b24"
+    }
+  },
+  "code_hashes": {
+    "data.py": "18d8a9ac56dbb2656474c9797efb65e36c48d1def8d4b60c24de2a05ad4bf836",
+    "duplicates.py": "af1f2bb21794b8d0e1beb51d3599fa84736a3b1b918fcb0d6735a8e756efb304",
+    "io.py": "bf87017052f9a5a8a99efd61895dd5590800d242086bf40e5761ad778532a6e6",
+    "prepare.py": "e70666c739e2564e19bc7ca6362bdf7077ae130413298997cea4cd6d96dd72e9",
+    "splits.py": "50b4eb0e7f88fcf417533436eb4131cf6c5c43c901c7c52dca566a7b58de63b5"
+  },
+  "folds": [
+    {
+      "family_overlap_across_roles": 0,
+      "fold_id": "iid",
+      "quarantined_source_rows": 0,
+      "roles": {
+        "test": {
+          "labels": {
+            "CG": 3027,
+            "OR": 3032
+          },
+          "n": 6059
+        },
+        "train": {
+          "labels": {
+            "CG": 14133,
+            "OR": 14150
+          },
+          "n": 28283
+        },
+        "validation": {
+          "labels": {
+            "CG": 3030,
+            "OR": 3033
+          },
+          "n": 6063
+        }
+      },
+      "target_category": null
+    },
+    {
+      "family_overlap_across_roles": 0,
+      "fold_id": "loco__Books_5",
+      "quarantined_source_rows": 0,
+      "roles": {
+        "source_control_test": {
+          "labels": {
+            "CG": 2700,
+            "OR": 2704
+          },
+          "n": 5404
+        },
+        "target_test": {
+          "labels": {
+            "CG": 2183,
+            "OR": 2185
+          },
+          "n": 4368
+        },
+        "train": {
+          "labels": {
+            "CG": 12605,
+            "OR": 12621
+          },
+          "n": 25226
+        },
+        "validation": {
+          "labels": {
+            "CG": 2702,
+            "OR": 2705
+          },
+          "n": 5407
+        }
+      },
+      "target_category": "Books_5"
+    },
+    {
+      "family_overlap_across_roles": 0,
+      "fold_id": "loco__Clothing_Shoes_and_Jewelry_5",
+      "quarantined_source_rows": 0,
+      "roles": {
+        "source_control_test": {
+          "labels": {
+            "CG": 2739,
+            "OR": 2743
+          },
+          "n": 5482
+        },
+        "target_test": {
+          "labels": {
+            "CG": 1921,
+            "OR": 1924
+          },
+          "n": 3845
+        },
+        "train": {
+          "labels": {
+            "CG": 12788,
+            "OR": 12804
+          },
+          "n": 25592
+        },
+        "validation": {
+          "labels": {
+            "CG": 2742,
+            "OR": 2744
+          },
+          "n": 5486
+        }
+      },
+      "target_category": "Clothing_Shoes_and_Jewelry_5"
+    },
+    {
+      "family_overlap_across_roles": 0,
+      "fold_id": "loco__Electronics_5",
+      "quarantined_source_rows": 0,
+      "roles": {
+        "source_control_test": {
+          "labels": {
+            "CG": 2728,
+            "OR": 2733
+          },
+          "n": 5461
+        },
+        "target_test": {
+          "labels": {
+            "CG": 1994,
+            "OR": 1994
+          },
+          "n": 3988
+        },
+        "train": {
+          "labels": {
+            "CG": 12737,
+            "OR": 12754
+          },
+          "n": 25491
+        },
+        "validation": {
+          "labels": {
+            "CG": 2731,
+            "OR": 2734
+          },
+          "n": 5465
+        }
+      },
+      "target_category": "Electronics_5"
+    },
+    {
+      "family_overlap_across_roles": 0,
+      "fold_id": "loco__Home_and_Kitchen_5",
+      "quarantined_source_rows": 0,
+      "roles": {
+        "source_control_test": {
+          "labels": {
+            "CG": 2723,
+            "OR": 2728
+          },
+          "n": 5451
+        },
+        "target_test": {
+          "labels": {
+            "CG": 2027,
+            "OR": 2028
+          },
+          "n": 4055
+        },
+        "train": {
+          "labels": {
+            "CG": 12714,
+            "OR": 12730
+          },
+          "n": 25444
+        },
+        "validation": {
+          "labels": {
+            "CG": 2726,
+            "OR": 2729
+          },
+          "n": 5455
+        }
+      },
+      "target_category": "Home_and_Kitchen_5"
+    },
+    {
+      "family_overlap_across_roles": 0,
+      "fold_id": "loco__Kindle_Store_5",
+      "quarantined_source_rows": 0,
+      "roles": {
+        "source_control_test": {
+          "labels": {
+            "CG": 2673,
+            "OR": 2677
+          },
+          "n": 5350
+        },
+        "target_test": {
+          "labels": {
+            "CG": 2362,
+            "OR": 2365
+          },
+          "n": 4727
+        },
+        "train": {
+          "labels": {
+            "CG": 12479,
+            "OR": 12495
+          },
+          "n": 24974
+        },
+        "validation": {
+          "labels": {
+            "CG": 2676,
+            "OR": 2678
+          },
+          "n": 5354
+        }
+      },
+      "target_category": "Kindle_Store_5"
+    },
+    {
+      "family_overlap_across_roles": 0,
+      "fold_id": "loco__Movies_and_TV_5",
+      "quarantined_source_rows": 0,
+      "roles": {
+        "source_control_test": {
+          "labels": {
+            "CG": 2758,
+            "OR": 2763
+          },
+          "n": 5521
+        },
+        "target_test": {
+          "labels": {
+            "CG": 1791,
+            "OR": 1794
+          },
+          "n": 3585
+        },
+        "train": {
+          "labels": {
+            "CG": 12880,
+            "OR": 12894
+          },
+          "n": 25774
+        },
+        "validation": {
+          "labels": {
+            "CG": 2761,
+            "OR": 2764
+          },
+          "n": 5525
+        }
+      },
+      "target_category": "Movies_and_TV_5"
+    },
+    {
+      "family_overlap_across_roles": 0,
+      "fold_id": "loco__Pet_Supplies_5",
+      "quarantined_source_rows": 0,
+      "roles": {
+        "source_control_test": {
+          "labels": {
+            "CG": 2708,
+            "OR": 2713
+          },
+          "n": 5421
+        },
+        "target_test": {
+          "labels": {
+            "CG": 2124,
+            "OR": 2126
+          },
+          "n": 4250
+        },
+        "train": {
+          "labels": {
+            "CG": 12647,
+            "OR": 12662
+          },
+          "n": 25309
+        },
+        "validation": {
+          "labels": {
+            "CG": 2711,
+            "OR": 2714
+          },
+          "n": 5425
+        }
+      },
+      "target_category": "Pet_Supplies_5"
+    },
+    {
+      "family_overlap_across_roles": 0,
+      "fold_id": "loco__Sports_and_Outdoors_5",
+      "quarantined_source_rows": 0,
+      "roles": {
+        "source_control_test": {
+          "labels": {
+            "CG": 2732,
+            "OR": 2736
+          },
+          "n": 5468
+        },
+        "target_test": {
+          "labels": {
+            "CG": 1970,
+            "OR": 1973
+          },
+          "n": 3943
+        },
+        "train": {
+          "labels": {
+            "CG": 12754,
+            "OR": 12769
+          },
+          "n": 25523
+        },
+        "validation": {
+          "labels": {
+            "CG": 2734,
+            "OR": 2737
+          },
+          "n": 5471
+        }
+      },
+      "target_category": "Sports_and_Outdoors_5"
+    },
+    {
+      "family_overlap_across_roles": 0,
+      "fold_id": "loco__Tools_and_Home_Improvement_5",
+      "quarantined_source_rows": 0,
+      "roles": {
+        "source_control_test": {
+          "labels": {
+            "CG": 2738,
+            "OR": 2743
+          },
+          "n": 5481
+        },
+        "target_test": {
+          "labels": {
+            "CG": 1928,
+            "OR": 1929
+          },
+          "n": 3857
+        },
+        "train": {
+          "labels": {
+            "CG": 12783,
+            "OR": 12799
+          },
+          "n": 25582
+        },
+        "validation": {
+          "labels": {
+            "CG": 2741,
+            "OR": 2744
+          },
+          "n": 5485
+        }
+      },
+      "target_category": "Tools_and_Home_Improvement_5"
+    },
+    {
+      "family_overlap_across_roles": 0,
+      "fold_id": "loco__Toys_and_Games_5",
+      "quarantined_source_rows": 0,
+      "roles": {
+        "source_control_test": {
+          "labels": {
+            "CG": 2744,
+            "OR": 2748
+          },
+          "n": 5492
+        },
+        "target_test": {
+          "labels": {
+            "CG": 1890,
+            "OR": 1897
+          },
+          "n": 3787
+        },
+        "train": {
+          "labels": {
+            "CG": 12810,
+            "OR": 12822
+          },
+          "n": 25632
+        },
+        "validation": {
+          "labels": {
+            "CG": 2746,
+            "OR": 2748
+          },
+          "n": 5494
+        }
+      },
+      "target_category": "Toys_and_Games_5"
+    }
+  ],
+  "model_results_available": false,
+  "near_duplicates": {
+    "candidate_completeness": "prefix and length filters cover every qualifying shingle-set pair among eligible reviews",
+    "candidate_pairs": 3023,
+    "cross_category_families": 0,
+    "exact_pairs_checked": 3023,
+    "families": 40314,
+    "largest_family": 6,
+    "limitations": "High lexical similarity only; semantic paraphrases and unknown source/generation families are not established.",
+    "long_reviews": 40236,
+    "matched_edges": 105,
+    "method": "exact word-trigram set Jaccard after global-frequency prefix candidate indexing",
+    "min_tokens": 10,
+    "mixed_label_families": 0,
+    "non_singleton_families": 74,
+    "rows_in_non_singleton_families": 165,
+    "short_review_rule": "identical nonempty token sequence for reviews below min_tokens",
+    "threshold": 0.85
+  },
+  "protocol_sha256": "026aced17de133546409b14ab9e5c002bf595f47b89681f1d191124d176297de",
+  "protocol_version": "1.1",
+  "source": {
+    "clean_categories": {
+      "Books_5": 4368,
+      "Clothing_Shoes_and_Jewelry_5": 3845,
+      "Electronics_5": 3988,
+      "Home_and_Kitchen_5": 4055,
+      "Kindle_Store_5": 4727,
+      "Movies_and_TV_5": 3585,
+      "Pet_Supplies_5": 4250,
+      "Sports_and_Outdoors_5": 3943,
+      "Tools_and_Home_Improvement_5": 3857,
+      "Toys_and_Games_5": 3787
+    },
+    "clean_labels": {
+      "CG": 20190,
+      "OR": 20215
+    },
+    "clean_rows": 40405,
+    "dataset_sha256": "ea03422988824bc917b5f7217e3867e27b597c647d5261adfae73cd7a85e1e1a",
+    "duplicate_rule": "keep first raw row; retain full metadata audit; stop on conflicting class labels",
+    "identity_rule": "SHA-256 of Unicode casefolded, stripped, whitespace-collapsed text",
+    "normalized_duplicate_metadata_groups": 9,
+    "normalized_duplicate_rows_removed": 27,
+    "raw_categories": {
+      "Books_5": 4370,
+      "Clothing_Shoes_and_Jewelry_5": 3848,
+      "Electronics_5": 3988,
+      "Home_and_Kitchen_5": 4056,
+      "Kindle_Store_5": 4730,
+      "Movies_and_TV_5": 3588,
+      "Pet_Supplies_5": 4254,
+      "Sports_and_Outdoors_5": 3946,
+      "Tools_and_Home_Improvement_5": 3858,
+      "Toys_and_Games_5": 3794
+    },
+    "raw_labels": {
+      "CG": 20216,
+      "OR": 20216
+    },
+    "raw_rows": 40432
+  },
+  "status": "prepared_candidate_manifests_pending_Ashok_review"
+}
