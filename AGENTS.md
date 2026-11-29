@@ -40,4 +40,7 @@ Other files in `docs/` and `reports/*.json` are history. Open one only when your
 8. Keep output short: summaries of 10-15 lines, PR descriptions of 10 lines or fewer.
 
 ## Codex notes
-(Shiva: add Codex-specific defaults here, e.g., reasoning effort.)
+- Prefer low/medium effort for routine tasks and high for reviews when available; respect the user-selected model and settings.
+- This file guides Codex; it is not a filesystem deny policy. Claude settings do not configure Codex. Do not change user/global agent settings.
+- Approved scripts may process local inputs; capture summary output only. Never use shell tools to expose the never-open contents in chat.
+- Start from the repository root. After instruction changes, start a new session; diagnostic prompt output must be captured and summarized, never pasted in full.

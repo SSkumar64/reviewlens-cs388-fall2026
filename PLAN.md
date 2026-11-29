@@ -10,7 +10,7 @@ Gaps that matter for the grade: no human error analysis; the UI is plain with on
 
 ## Task status
 
-- [x] A1 A2 A3 (Ashok) · [ ] A4 (Shiva)
+- [x] A1 A2 A3 (Ashok) · [x] A4 (Shiva)
 - [ ] B1 B2 (Ashok) · [ ] B3 (both) · [ ] B4 (Shiva)
 - [ ] C1 C2 (Ashok) · [ ] C3 (Shiva)
 - [ ] D1 D3 (Ashok) · [ ] D2 D4 (Shiva)
@@ -141,3 +141,5 @@ Do not change files.
 ## Log
 
 Blockers from the daily 15-minute check-in go here, newest first.
+
+- Nov 29, A4 (Shiva/Codex): reviewed the setup-only diff; no deletions, private data, or secrets added. Added Codex notes and project-anchored Claude read-deny patterns. All 38 local tests and structural setup checks passed; native Codex prompt diagnostics loaded the project instructions without a model call. Claude rule syntax was checked against its official documentation; this review did not run a live Claude refusal test. No experiment code or reported numbers changed.
