@@ -4,7 +4,7 @@
 
 ReviewLens tests whether generated-review detectors generalize across product categories and whether filtering reduces rating distortion while preserving original customer criticism.
 
-**Implemented:** reproducible data preparation, four classifiers, pinned frozen MiniLM cache, 44 model/fold runs, evaluation, 7,000 simulated review groups, measured figures, and a local CSV/paste demonstration. **38 correctness tests pass.** The seven-content-page NeurIPS review report, error analysis, ten-slide presentation, and timed two-speaker script are prepared. Team review, author details, recording/upload, the final video link, and Canvas submission remain.
+**Implemented:** reproducible data preparation, four classifiers, pinned frozen MiniLM cache, 44 model/fold runs, evaluation, 7,000 simulated review groups, measured figures, and a local CSV/paste demonstration. **48 correctness tests pass.** The seven-content-page NeurIPS review report, error analysis, ten-slide presentation, and timed two-speaker script are prepared. Team review, author details, recording/upload, the final video link, and Canvas submission remain.
 
 Start with [the report and submission guide](docs/SUBMISSION.md), [the recording script](docs/VIDEO_SCRIPT.md), [error analysis](docs/ERROR_ANALYSIS.md), and [measured results](docs/MEASURED_RESULTS.md), [Ashok's implementation handoff](docs/ASHOK_HANDOFF.md), and [task assignments](docs/TASKS.md).
 
@@ -41,10 +41,10 @@ See the [data card](docs/DATA_CARD.md), [protocol](docs/EXPERIMENT_PROTOCOL.md),
 
 ## Reproduce
 
-The pinned environment was verified on Windows/Python 3.14.4. Start from this branch while the implementation PR is open:
+The pinned environment was verified on Windows/Python 3.14.4. Clone the merged main branch:
 
 ```powershell
-git clone --branch ashok/models-demo https://github.com/SSkumar64/reviewlens-cs388-fall2026.git
+git clone --branch main https://github.com/SSkumar64/reviewlens-cs388-fall2026.git
 cd reviewlens-cs388-fall2026
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
@@ -54,10 +54,14 @@ python -m venv .venv
 .venv\Scripts\python.exe -m reviewlens.prepare
 .venv\Scripts\python.exe -m reviewlens.simulate --prepare-batches
 .venv\Scripts\python.exe -m reviewlens.embeddings
-.venv\Scripts\python.exe -m reviewlens.train --experiment all --model all --all-folds --run-id reproduction_cpu
+.venv\Scripts\python.exe -m reviewlens.train --experiment all --model all --all-folds --run-id reproduction_cpu_v2
 ```
 
-Complete evaluation/simulation/results commands, a fast TF-IDF-only path, cache behavior, and artifact contracts are in [ASHOK_HANDOFF.md](docs/ASHOK_HANDOFF.md). Use a new run ID for a changed recipe. Trained artifacts and downloaded data stay local.
+Complete evaluation/simulation/results commands, a fast TF-IDF-only path, cache behavior, and artifact contracts are in [ASHOK_HANDOFF.md](docs/ASHOK_HANDOFF.md). Recipe version 2 hashes JSON content independently of formatting and line endings; new JSON receipts use LF on every platform. Historical receipts for reviewlens_v1_1_cpu remain unchanged. Use a new run ID for the updated code/recipe; existing saved models remain usable by the demo. Trained artifacts and downloaded data stay local.
+
+If an existing virtual environment lacks pip, restore its bundled installer with .venv\Scripts\python.exe -m ensurepip --upgrade, then use the install commands above. This does not require changing the project's research dependencies.
+
+Result regeneration reuses an existing matching coding CSV without rewriting annotations. If a different run selects different cases or scores, it refuses replacement; choose a new ignored destination with --case-pack outputs/analysis/NEW_RUN/human_error_coding.csv. Keep completed coding files and their human authorship separate from generated drafts.
 
 ## Tests
 

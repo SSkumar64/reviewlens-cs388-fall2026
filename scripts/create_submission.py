@@ -4,7 +4,9 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DIRECTORIES=("src","tests","scripts","configs","docs","reports","examples","report",".github")
 EXTENSIONS={".py",".md",".json",".txt",".toml",".yml",".yaml",".tex",".bib",".sty",".png",".svg"}
-ROOT_FILES={"README.md","CONTRIBUTING.md","THIRD_PARTY_NOTICES.md","pyproject.toml",".gitignore",".gitattributes"}
+ROOT_FILES={"README.md","CONTRIBUTING.md","THIRD_PARTY_NOTICES.md","PLAN.md","AGENTS.md",
+            "CLAUDE.md","pyproject.toml",".gitignore",".gitattributes"}
+SHARED_CONFIG_FILES=(".streamlit/config.toml",".claude/settings.json")
 def sha_bytes(data):return hashlib.sha256(data).hexdigest()
 def source_files(root):
     files=[]
@@ -19,8 +21,11 @@ def source_files(root):
                 raise ValueError("Refusing linked file outside the package root.")
             files.append(path)
     files.extend(x for x in root.iterdir() if x.is_file() and (x.name in ROOT_FILES or x.name.startswith("requirements-") and x.suffix in {".txt",".in"}))
-    for x in ["data/README.md","data/raw/README.md","data/processed/README.md"]:
+    for x in [*SHARED_CONFIG_FILES,"data/README.md","data/raw/README.md","data/processed/README.md"]:
         if (root/x).is_file():files.append(root/x)
+    for path in files:
+        if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
+            raise ValueError("Refusing linked file outside the package root.")
     return sorted(set(files))
 def validate_receipt(root,receipt,final):
     if final and not receipt.get("final"):raise ValueError("Build a final report with the real video URL before final packaging.")

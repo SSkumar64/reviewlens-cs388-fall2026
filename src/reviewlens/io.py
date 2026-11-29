@@ -13,13 +13,36 @@ def sha256_file(path):
             result.update(block)
     return result.hexdigest()
 
+def sha256_json_file(path):
+    """Hash JSON values independently of whitespace, key order, BOM, and newlines."""
+    value = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+    canonical = json.dumps(value, sort_keys=True, separators=(",", ":"),
+                           ensure_ascii=False, allow_nan=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def validate_run_id(run_id):
+    """Require one portable directory name, never a parent/current directory."""
+    allowed = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-"
+    reserved = {"CON", "PRN", "AUX", "NUL",
+                *(f"COM{i}" for i in range(1, 10)), *(f"LPT{i}" for i in range(1, 10))}
+    if (not isinstance(run_id, str) or not run_id or run_id in {".", ".."}
+            or run_id.endswith(".") or any(char not in allowed for char in run_id)
+            or run_id.split(".", 1)[0].upper() in reserved):
+        raise ValueError("Run ID must be one portable directory name using letters, digits, "
+                         "dots, underscores, or hyphens; '.'/'..', trailing dots, "
+                         "and reserved device names are prohibited.")
+    return run_id
+
+
 def stable_seed(*parts):
     return int(hashlib.sha256("\0".join(map(str, parts)).encode()).hexdigest()[:16], 16)
 
 def write_json(path, value):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n",
+                    encoding="utf-8", newline="\n")
 
 def write_csv(path, rows, fields):
     path = Path(path)
