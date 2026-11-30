@@ -11,7 +11,7 @@ Gaps that matter for the grade: no human error analysis; the UI is plain with on
 ## Task status
 
 - [x] A1 A2 A3 (Ashok) · [x] A4 (Shiva)
-- [x] B1 B2 (Ashok) · [ ] B3 (both) · [x] B4 (Shiva)
+- [x] B1 B2 (Ashok) · [x] B3 (both) · [x] B4 (Shiva)
 - [ ] C1 C2 (Ashok) · [x] C3 (Shiva)
 - [ ] D1 D3 (Ashok) · [ ] D2 D4 (Shiva)
 - [ ] E2 E4 (Ashok) · [ ] E1 E3 (Shiva)
@@ -141,6 +141,8 @@ Do not change files.
 ## Log
 
 Blockers from the daily 15-minute check-in go here, newest first.
+
+- Nov 30, B3 (Shiva/Codex): merged reviewed PR #12 (Ashok's train recipe fingerprints), then completed issue #7's comparison-cache provenance and items 2-4. Cache identity now includes code/protocol; paired macro bootstrap uses one shared category-validity mask; E3 notes show conditional error with defined/total batches and all-filtered share; reporting settings come from the protocol. All 58 tests pass, including source-mutation cache rejection, undefined-category fixtures and nondefault report/plot settings. Isolated analysis `tmp/b3_validation_v3` re-summarized 70,000 saved method/batch records (700 summaries) and recomputed the 1,000-replicate macro comparison: every existing numerical result matched exactly. All 100 guarded published/model/prediction/private-pack files remained byte-identical. No report claims or historical receipts changed; issue #7 closes with the B3 PR merge.
 
 - Nov 29, C3 (Shiva/Codex): tested the combined C1/C2 head `504e2d2`; all 50 tests pass. The sample contains 100 OR and 100 CG reviews from the local IID test split. Valid, missing-rating and mixed-invalid CSVs, the demo example, retain-all and all-filtered states passed; the example's retained ratings [2, 5, 3] give 10/3 = 3.33. Listed the all-invalid CSV diagnostic issue on [PR #8](https://github.com/SSkumar64/reviewlens-cs388-fall2026/pull/8#issuecomment-7266540047). Live-app visual review on [PR #9](https://github.com/SSkumar64/reviewlens-cs388-fall2026/pull/9#issuecomment-7266542203) found the inspected layout good; C1/C2 remain open for the input fix and attached screenshots. No source or reported-number changes.
 

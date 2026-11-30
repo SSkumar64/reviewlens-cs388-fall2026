@@ -58,6 +58,29 @@ class MetricTests(unittest.TestCase):
         self.assertAlmostEqual(better["estimate"],0.2)
         self.assertEqual(better,paired_bootstrap(rows,scores,[0.1,0.2,0.8,0.9],replicates=50))
 
+    def test_macro_bootstrap_uses_shared_defined_categories(self):
+        rows=[row(0,"only original",category="a",label="OR"),
+              row(1,"original",category="b",label="OR"),row(2,"generated",category="b",label="CG")]
+        for first,second in [([0.1,0.1,0.9],[0.9,0.1,0.9]),([0.9,0.1,0.9],[0.1,0.1,0.9])]:
+            result=paired_bootstrap(rows,first,second,replicates=30,macro_category=True)
+            # Category a is undefined for one model; b is perfect for both.
+            self.assertEqual((result["estimate"],result["ci_low"],result["ci_high"]),(0,0,0))
+            self.assertEqual(result["valid_replicates"],30)
+
+    def test_macro_bootstrap_with_no_shared_defined_category_is_undefined(self):
+        rows=[row(0,"only original",label="OR")]
+        result=paired_bootstrap(rows,[0.1],[0.9],replicates=10,macro_category=True)
+        self.assertIsNone(result["estimate"])
+        self.assertIsNone(result["ci_low"])
+        self.assertIsNone(result["ci_high"])
+        self.assertEqual(result["valid_replicates"],0)
+
+    def test_macro_bootstrap_keeps_comparable_zero_f1(self):
+        rows=[row(0,"only original",category="a",label="OR"),
+              row(1,"original",category="b",label="OR"),row(2,"generated",category="b",label="CG")]
+        result=paired_bootstrap(rows,[0.9,0.1,0.9],[0.9,0.1,0.1],replicates=10,macro_category=True)
+        self.assertEqual(result["estimate"],-0.5)
+
 class PredictionTests(unittest.TestCase):
     def setUp(self):
         self.directory=tempfile.TemporaryDirectory();self.addCleanup(self.directory.cleanup)
