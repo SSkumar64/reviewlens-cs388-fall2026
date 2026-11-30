@@ -11,8 +11,8 @@ Gaps that matter for the grade: no human error analysis; the UI is plain with on
 ## Task status
 
 - [x] A1 A2 A3 (Ashok) · [x] A4 (Shiva)
-- [x] B1 · [ ] B2 (Ashok) · [ ] B3 (both) · [ ] B4 (Shiva)
-- [ ] C1 C2 (Ashok) · [ ] C3 (Shiva)
+- [x] B1 B2 (Ashok) · [ ] B3 (both) · [x] B4 (Shiva)
+- [ ] C1 C2 (Ashok) · [x] C3 (Shiva)
 - [ ] D1 D3 (Ashok) · [ ] D2 D4 (Shiva)
 - [ ] E2 E4 (Ashok) · [ ] E1 E3 (Shiva)
 - [ ] F1 F3 (Ashok) · [ ] F2 F4 (Shiva)
@@ -133,14 +133,20 @@ Do not change files.
 
 ## Open questions
 
-- [ ] Who creates and shares the Drive `reviewlens-shared/` folder?
-- [ ] Make the repo private now, or keep it public?
+- [x] Shiva created Drive `reviewlens-shared/private/`; the original coding CSV is shared directly with Ashok as a reader.
+- [x] Repository made private with Shiva's approval; Ashok retains write access.
 - [ ] Who has Tectonic installed for E3 and F2?
 - [ ] Author names exactly as they should appear on the report.
 
 ## Log
 
 Blockers from the daily 15-minute check-in go here, newest first.
+
+- Nov 29, C3 (Shiva/Codex): tested the combined C1/C2 head `504e2d2`; all 50 tests pass. The sample contains 100 OR and 100 CG reviews from the local IID test split. Valid, missing-rating and mixed-invalid CSVs, the demo example, retain-all and all-filtered states passed; the example's retained ratings [2, 5, 3] give 10/3 = 3.33. Listed the all-invalid CSV diagnostic issue on [PR #8](https://github.com/SSkumar64/reviewlens-cs388-fall2026/pull/8#issuecomment-7266540047). Live-app visual review on [PR #9](https://github.com/SSkumar64/reviewlens-cs388-fall2026/pull/9#issuecomment-7266542203) found the inspected layout good; C1/C2 remain open for the input fix and attached screenshots. No source or reported-number changes.
+
+- Nov 29, B2/B3 triage (Shiva/Codex): B2 is complete; accepted findings and ownership are recorded on [issue #7](https://github.com/SSkumar64/reviewlens-cs388-fall2026/issues/7#issuecomment-7266543226). PR #5 did not fix the cache dependency gap. Ashok owns train recipe fingerprints; Shiva owns comparison-cache provenance, paired bootstrap validity and protocol/reporting guards. B3 remains open; update fingerprints or invalidate affected caches before changing metrics. All saved E3 summaries have zero all-filtered frequency.
+
+- Nov 29, B4/A4 (Shiva/Codex): repository visibility verified private and Ashok's write role preserved. Uploaded the original 100-unique-case coding pack (80 errors, 20 successes) to Drive `reviewlens-shared/private/`; verified reader permission for Ashok's approved account. Local original and upload snapshot match the published pack SHA-256 `3f8ba1a17fdfec7f7cfffbf866161bdf8238c72f8577fc355835f821de0ee055`; no regenerated coding pack substituted and no review text committed.
 
 - Nov 29, B1 (Ashok/Claude): full CPU reproduction on Python 3.14.4 with pinned deps (run `reproduction_cpu_v2`); 48 tests pass. Dataset SHA, 40,405 rows, 7,000 batches and all E3 simulation results match exactly; no model/C/threshold selection changed. Classification metrics differ by at most ~2e-6, except one TF-IDF review in the Electronics held-out fold (fn 202->201). Headline numbers are unchanged at reported precision. All artifact/prediction hashes differ because files record the run ID; the MiniLM matrix hash also differs (CPU floating point). Published results stay on `reviewlens_v1_1_cpu`. The regenerated coding pack's hash differs, so B4 is still needed.
 
