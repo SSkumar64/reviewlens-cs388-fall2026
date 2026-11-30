@@ -38,17 +38,21 @@ def main():
         retain_all=st.checkbox("Retain every review",value=default_threshold>1)
         threshold=st.slider("Flag scores at or above",0.0,1.0,min(default_threshold,1.0),0.01,disabled=retain_all)
         effective_threshold=1.01 if retain_all else threshold
-        st.caption(f"Current threshold: {effective_threshold:.2f}")
-        st.caption("The default was selected on validation data. Moving the slider explores the retention tradeoff.")
+        st.caption(f"Current threshold: {effective_threshold:.2f} · validation-selected default: {'retain all' if default_threshold>1 else f'{default_threshold:.2f}'}")
+        st.caption("Moving the slider explores the retention tradeoff.")
     tab_score,tab_impact,tab_results=st.tabs(["Score reviews","Rating impact","Results"])
     with tab_score:
-        upload=st.file_uploader("Upload reviews (.csv)",type=["csv"])
-        st.caption("Required: text (or text_/review). Optional: rating, category, group_id. A group ID is used only when you supply one.")
-        pasted=st.text_area("Or paste one review per line",key="pasted_reviews",height=130)
-        rating_text=st.text_input("Optional star ratings (comma-separated)",key="pasted_ratings")
-        left,right=st.columns(2)
-        analyze=left.button("Analyze reviews",type="primary",key="analyze")
-        sample=right.button("Load sample (200 benchmark reviews)",key="load_sample")
+        st.markdown("**1. Add reviews** — upload a CSV, paste text, or try the built-in sample.")
+        col_upload,col_paste=st.columns(2,gap="large")
+        with col_upload:
+            upload=st.file_uploader("Upload reviews (.csv)",type=["csv"])
+            st.caption("Required column: text (or text_/review). Optional: rating, category, group_id.")
+        with col_paste:
+            pasted=st.text_area("Or paste one review per line",key="pasted_reviews",height=110)
+            rating_text=st.text_input("Optional star ratings (comma-separated)",key="pasted_ratings")
+        analyze_col,sample_col,_=st.columns([1,2,3])
+        analyze=analyze_col.button("Analyze reviews",type="primary",key="analyze")
+        sample=sample_col.button("Load sample (200 benchmark reviews)",key="load_sample",help="Seeded draw from the local test split; labels shown are benchmark source labels.")
         if analyze or sample:
             try:
                 if sample:
@@ -64,12 +68,21 @@ def main():
             except (ValueError,KeyError) as exc:
                 st.error(str(exc))
                 st.session_state.pop("scored_reviews",None)
+                if not str(exc).startswith("Add at least"):st.session_state.pop("input_errors",None)
     scored=st.session_state.get("scored_reviews")
     ready=bool(scored) and st.session_state.get("scored_model")==selected
     filtered=filter_rows(scored,effective_threshold) if ready else []
     with tab_score:
-        if not ready:st.info("Paste or upload reviews, or load the sample, then press a button above.")
-        else:render_scores(model,filtered)
+        if not ready:
+            errors=st.session_state.get("input_errors",[])
+            if errors:
+                st.warning(f"No valid reviews: {len(errors)} rows were rejected. Fix them and try again.")
+                st.dataframe(pd.DataFrame(errors),hide_index=True,width="stretch")
+            else:st.info("Nothing scored yet. Add reviews above and press Analyze, or load the sample.")
+        else:
+            flagged=sum(row["status"]=="Flagged" for row in filtered)
+            st.success(f"Scored {len(filtered)} reviews: {flagged} flagged, {len(filtered)-flagged} retained at threshold {effective_threshold:.2f}. See the Rating impact tab for the average.")
+            render_scores(model,filtered)
     with tab_impact:
         if not ready:st.info("Score some reviews first. This tab compares the original and estimated filtered average rating.")
         else:render_impact(filtered)
@@ -117,7 +130,8 @@ def render_impact(filtered):
     columns[0].metric("Reviews",str(summary["reviews"]))
     columns[1].metric("Retained",str(summary["retained"]))
     columns[2].metric("Original average",f"{summary['original_mean']:.2f} / 5" if summary["original_mean"] is not None else "Unavailable")
-    columns[3].metric("Estimated filtered average",f"{summary['filtered_mean']:.2f} / 5" if summary["filtered_mean"] is not None else "Unavailable")
+    change=None if summary["filtered_mean"] is None or summary["original_mean"] is None else f"{summary['filtered_mean']-summary['original_mean']:+.2f} vs original"
+    columns[3].metric("Estimated filtered average",f"{summary['filtered_mean']:.2f} / 5" if summary["filtered_mean"] is not None else "Unavailable",delta=change,delta_color="off")
     st.caption(f"Flagged: {summary['flagged']} · Retained: {summary['coverage']:.1%} · Ratings supplied: {summary['rated_reviews']} · Retained ratings: {summary['retained_rated_reviews']}")
     if summary["retained"]==0:
         st.info("All reviews are flagged at this threshold. No filtered average is defined.")
@@ -127,7 +141,7 @@ def render_impact(filtered):
         st.subheader("Star distribution before and after filtering")
         dist=pd.DataFrame(rating_distribution(filtered)).set_index("stars")
         dist["Flagged"]=dist["All reviews"]-dist["Retained"]
-        st.bar_chart(dist[["Retained","Flagged"]])
+        st.bar_chart(dist[["Retained","Flagged"]],color=["#28678c","#d98a2b"],x_label="Star rating",y_label="Reviews")
     counts=flagged_label_counts(filtered)
     if counts:
         st.caption(f"Sample only: {counts['flagged_cg']} of {counts['flagged']} flagged reviews carry the benchmark label CG ({counts['total_cg']} CG in the sample). Labels are benchmark source labels, not proof of fraud.")
@@ -148,10 +162,13 @@ def render_results():
                          "Ordinary-test CG F1":f"{row['iid_f1_cg']:.3f}","Unseen-category CG F1":f"{row['target_macro_f1_cg']:.3f}"}
                         for row in summary.get("model_comparison",[])])
     st.dataframe(table,hide_index=True,width="stretch")
-    for name,takeaway in FIGURES:
+    st.caption("CG F1 is the F1 score for detecting generated reviews. Unseen-category F1 is the mean over held-out product categories.")
+    grid=st.columns(2,gap="large")
+    for slot,(name,takeaway) in zip(grid*2,FIGURES):
         figure=ROOT/"reports/figures"/name
         if figure.exists():
-            st.image(str(figure),width="stretch")
-            st.caption(takeaway)
+            with slot:
+                st.image(str(figure),width="stretch")
+                st.caption(takeaway)
 
 if __name__=="__main__":main()

@@ -106,4 +106,17 @@ class AppTests(unittest.TestCase):
                 app.slider[0].set_value(0).run()
                 self.assertTrue(any("invalid rows" in element.value for element in app.info))
 
+    def test_all_invalid_csv_shows_rejected_rows(self):
+        with tempfile.TemporaryDirectory() as directory:
+            model=ReviewModel("tfidf_logreg",settings=SETTINGS).fit(fixture_rows())
+            model.metadata={"threshold_selected":0.5,"training_categories":["Electronics_5"]}
+            model.save(Path(directory)/"fixture_run/iid/tfidf_logreg.joblib")
+            with patch.dict(os.environ,{"REVIEWLENS_MODEL_DIR":directory}):
+                app=AppTest.from_file(str(ROOT/"src/reviewlens/demo.py"),default_timeout=20).run()
+                app.file_uploader[0].set_value(("bad.csv",b"text,rating\nBad stars,6\n,2\n","text/csv")).run()
+                app.button(key="analyze").click().run()
+                self.assertFalse(app.exception)
+                self.assertTrue(any("2 rows were rejected" in element.value for element in app.warning))
+                self.assertIn("csv_row",app.dataframe[0].value.columns)
+
 if __name__=="__main__":unittest.main()
