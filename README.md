@@ -54,7 +54,7 @@ python -m venv .venv
 .venv\Scripts\python.exe -m reviewlens.prepare
 .venv\Scripts\python.exe -m reviewlens.simulate --prepare-batches
 .venv\Scripts\python.exe -m reviewlens.embeddings
-.venv\Scripts\python.exe -m reviewlens.train --experiment all --model all --all-folds --run-id reproduction_cpu_v2
+.venv\Scripts\python.exe -m reviewlens.train --experiment all --model all --all-folds --run-id reproduction_cpu_v3
 ```
 
 Complete evaluation/simulation/results commands, a fast TF-IDF-only path, cache behavior, and artifact contracts are in [ASHOK_HANDOFF.md](docs/ASHOK_HANDOFF.md). Recipe version 3 fingerprints the training, model, embedding, metrics, prediction and I/O code; JSON content hashes remain independent of formatting and line endings. New JSON receipts use LF on every platform. Historical receipts for reviewlens_v1_1_cpu remain unchanged. Use a new run ID for the updated code/recipe; existing saved models remain usable by the demo. Trained artifacts and downloaded data stay local.

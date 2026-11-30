@@ -37,10 +37,10 @@ python -m venv .venv
 .venv\Scripts\python.exe -m reviewlens.prepare
 .venv\Scripts\python.exe -m reviewlens.simulate --prepare-batches
 .venv\Scripts\python.exe -m reviewlens.embeddings
-.venv\Scripts\python.exe -m reviewlens.train --experiment all --model all --all-folds --run-id reproduction_cpu_v2
-.venv\Scripts\python.exe -m reviewlens.evaluate --predictions outputs/experiments/reproduction_cpu_v2/predictions --compare tfidf_logreg minilm_logreg --output reports/evaluation_results.json
-.venv\Scripts\python.exe -m reviewlens.simulate --predictions outputs/experiments/reproduction_cpu_v2/predictions --summary reports/simulation_results.json
-.venv\Scripts\python.exe -m reviewlens.results --run-id reproduction_cpu_v2 --case-pack outputs/analysis/reproduction_cpu_v2/human_error_coding.csv
+.venv\Scripts\python.exe -m reviewlens.train --experiment all --model all --all-folds --run-id reproduction_cpu_v3
+.venv\Scripts\python.exe -m reviewlens.evaluate --predictions outputs/experiments/reproduction_cpu_v3/predictions --compare tfidf_logreg minilm_logreg --output reports/evaluation_results.json
+.venv\Scripts\python.exe -m reviewlens.simulate --predictions outputs/experiments/reproduction_cpu_v3/predictions --summary reports/simulation_results.json
+.venv\Scripts\python.exe -m reviewlens.results --run-id reproduction_cpu_v3 --case-pack outputs/analysis/reproduction_cpu_v3/human_error_coding.csv
 .venv\Scripts\python.exe -m streamlit run src/reviewlens/demo.py
 ```
 
