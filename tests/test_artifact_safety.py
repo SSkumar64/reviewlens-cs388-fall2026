@@ -95,7 +95,8 @@ class RecipeSafetyTests(unittest.TestCase):
             prep.write_bytes(b'\xef\xbb\xbf{\r\n  "nested": {"a":1,"b":2},\r\n  "rows":40\r\n}\r\n')
             self.assertEqual(recipe(protocol,settings,prep,{"solver":"liblinear"}),original)
             self.assertEqual(sha256_json_file(prep),digest)
-            self.assertEqual(original["recipe_version"],2)
+            self.assertEqual(original["recipe_version"],3)
+            self.assertTrue({"metrics.py","predictions.py","io.py","models.py","embeddings.py","train.py"}<=set(original["code_sha256"]))
             prep.write_text('{"rows":41,"nested":{"a":1,"b":2}}',encoding="utf-8")
             self.assertNotEqual(recipe(protocol,settings,prep,{"solver":"liblinear"}),original)
 
