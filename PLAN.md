@@ -6,14 +6,14 @@ Agreed by Ashok and Shiva on Nov 29, 2026. Source of truth for task IDs. Each pe
 
 Pipeline, splits, M0-M3 across E1 + E2 (44 runs), E3 simulation (7,000 groups), synthetic tests + CI, the three-tab Streamlit demo, a 7-content-page report draft, video script and slides. Headline numbers: `docs/MEASURED_RESULTS.md`.
 
-Remaining: genuine human coding and agreement, final report review, recording/upload, final packaging and Canvas submission. UI code and the invalid-CSV fix are merged; screenshot attachment/formal C1/C2 closeout remains. Coding workbooks and analysis automation are prepared; human labels are not generated or claimed.
+Remaining: Ashok's independent coding and a correctly disclosed human-AI comparison, final report integration/review, recording/upload, final packaging and Canvas submission. UI code and the invalid-CSV fix are merged; screenshot attachment/formal C1/C2 closeout remains. The 40 primary cases now have user-requested AI-assisted labels; independent human labels are not generated or claimed.
 
 ## Task status
 
 - [x] A1 A2 A3 (Ashok) · [x] A4 (Shiva)
 - [x] B1 B2 (Ashok) · [x] B3 (both) · [x] B4 (Shiva)
 - [ ] C1 C2 (Ashok) · [x] C3 (Shiva)
-- [ ] D1 D3 (Ashok) · [ ] D2 D4 (Shiva)
+- [ ] D1 (optional) D3 (Ashok) · [x] D2 (AI-assisted, user-directed) · [ ] D4 (Shiva)
 - [ ] E2 E4 (Ashok) · [ ] E1 E3 (Shiva)
 - [ ] F1 F3 (Ashok) · [ ] F2 F4 (Shiva)
 
@@ -68,9 +68,9 @@ No new dependencies; models load only from local `models/`; keep `demo_logic.py`
 | ID | Owner (tool) | What to do | Done when |
 | --- | --- | --- | --- |
 | D1 | Ashok (Ollama, optional) | A script sends 40 cases from the pack to a local 7-8B model with the protocol tag list; draft tags go to Drive `private/`. Runs outside chat, so no agent tokens. | Draft tags file exists |
-| D2 | Shiva | Code 40 cases (fixed seeded subset) with the tag list; draft tags are hints only. | 40 coded |
+| D2 | Shiva / Codex | User-directed amendment Nov 30: label the fixed 40 primary cases using local AI, retaining model/input provenance and explicit AI origin. This replaces Shiva's planned manual coding; no independent human completion is claimed. | 40 AI-labeled cases and private workbook/CSV exist; aggregate evidence committed |
 | D3 | Ashok | Independently code 20 of the same 40, without seeing Shiva's tags. | 20 coded |
-| D4 | Shiva (Codex) | Compute tag counts and % agreement on the 20 overlaps (extend `scripts/analyze_errors.py` or add a small script). Write aggregates (IDs and tags only, no text) to `reports/error_analysis.json` and `docs/ERROR_ANALYSIS.md`. | Committed; CI green |
+| D4 | Shiva (Codex) | Integrate the disclosed AI-assisted counts and, after Ashok independently codes 20 overlaps, implement/validate human-AI agreement. Keep this separate from the existing genuine two-human analysis command; do not claim two human raters. | Real human-AI comparison committed and integrated into the report; CI green |
 
 ## Phase E: Report final edits (Wed Dec 2)
 
@@ -141,6 +141,8 @@ Do not change files.
 ## Log
 
 Blockers from the daily 15-minute check-in go here, newest first.
+
+- Nov 30, user-requested D2 AI labeling (Shiva/Codex): all 40 primary cases have AI-assisted tags/reasons from local qwen3.5-coder:latest; exact source excerpts and deterministic word/token rules were checked. The original 100-case pack, both blank human sheets and existing published results were preserved. Committed the executed local runner and text-free aggregate counts/provenance; row-level labels, notes, model responses and workbooks stay private to protect Ashok's independent coding. No human agreement is claimed; D4's human-AI comparison and report integration remain pending.
 
 - Nov 30, D2/D3/D4 preparation and E1/E3 draft (Shiva/Codex): froze a 40-error primary sample (two per model/category) and 20 nested overlaps before coding; documented the amendment from the older 40-shared-case protocol. Separate private workbooks have blank labels and an eight-tag guide; both were uploaded to the approved private Drive folder, with Shiva's file owner-only and Ashok a reader of his file. Added validation and agreement/report-generation commands; incomplete inputs cannot publish statistics. All 65 tests pass. Confirmed full author names, removed the MarkItDown report paragraph, updated the application description, and added AI-use disclosure. Rebuilt and visually checked the 7-content-page plus 1-reference-page draft and verified the review-only ZIP. D2/D3 human labels, observed D4 statistics, Ashok's report review, recording/upload and final submission remain pending; no human completion or agreement is claimed.
 

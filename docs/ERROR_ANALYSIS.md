@@ -31,10 +31,27 @@ We inspected complete texts for cases 001, 005, 006, 011, 016, 026, 036, 051, 05
 
 These observations motivate controlled formatting/length work. They do not establish why any model made a decision. This earlier assistant-assisted analysis did not produce independent Shiva/Ashok annotations or agreement statistics. The current manual-coding workflow below adds a separate study after the authors supply their own labels.
 
+## AI-assisted primary labels
+
+At the user's request, the 40 primary cases were labeled using local `qwen3.5-coder:latest` (Ollama 0.40.11), temperature 0 and seed 42. This is AI-assisted qualitative coding. Exact source excerpts were validated, with corrections requested when copying failed. Short-text tags use the fixed whitespace-word rule; truncation tags use the cached pinned MiniLM tokenizer and the 256-token input limit. These checks establish source alignment and mechanical rules, not the correctness of every semantic interpretation.
+
+| Tag | Cases out of 40 |
+|---|---:|
+| generic_language | 36 |
+| detailed_experience | 25 |
+| short_text | 20 |
+| mixed_sentiment | 10 |
+| repeated_wording | 5 |
+| lexical_style | 5 |
+| truncation | 1 |
+| other_unclear | 1 |
+
+Multiple tags can apply to a case. Counts describe the fixed stratified error sample, not population prevalence or causes of model errors. `reports/ai_assisted_coding.json` records the aggregate results, exact model digest, input/codebook hashes and original runner hash. `scripts/label_ai_reviews.py` preserves that executed runner byte-for-byte. Case-level labels, evidence, notes, model responses and completed workbooks remain outside Git so Ashok can code his 20 cases independently. No human agreement has been calculated. A later comparison with Ashok must be described as human-AI agreement, with its own validation path.
+
 <!-- HUMAN_CODING_BEGIN -->
 ## Independent human coding
 
-Assignments are prepared, but coding is pending. No agreement statistic is available yet. The fixed sample contains 40 errors (two per model/category stratum) for Shiva and 20 nested overlaps (one per stratum) for Ashok. `configs/human_coding.json` is the codebook and `reports/human_coding_manifest.json` freezes the assigned IDs. The original 100-case pack remains unchanged.
+The original two-human study has not been performed. The user delegated the 40 primary labels to AI as disclosed above; Ashok's 20-case independent coding remains pending. No agreement statistic is available yet. `configs/human_coding.json` is the codebook and `reports/human_coding_manifest.json` freezes the assigned IDs. The original 100-case pack remains unchanged. The instructions below are retained for genuine two-human coding; they must not be used to relabel the AI output as human work.
 
 Each coder fills only their own sheet without seeing the other's labels or AI tag suggestions. Set `reviewed` to `yes`, enter one or more exact tag codes separated by semicolons, and add private notes. Save the workbook, then export only its `Cases` sheet as CSV UTF-8. For `other_unclear`, a brief note is required.
 
