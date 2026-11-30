@@ -125,7 +125,9 @@ def render_impact(filtered):
         st.info("No retained review has a supplied rating. No filtered average is defined.")
     if summary["rated_reviews"]:
         st.subheader("Star distribution before and after filtering")
-        st.bar_chart(pd.DataFrame(rating_distribution(filtered)).set_index("stars"))
+        dist=pd.DataFrame(rating_distribution(filtered)).set_index("stars")
+        dist["Flagged"]=dist["All reviews"]-dist["Retained"]
+        st.bar_chart(dist[["Retained","Flagged"]])
     counts=flagged_label_counts(filtered)
     if counts:
         st.caption(f"Sample only: {counts['flagged_cg']} of {counts['flagged']} flagged reviews carry the benchmark label CG ({counts['total_cg']} CG in the sample). Labels are benchmark source labels, not proof of fraud.")
