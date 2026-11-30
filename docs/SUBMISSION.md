@@ -23,12 +23,12 @@ The builder checks the unmodified style hash, six-to-eight content pages, separa
 
 ## Finish after recording
 
-1. Review all report claims, methods, figures, and limitations together. Replace first names with the author details you want on the report. Independent human annotations are not claimed.
+1. Complete the separate 40/20 human-coding sheets and follow `docs/ERROR_ANALYSIS.md` to generate genuine counts/agreement and `report/human_analysis.tex`. Rebuild the report and review every page together. Author names are confirmed as Shiva Kumar Sriramulugari and Venkata Ashok Kumar Gorantla. The current review PDF explicitly marks the coding and video as pending.
 2. Record and upload an **Unlisted** 5–6-minute YouTube video using VIDEO_SCRIPT.md. Play the link signed out and record the actual duration in seconds.
 3. Supply the real URL and confirmed details to the final builder. This example deliberately uses placeholder text and cannot pass validation as written:
 
 ```powershell
-.venv\\Scripts\\python.exe scripts/build_report.py --final --shiva-name "SHIVA FULL NAME" --ashok-name "ASHOK FULL NAME" --video-url "YOUR REAL YOUTUBE WATCH URL" --video-duration-seconds 335 --confirm-video-unlisted
+.venv\\Scripts\\python.exe scripts/build_report.py --final --shiva-name "Shiva Kumar Sriramulugari" --ashok-name "Venkata Ashok Kumar Gorantla" --video-url "YOUR REAL YOUTUBE WATCH URL" --video-duration-seconds 335 --confirm-video-unlisted
 .venv\\Scripts\\python.exe scripts/create_submission.py --final
 ```
 

@@ -65,6 +65,10 @@ Result regeneration reuses an existing matching coding CSV without rewriting ann
 
 For analysis of existing frozen predictions, `.venv\Scripts\python.exe -m reviewlens.results --run-id reviewlens_v1_1_cpu --output-dir tmp/NEW_ANALYSIS` writes result JSON, figures and measured notes into an isolated directory. The source prediction run keeps its original ID. Comparison caches bind code and protocol hashes as well as prediction/data hashes; changed analysis code cannot reuse the old interval. Simulation errors are conditional on defined filtered ratings, with defined/total batch counts and all-filtered share shown beside the error. Protocol settings determine the exclusion limit, simulation sizes and bootstrap settings.
 
+## Human error coding
+
+The fixed assignments and eight-tag codebook are in `reports/human_coding_manifest.json` and `configs/human_coding.json`. Shiva codes 40 errors; Ashok independently codes 20 nested overlaps without viewing Shiva's labels. Private workbooks and CSVs stay outside Git. Follow [the coding instructions](docs/ERROR_ANALYSIS.md#independent-human-coding), export each workbook's Cases sheet as CSV UTF-8, then run `scripts/human_coding.py analyze --shiva PATH --ashok PATH`. The command requires all assigned rows to be reviewed and tagged before writing actual counts, agreement and the report fragment. No human labels are generated automatically.
+
 ## Tests
 
 ```powershell

@@ -152,7 +152,9 @@ Word tokens & Reviews & TF-IDF error & MiniLM error\\
 
 Short texts are hardest for both pipelines. TF-IDF makes 798 false positives and 2,640 false negatives; MiniLM makes 3,660 and 5,328. They disagree on 9,202 reviews: TF-IDF alone is correct on 7,376 and MiniLM alone on 1,826. Both miss 1,612. Scores at most 0.1 or at least 0.9 still occur among 441 TF-IDF errors and 1,027 MiniLM errors. High confidence cannot substitute for source verification.
 
-We inspected a transparently selected set of fourteen cases from a private 100-case pack, with assistant support. Illustrative paraphrases include an original repeat-purchase sandal endorsement rejected by TF-IDF (score 0.602), generated shipping boilerplate retained by TF-IDF (0.053), and a generated book comment retained by MiniLM (0.017). Repeated ending comments are correctly detected by MiniLM (0.919), yet repetition alone is not decisive. An original review containing embedded video markup is a MiniLM false positive (0.551), suggesting a formatting question for future controlled testing. These examples illustrate outcomes, not validated causes. No independent human coding or inter-annotator agreement is claimed.
+We inspected a transparently selected set of fourteen cases from a private 100-case pack, with assistant support. Illustrative paraphrases include an original repeat-purchase sandal endorsement rejected by TF-IDF (score 0.602), generated shipping boilerplate retained by TF-IDF (0.053), and a generated book comment retained by MiniLM (0.017). Repeated ending comments are correctly detected by MiniLM (0.919), yet repetition alone is not decisive. An original review containing embedded video markup is a MiniLM false positive (0.551), suggesting a formatting question for future controlled testing. These examples illustrate outcomes, not validated causes. These assistant-assisted interpretations are separate from the manual-coding study below.
+
+\input{human_analysis.tex}
 
 \section{Rating simulations}
 \subsection{Paired construction and controls}
@@ -189,11 +191,9 @@ TF-IDF reduces distortion more than MiniLM and matched random removal in both di
 
 \section{Implementation, limitations, and conclusions}
 \subsection{Inspectable application and reproducibility}
-The local Streamlit application accepts UTF-8 CSV uploads or pasted reviews, validates optional one-to-five-star ratings, and exposes all four fitted model choices. Users can inspect scores, choose a source-derived or custom threshold, retain all reviews, compare original and filtered means, group supplied identifiers, and export scored rows. Counts accompany every aggregate, and empty retained groups have undefined ratings. TF-IDF term contributions explain the fitted linear score rather than reviewer intent. Unsupported categories are flagged.
+The local Streamlit application separates review scoring, rating impact, and recorded results into three tabs. It accepts CSV or pasted reviews, validates optional ratings and group identifiers, and offers all four models. Users inspect scores, adjust thresholds, compare original and estimated filtered means, and export scored rows. Counts accompany aggregates; empty retained groups have undefined ratings. TF-IDF term contributions describe the linear score, not reviewer intent. A seeded sample loads 100 OR and 100 CG reviews from the local IID test split; review text stays outside Git.
 
-Microsoft MarkItDown converts supporting documents, while review data retain structured CSV parsing.\footnote{\url{https://github.com/microsoft/markitdown}} Its complete optional dependency set is installed. Ten local formats passed smoke checks: PDF, CSV, DOCX, HTML, JSON, PPTX, TXT, XLSX, XML, and ZIP. A capability matrix separates these checks from unexercised formats and service integrations. Extraction does not supply fraud labels.
-
-The code separates preparation, fitting, prediction validation, evaluation, and simulation. Thirty-eight correctness tests pass locally and in Linux CI, covering score orientation, metrics, family boundaries, source-only thresholds, prediction coverage, tampering, persisted model parity, and application behavior. Real-run receipts record settings and artifact hashes. The ZIP excludes downloaded text, model weights, private predictions, trained artifacts, and caches. Acquisition and reproduction scripts regenerate these locally. Pinned versions describe the recorded Windows/Python 3.14.4 run; other stacks may vary numerically. New runs use new identifiers to preserve provenance.
+Synthetic tests cover family boundaries, source-only selection, metrics, prediction coverage, artifact tampering, saved-model parity, and application behavior. Receipts record settings and hashes. Acquisition and reproduction scripts regenerate local data and weights; these, private predictions, and caches are excluded from the submission ZIP. Pinned versions describe the recorded Windows/Python 3.14.4 run. New runs use new identifiers; other stacks may vary numerically.
 
 \subsection{Limitations}
 The central limitation is the target label. Original-versus-GPT-2 classification can exploit collection style or length without identifying deception. It does not establish purchase verification, paid-human-review detection, or performance on current generators. The frozen semantic model's weaker results do not explain causally which stylistic features matter or predict fine-tuned transformer performance.
@@ -203,7 +203,10 @@ Detected lexical families reduce obvious overlap but cannot recover unknown gene
 \subsection{Conclusion and contributions}
 TF-IDF outperforms the specified frozen MiniLM baseline on ordinary and held-category tests. Category shift reduces F1 and sometimes breaks the source exclusion constraint. Filtering improves simulated rating recovery beyond matched random removal, while also shifting clean OR averages. The supported application is an aid for inspecting benchmark-source scores and rating sensitivity.
 
-The team plan assigns Shiva data/evaluation/simulation and Ashok models/caching/application, with joint interpretation and presentation. Codex assisted implementation, analysis, and drafting at the team's request. These assignments describe the handoff, not independent human signoff. The team must review the materials and record the presentation before submission.
+Shiva owns data, evaluation, and simulation; Ashok owns models, caching, and the application. Interpretation and presentation are joint responsibilities.
+
+\paragraph{AI assistance.}
+Codex and Claude Code assisted implementation, testing, debugging, analysis, and editing. Assistant-assisted interpretations are identified and are not counted as independent human annotations.
 \label{LastContentPage}
 \clearpage
 \bibliographystyle{plainnat}

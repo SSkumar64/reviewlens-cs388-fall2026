@@ -99,7 +99,7 @@ R_ref is the average of a benchmark OR group, not verified product quality. Simu
 
 ## Error analysis
 
-Use a fixed seeded sample of 80 errors and 20 successes. Both teammates independently code at least 40 shared cases and reconcile disagreements. Tags: generic language, detailed experience, short text, truncation, mixed sentiment, repeated wording, lexical style, other/unclear. Report counts and agreement before presenting a few examples.
+The immutable original pack contains 80 errors and 20 successes. The Nov 30 manual-coding amendment follows the newer agreed PLAN.md: select 40 errors (two per model/category stratum) for Shiva, with 20 nested overlaps (one per stratum) independently coded by Ashok. This replaces the older 40-shared-case plan before manual coding begins. Seeded SHA-256 ranking freezes assignments in reports/human_coding_manifest.json. The codebook in configs/human_coding.json defines generic language, detailed experience, short text, truncation, mixed sentiment, repeated wording, lexical style and other/unclear. Preserve initial labels; report exact tag-set and per-tag binary agreement before any reconciliation. Counts describe the stratified error sample, not population prevalence. No experimental model settings or test results change.
 
 Textual patterns are observed associations, not proof of model reasoning. Store row-level excerpts in reports/private/. Use minimal attributed quotations in the report.
 

@@ -1,0 +1,274 @@
+{
+  "case_provenance": {
+    "case-001": {
+      "category": "Books_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "3a2dcd4ea0871cb010868de8b7f23e7ce1a85e8942efce6cf8db168d10370fcf"
+    },
+    "case-004": {
+      "category": "Books_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "ccfe27a4a798d2cd5ceaa5993ffd9644dda3d8876628f15bf909c41626b7e5ee"
+    },
+    "case-007": {
+      "category": "Clothing_Shoes_and_Jewelry_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "5e645c407528ec41dd9d7409b5313a393c6bf0accb8e53a3f61157173d92cc4f"
+    },
+    "case-009": {
+      "category": "Clothing_Shoes_and_Jewelry_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "3593d697bef77c96acdc670e89785b22ef6b37e06e3cdf6618bbc9d9b0bc5019"
+    },
+    "case-011": {
+      "category": "Electronics_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "e30310ee988805ef1e5b3a39f9ed9d85f63e360dd5dbb93d1eb4061534568ed0"
+    },
+    "case-014": {
+      "category": "Electronics_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "290b7db5634047a73b70aa49e0c3f91d106db55b26b41d88577c04f2b65d304f"
+    },
+    "case-017": {
+      "category": "Home_and_Kitchen_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "656ad0a976ac212b1b577d047d98104b93ee6e5460bb4a03117f3f71edfde3e2"
+    },
+    "case-018": {
+      "category": "Home_and_Kitchen_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "3bd340476c82327e4ac2b8186f5fa1a478cffdf3ad6694cd2029e66c6fea31ce"
+    },
+    "case-021": {
+      "category": "Kindle_Store_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "61d5f0187fd87a4f8d97981a18788d65a9cf446b20a95b1c1c51d248142e4182"
+    },
+    "case-022": {
+      "category": "Kindle_Store_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "5835cb7e39e50d35f50f73434656e22a670c6bb01e730a1459a018981b4771e3"
+    },
+    "case-026": {
+      "category": "Movies_and_TV_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "6b443388e9aa8737a44160d8b46a63790b85ce758d28881fb27423ba44264104"
+    },
+    "case-029": {
+      "category": "Movies_and_TV_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "0a76404c18803e098d0be87bea526285cebedb1ca327691c22e58d4190ca18bd"
+    },
+    "case-033": {
+      "category": "Pet_Supplies_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "1cdc71bf62cf0dcd2fba1cbc51629181571e2ac96cce7998f2eeb78781227214"
+    },
+    "case-034": {
+      "category": "Pet_Supplies_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "b07f84db1879df10009770f78d619bcbd6a6cbf86b0c0e7c217b8ccd4748ee90"
+    },
+    "case-036": {
+      "category": "Sports_and_Outdoors_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "c8162b5cdf207ff021fc3fb1ab6500ad7d174fc186c40a0607c6efc38b608656"
+    },
+    "case-039": {
+      "category": "Sports_and_Outdoors_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "869b29c0dfe7f1c7190bae31412d347ad502bf5323c228403fe9a984d083d315"
+    },
+    "case-041": {
+      "category": "Tools_and_Home_Improvement_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "7f8163c75c776ce4ad7cbb675e53456f2bebf7ffe4e309e0e02884c8f6e359cf"
+    },
+    "case-042": {
+      "category": "Tools_and_Home_Improvement_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "145e1553cd6c3c4766e05eaa9c526adebf38373a3bbb3aa04cd0948745d37985"
+    },
+    "case-047": {
+      "category": "Toys_and_Games_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "1a052912cd0848ccb11124627411e68863dcd70b28fb3832372395eb0188cbb1"
+    },
+    "case-049": {
+      "category": "Toys_and_Games_5",
+      "model_id": "tfidf_logreg",
+      "row_id": "0481aff7613a4a9a840c1d9d22f06684427573e574bdc2a55e5d858b3d634e1d"
+    },
+    "case-052": {
+      "category": "Books_5",
+      "model_id": "minilm_logreg",
+      "row_id": "34855ef99c1e58061b6fc539516e155933b8935216663c8293b195a7db24d9ae"
+    },
+    "case-054": {
+      "category": "Books_5",
+      "model_id": "minilm_logreg",
+      "row_id": "d7a6957b1af1fc2110a0e64a474ddd60e0482057e273b7cd9442ee563b707647"
+    },
+    "case-056": {
+      "category": "Clothing_Shoes_and_Jewelry_5",
+      "model_id": "minilm_logreg",
+      "row_id": "afaae690b17b56b630713ba9ad2a8d10e947482d365987f626cd6f1f9808da86"
+    },
+    "case-057": {
+      "category": "Clothing_Shoes_and_Jewelry_5",
+      "model_id": "minilm_logreg",
+      "row_id": "c68fc52bdc74601c89a46ce6b3d6a302ba00630d1304af054c30abd6c2f6b5e7"
+    },
+    "case-062": {
+      "category": "Electronics_5",
+      "model_id": "minilm_logreg",
+      "row_id": "ab4357f57a853f4e9c8d86b22e614b72cb98b7fb7ac2df11add77412ffe36620"
+    },
+    "case-064": {
+      "category": "Electronics_5",
+      "model_id": "minilm_logreg",
+      "row_id": "25a7c6285e475e862cec9a17812f2a17d1f944cbfc7e41d94d4853680488cc9e"
+    },
+    "case-066": {
+      "category": "Home_and_Kitchen_5",
+      "model_id": "minilm_logreg",
+      "row_id": "95982c3a6d0fe29e20dd05ba4acc5ff07fd1b53e9ec716d5747599fccc5c68ec"
+    },
+    "case-069": {
+      "category": "Home_and_Kitchen_5",
+      "model_id": "minilm_logreg",
+      "row_id": "85538aa8e4ef423949510f93b8fe86fbe0120a2603bc940c96629e3e81e1129d"
+    },
+    "case-072": {
+      "category": "Kindle_Store_5",
+      "model_id": "minilm_logreg",
+      "row_id": "cfef52e8470bab901a2dfe3e5d70bff214febf1463e2a3844f1bb41b3ee9209f"
+    },
+    "case-074": {
+      "category": "Kindle_Store_5",
+      "model_id": "minilm_logreg",
+      "row_id": "c3c9454a3bf3552c2913de2880a7a82d4759dd6bd55343d8b692107f76ce4fcd"
+    },
+    "case-076": {
+      "category": "Movies_and_TV_5",
+      "model_id": "minilm_logreg",
+      "row_id": "fd515e6b6cbcbd5a69bf58203275e1e53fcb2c40cfed6766bc09ec2c2a3779a9"
+    },
+    "case-077": {
+      "category": "Movies_and_TV_5",
+      "model_id": "minilm_logreg",
+      "row_id": "53524863ccd147df7b53911f7ff8d5afd5a1969fe6e2428ca85742d10f5add27"
+    },
+    "case-081": {
+      "category": "Pet_Supplies_5",
+      "model_id": "minilm_logreg",
+      "row_id": "b0d15baa4b2bbdac94a53c369f141c7911c30a6988bd4978bce634bb016b8e07"
+    },
+    "case-082": {
+      "category": "Pet_Supplies_5",
+      "model_id": "minilm_logreg",
+      "row_id": "467366b71979847a65a3061c94dafa68ec1b2e6db81cc32e1187677119ed035e"
+    },
+    "case-086": {
+      "category": "Sports_and_Outdoors_5",
+      "model_id": "minilm_logreg",
+      "row_id": "34f1a70499f90811d8f6374cc7cb12d59eb0ffe91efe34022eeb3ff59c840392"
+    },
+    "case-087": {
+      "category": "Sports_and_Outdoors_5",
+      "model_id": "minilm_logreg",
+      "row_id": "828586b20ae9d5ec308f396b87089c047f0d26b7cfce43c4c0fc4b3f51a73f82"
+    },
+    "case-091": {
+      "category": "Tools_and_Home_Improvement_5",
+      "model_id": "minilm_logreg",
+      "row_id": "71fad9a66e827d28ebb3866ae60005ffffde61032ed4311f97b01a26ffd9ccc6"
+    },
+    "case-092": {
+      "category": "Tools_and_Home_Improvement_5",
+      "model_id": "minilm_logreg",
+      "row_id": "444ef5f96b67886bdcbff556b3e0aa57fc5c4e1662cf4e156995a174ea65a0af"
+    },
+    "case-097": {
+      "category": "Toys_and_Games_5",
+      "model_id": "minilm_logreg",
+      "row_id": "1152869abe20e901db4f84adebd11362a4783183933ea06737f16fa955341a8c"
+    },
+    "case-099": {
+      "category": "Toys_and_Games_5",
+      "model_id": "minilm_logreg",
+      "row_id": "9eab61b104048af3259fd75582ec3431d227c461672ff0cdcfba4b556fff1256"
+    }
+  },
+  "codebook_sha256": "9e29adde2d6de78930abc6ef6d15fc71f6b423a7465463c3745dc6245c1ce3ff",
+  "overlap_case_ids": [
+    "case-004",
+    "case-009",
+    "case-014",
+    "case-018",
+    "case-022",
+    "case-029",
+    "case-033",
+    "case-036",
+    "case-042",
+    "case-047",
+    "case-054",
+    "case-056",
+    "case-062",
+    "case-069",
+    "case-074",
+    "case-077",
+    "case-082",
+    "case-087",
+    "case-091",
+    "case-099"
+  ],
+  "population": "errors in the original 100-case pack; descriptive stratified sample, not population prevalence",
+  "primary_case_ids": [
+    "case-001",
+    "case-004",
+    "case-007",
+    "case-009",
+    "case-011",
+    "case-014",
+    "case-017",
+    "case-018",
+    "case-021",
+    "case-022",
+    "case-026",
+    "case-029",
+    "case-033",
+    "case-034",
+    "case-036",
+    "case-039",
+    "case-041",
+    "case-042",
+    "case-047",
+    "case-049",
+    "case-052",
+    "case-054",
+    "case-056",
+    "case-057",
+    "case-062",
+    "case-064",
+    "case-066",
+    "case-069",
+    "case-072",
+    "case-074",
+    "case-076",
+    "case-077",
+    "case-081",
+    "case-082",
+    "case-086",
+    "case-087",
+    "case-091",
+    "case-092",
+    "case-097",
+    "case-099"
+  ],
+  "seed": 42,
+  "selection": "SHA-256 ranking of seed, selection role and case ID within model/category error strata",
+  "source_pack_sha256": "3f8ba1a17fdfec7f7cfffbf866161bdf8238c72f8577fc355835f821de0ee055",
+  "version": "1.0"
+}

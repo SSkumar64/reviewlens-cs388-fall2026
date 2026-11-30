@@ -2,11 +2,11 @@
 
 Agreed by Ashok and Shiva on Nov 29, 2026. Source of truth for task IDs. Each person owns their tasks; each PR is reviewed by the other person's AI tool. Deadline: Fri Dec 4, 11:59 p.m. Central (target 8 p.m.).
 
-## Already done (on `main`, PR #2)
+## Already implemented
 
-Pipeline, splits, M0-M3 across E1 + E2 (44 runs), E3 simulation (7,000 groups), 38 tests + CI, Streamlit demo, a 7-page report draft, video script and slides. Headline numbers: `docs/MEASURED_RESULTS.md`.
+Pipeline, splits, M0-M3 across E1 + E2 (44 runs), E3 simulation (7,000 groups), synthetic tests + CI, the three-tab Streamlit demo, a 7-content-page report draft, video script and slides. Headline numbers: `docs/MEASURED_RESULTS.md`.
 
-Gaps that matter for the grade: no human error analysis; the UI is plain with only 4 example rows; the report spends a paragraph on MarkItDown.
+Remaining: genuine human coding and agreement, final report review, recording/upload, final packaging and Canvas submission. UI code and the invalid-CSV fix are merged; screenshot attachment/formal C1/C2 closeout remains. Coding workbooks and analysis automation are prepared; human labels are not generated or claimed.
 
 ## Task status
 
@@ -135,12 +135,14 @@ Do not change files.
 
 - [x] Shiva created Drive `reviewlens-shared/private/`; the original coding CSV is shared directly with Ashok as a reader.
 - [x] Repository made private with Shiva's approval; Ashok retains write access.
-- [ ] Who has Tectonic installed for E3 and F2?
-- [ ] Author names exactly as they should appear on the report.
+- [x] Shiva's workspace has Tectonic; the current draft was rebuilt and visually checked.
+- [x] Author names confirmed: Shiva Kumar Sriramulugari; Venkata Ashok Kumar Gorantla.
 
 ## Log
 
 Blockers from the daily 15-minute check-in go here, newest first.
+
+- Nov 30, D2/D3/D4 preparation and E1/E3 draft (Shiva/Codex): froze a 40-error primary sample (two per model/category) and 20 nested overlaps before coding; documented the amendment from the older 40-shared-case protocol. Separate private workbooks have blank labels and an eight-tag guide; both were uploaded to the approved private Drive folder, with Shiva's file owner-only and Ashok a reader of his file. Added validation and agreement/report-generation commands; incomplete inputs cannot publish statistics. All 65 tests pass. Confirmed full author names, removed the MarkItDown report paragraph, updated the application description, and added AI-use disclosure. Rebuilt and visually checked the 7-content-page plus 1-reference-page draft and verified the review-only ZIP. D2/D3 human labels, observed D4 statistics, Ashok's report review, recording/upload and final submission remain pending; no human completion or agreement is claimed.
 
 - Nov 30, B3 (Shiva/Codex): merged reviewed PR #12 (Ashok's train recipe fingerprints), then completed issue #7's comparison-cache provenance and items 2-4. Cache identity now includes code/protocol; paired macro bootstrap uses one shared category-validity mask; E3 notes show conditional error with defined/total batches and all-filtered share; reporting settings come from the protocol. All 58 tests pass, including source-mutation cache rejection, undefined-category fixtures and nondefault report/plot settings. Isolated analysis `tmp/b3_validation_v3` re-summarized 70,000 saved method/batch records (700 summaries) and recomputed the 1,000-replicate macro comparison: every existing numerical result matched exactly. All 100 guarded published/model/prediction/private-pack files remained byte-identical. No report claims or historical receipts changed; issue #7 closes with the B3 PR merge.
 

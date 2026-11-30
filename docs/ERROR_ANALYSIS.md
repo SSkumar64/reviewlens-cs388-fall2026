@@ -29,4 +29,20 @@ We inspected complete texts for cases 001, 005, 006, 011, 016, 026, 036, 051, 05
 | 066 | OR, MiniLM score .551 | Ice-cream-maker review with embedded video markup becomes a false positive. |
 | 026 | OR, TF-IDF score .844 | Brief negative movie review with a positive scenery detail is excluded at classification threshold. |
 
-These observations motivate controlled formatting/length work. They do not establish why any model made a decision. No independent Shiva/Ashok annotations or inter-annotator agreement were produced. The earlier optional two-coder plan is replaced for this execution by reproducible full-population diagnostics plus disclosed case inspection. Independent coding can be added after real annotation; it is not invented to close a task box.
+These observations motivate controlled formatting/length work. They do not establish why any model made a decision. This earlier assistant-assisted analysis did not produce independent Shiva/Ashok annotations or agreement statistics. The current manual-coding workflow below adds a separate study after the authors supply their own labels.
+
+<!-- HUMAN_CODING_BEGIN -->
+## Independent human coding
+
+Assignments are prepared, but coding is pending. No agreement statistic is available yet. The fixed sample contains 40 errors (two per model/category stratum) for Shiva and 20 nested overlaps (one per stratum) for Ashok. `configs/human_coding.json` is the codebook and `reports/human_coding_manifest.json` freezes the assigned IDs. The original 100-case pack remains unchanged.
+
+Each coder fills only their own sheet without seeing the other's labels or AI tag suggestions. Set `reviewed` to `yes`, enter one or more exact tag codes separated by semicolons, and add private notes. Save the workbook, then export only its `Cases` sheet as CSV UTF-8. For `other_unclear`, a brief note is required.
+
+Prepare or verify the private templates with `.venv\Scripts\python.exe scripts/human_coding.py prepare`. Existing matching annotation files are preserved. Once both exported CSVs are complete, run:
+
+```powershell
+.venv\Scripts\python.exe scripts/human_coding.py analyze --shiva outputs/human_coding_20261130/shiva_completed.csv --ashok outputs/human_coding_20261130/ashok_completed.csv
+```
+
+This rejects missing/duplicate IDs, incomplete rows, unknown tags and changed source provenance before publication. It appends IDs/tags/counts/agreement to `reports/error_analysis.json`, replaces this section with observed results, and writes `report/human_analysis.tex`. Private review text and notes are excluded. Rebuild and inspect the report after adding genuine results. The optional AI draft-tag step is not needed for this independent coding workflow.
+<!-- HUMAN_CODING_END -->
