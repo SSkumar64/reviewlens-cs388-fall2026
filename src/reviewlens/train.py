@@ -15,15 +15,16 @@ from .models import ReviewModel,MODEL_IDS,labels
 from .metrics import classification_metrics,select_filter_threshold
 from .predictions import REQUIRED_FIELDS
 
+CODE_DEPENDENCIES=["embeddings.py","io.py","metrics.py","models.py","predictions.py","train.py"]
 PREDICTION_FIELDS=["protocol_version","run_id","model_id","fold_id","role","row_id","category","rating","y_true","score_cg","y_pred_05","threshold_selected","excluded_selected"]
 
 def recipe(protocol_path,settings_path,preparation_report,settings):
     return {
-        "recipe_version":2,"json_hashing":"canonical UTF-8 JSON with sorted keys",
+        "recipe_version":3,"json_hashing":"canonical UTF-8 JSON with sorted keys",
         "protocol_json_sha256":sha256_json_file(protocol_path),
         "settings_json_sha256":sha256_json_file(settings_path),
         "preparation_report_json_sha256":sha256_json_file(preparation_report),
-        "code_sha256":{name:sha256_file(Path(__file__).with_name(name)) for name in ["models.py","embeddings.py","train.py"]},
+        "code_sha256":{name:sha256_file(Path(__file__).with_name(name)) for name in CODE_DEPENDENCIES},
         "versions":{name:version(name) for name in ["numpy","scikit-learn","scipy","joblib"]},
         "python":platform.python_version(),"solver":settings["solver"],
     }
