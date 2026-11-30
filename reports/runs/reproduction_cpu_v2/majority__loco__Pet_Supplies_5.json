@@ -1,0 +1,59 @@
+{
+  "artifact_sha256": "cf38ae99afafbdd32437cf2d3757817caa7435f3def20af511a6f91166874239",
+  "candidates": [
+    {
+      "C": null,
+      "converged": true,
+      "fit_seconds": 0.006575800012797117,
+      "validation_metrics": {
+        "accuracy": 0.5002764976958526,
+        "auprc": 0.49972350230414747,
+        "auroc": 0.5,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.49972350230414747,
+        "f1_cg": 0.0,
+        "fn": 2711,
+        "fp": 0,
+        "macro_f1": 0.33345619855019043,
+        "n": 5425,
+        "n_cg": 2711,
+        "n_or": 2714,
+        "precision_cg": null,
+        "recall_cg": 0.0,
+        "threshold": 0.5,
+        "tn": 2714,
+        "tp": 0,
+        "undefined_policy": "null for undefined ratios/ranking; fixed two-label macro-F1 uses zero for undefined class F1"
+      }
+    }
+  ],
+  "counts": {
+    "source_control_test": 5421,
+    "target_test": 4250,
+    "train": 25309,
+    "validation": 5425
+  },
+  "embedding_encoding_cost": "Shared frozen-cache construction recorded separately; not included in cached fold timings.",
+  "feature_count": 0,
+  "fold_id": "loco__Pet_Supplies_5",
+  "inference_seconds_by_role": {
+    "source_control_test": 4.469999112188816e-05,
+    "target_test": 2.7899863198399544e-05,
+    "validation": 2.09989957511425e-06
+  },
+  "model_id": "majority",
+  "prediction_sha256": "266ba45300a4b55114c099b45c27d40020ee7f203230b19f12a36f935bc9378d",
+  "preprocessing_seconds": 2.550007775425911e-05,
+  "protocol_version": "1.1",
+  "recipe_hash": "2b589a4bbfd1f880d7671f84322d18c59b17964ebc4742946c78a46b21a5dc07",
+  "rss_note": "Point samples during the run; not a continuously measured peak.",
+  "run_id": "reproduction_cpu_v2",
+  "sampled_process_rss_max_mib": 357.82421875,
+  "selected_C": null,
+  "test_metrics_used_for_selection": false,
+  "threshold_selection": {
+    "selected_on": "majority_control_retain_all",
+    "threshold": 1.01
+  },
+  "total_fold_seconds": 0.1830982998944819
+}

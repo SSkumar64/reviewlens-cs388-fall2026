@@ -1,0 +1,59 @@
+{
+  "artifact_sha256": "54cae2f80848585ae7cbfbbd91adb48073d06500471a7697f5f9340850cf5bb5",
+  "candidates": [
+    {
+      "C": null,
+      "converged": true,
+      "fit_seconds": 0.006545200012624264,
+      "validation_metrics": {
+        "accuracy": 0.500186776242062,
+        "auprc": 0.49981322375793796,
+        "auroc": 0.5,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.49981322375793796,
+        "f1_cg": 0.0,
+        "fn": 2676,
+        "fp": 0,
+        "macro_f1": 0.33341633466135456,
+        "n": 5354,
+        "n_cg": 2676,
+        "n_or": 2678,
+        "precision_cg": null,
+        "recall_cg": 0.0,
+        "threshold": 0.5,
+        "tn": 2678,
+        "tp": 0,
+        "undefined_policy": "null for undefined ratios/ranking; fixed two-label macro-F1 uses zero for undefined class F1"
+      }
+    }
+  ],
+  "counts": {
+    "source_control_test": 5350,
+    "target_test": 4727,
+    "train": 24974,
+    "validation": 5354
+  },
+  "embedding_encoding_cost": "Shared frozen-cache construction recorded separately; not included in cached fold timings.",
+  "feature_count": 0,
+  "fold_id": "loco__Kindle_Store_5",
+  "inference_seconds_by_role": {
+    "source_control_test": 4.610000178217888e-05,
+    "target_test": 2.4399952962994576e-05,
+    "validation": 2.200016751885414e-06
+  },
+  "model_id": "majority",
+  "prediction_sha256": "bf653e514b4684751b28cedd93d3c06993732ab3055e738cfb978319f7f64928",
+  "preprocessing_seconds": 2.7300091460347176e-05,
+  "protocol_version": "1.1",
+  "recipe_hash": "2b589a4bbfd1f880d7671f84322d18c59b17964ebc4742946c78a46b21a5dc07",
+  "rss_note": "Point samples during the run; not a continuously measured peak.",
+  "run_id": "reproduction_cpu_v2",
+  "sampled_process_rss_max_mib": 358.59765625,
+  "selected_C": null,
+  "test_metrics_used_for_selection": false,
+  "threshold_selection": {
+    "selected_on": "majority_control_retain_all",
+    "threshold": 1.01
+  },
+  "total_fold_seconds": 0.18547359993681312
+}

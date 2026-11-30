@@ -11,7 +11,7 @@ Gaps that matter for the grade: no human error analysis; the UI is plain with on
 ## Task status
 
 - [x] A1 A2 A3 (Ashok) · [x] A4 (Shiva)
-- [ ] B1 B2 (Ashok) · [ ] B3 (both) · [ ] B4 (Shiva)
+- [x] B1 · [ ] B2 (Ashok) · [ ] B3 (both) · [ ] B4 (Shiva)
 - [ ] C1 C2 (Ashok) · [ ] C3 (Shiva)
 - [ ] D1 D3 (Ashok) · [ ] D2 D4 (Shiva)
 - [ ] E2 E4 (Ashok) · [ ] E1 E3 (Shiva)
@@ -141,6 +141,8 @@ Do not change files.
 ## Log
 
 Blockers from the daily 15-minute check-in go here, newest first.
+
+- Nov 29, B1 (Ashok/Claude): full CPU reproduction on Python 3.14.4 with pinned deps (run `reproduction_cpu_v2`); 48 tests pass. Dataset SHA, 40,405 rows, 7,000 batches and all E3 simulation results match exactly; no model/C/threshold selection changed. Classification metrics differ by at most ~2e-6, except one TF-IDF review in the Electronics held-out fold (fn 202->201). Headline numbers are unchanged at reported precision. All artifact/prediction hashes differ because files record the run ID; the MiniLM matrix hash also differs (CPU floating point). Published results stay on `reviewlens_v1_1_cpu`. The regenerated coding pack's hash differs, so B4 is still needed.
 
 - Nov 29, B3 validation fixes (direct user request): preserve existing coding packs, canonicalize new recipe JSON hashes, reject unsafe run IDs, include shared instructions/theme in submission ZIPs, correct B4's source path and main-branch reproduction commands, and restore local pip. All 48 tests passed; all 44 saved model/prediction pairs and the 100-case coding pack were verified unchanged. Historical model-run receipts and measured results remain unchanged. The separate B2 review and remaining human/video tasks are still open.
 

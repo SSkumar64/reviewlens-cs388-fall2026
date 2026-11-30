@@ -1,0 +1,59 @@
+{
+  "artifact_sha256": "4f45d716a7285bef5ab9acd105721fc0952e84c0249b7225ab088c65b296461d",
+  "candidates": [
+    {
+      "C": null,
+      "converged": true,
+      "fit_seconds": 0.006731400033459067,
+      "validation_metrics": {
+        "accuracy": 0.5002714932126697,
+        "auprc": 0.49972850678733033,
+        "auroc": 0.5,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.49972850678733033,
+        "f1_cg": 0.0,
+        "fn": 2761,
+        "fp": 0,
+        "macro_f1": 0.33345397514778624,
+        "n": 5525,
+        "n_cg": 2761,
+        "n_or": 2764,
+        "precision_cg": null,
+        "recall_cg": 0.0,
+        "threshold": 0.5,
+        "tn": 2764,
+        "tp": 0,
+        "undefined_policy": "null for undefined ratios/ranking; fixed two-label macro-F1 uses zero for undefined class F1"
+      }
+    }
+  ],
+  "counts": {
+    "source_control_test": 5521,
+    "target_test": 3585,
+    "train": 25774,
+    "validation": 5525
+  },
+  "embedding_encoding_cost": "Shared frozen-cache construction recorded separately; not included in cached fold timings.",
+  "feature_count": 0,
+  "fold_id": "loco__Movies_and_TV_5",
+  "inference_seconds_by_role": {
+    "source_control_test": 6.059999577701092e-05,
+    "target_test": 3.50000336766243e-05,
+    "validation": 2.00001522898674e-06
+  },
+  "model_id": "majority",
+  "prediction_sha256": "c72ebbf8a50870119a04467777a852fee5e3ad07723b6b5e04b12379740be645",
+  "preprocessing_seconds": 2.9199989512562752e-05,
+  "protocol_version": "1.1",
+  "recipe_hash": "2b589a4bbfd1f880d7671f84322d18c59b17964ebc4742946c78a46b21a5dc07",
+  "rss_note": "Point samples during the run; not a continuously measured peak.",
+  "run_id": "reproduction_cpu_v2",
+  "sampled_process_rss_max_mib": 361.296875,
+  "selected_C": null,
+  "test_metrics_used_for_selection": false,
+  "threshold_selection": {
+    "selected_on": "majority_control_retain_all",
+    "threshold": 1.01
+  },
+  "total_fold_seconds": 0.1839965998660773
+}

@@ -1,0 +1,120 @@
+{
+  "artifact_sha256": "7b59cd90d8a2e16cf804f1441c05002229a23e7a805d24bbeab0886df2ce8268",
+  "candidates": [
+    {
+      "C": 0.1,
+      "converged": true,
+      "fit_seconds": 0.032294899923726916,
+      "validation_metrics": {
+        "accuracy": 0.6866569449507838,
+        "auprc": 0.7055913423143787,
+        "auroc": 0.7422274552209129,
+        "balanced_accuracy": 0.6866553748726749,
+        "brier_score": 0.21174789195935717,
+        "f1_cg": 0.6852224867240432,
+        "fn": 871,
+        "fp": 848,
+        "macro_f1": 0.6866504377006171,
+        "n": 5486,
+        "n_cg": 2742,
+        "n_or": 2744,
+        "precision_cg": 0.6881206325855094,
+        "recall_cg": 0.6823486506199854,
+        "threshold": 0.5,
+        "tn": 1896,
+        "tp": 1871,
+        "undefined_policy": "null for undefined ratios/ranking; fixed two-label macro-F1 uses zero for undefined class F1"
+      }
+    },
+    {
+      "C": 1,
+      "converged": true,
+      "fit_seconds": 0.03509689983911812,
+      "validation_metrics": {
+        "accuracy": 0.6866569449507838,
+        "auprc": 0.7116672821033532,
+        "auroc": 0.7441842476284043,
+        "balanced_accuracy": 0.6866563052229332,
+        "brier_score": 0.20784878782155766,
+        "f1_cg": 0.686027397260274,
+        "fn": 864,
+        "fp": 855,
+        "macro_f1": 0.6866556851682486,
+        "n": 5486,
+        "n_cg": 2742,
+        "n_or": 2744,
+        "precision_cg": 0.6871569703622393,
+        "recall_cg": 0.6849015317286652,
+        "threshold": 0.5,
+        "tn": 1889,
+        "tp": 1878,
+        "undefined_policy": "null for undefined ratios/ranking; fixed two-label macro-F1 uses zero for undefined class F1"
+      }
+    },
+    {
+      "C": 10,
+      "converged": true,
+      "fit_seconds": 0.0354785998351872,
+      "validation_metrics": {
+        "accuracy": 0.6862923806051768,
+        "auprc": 0.7122965066536482,
+        "auroc": 0.7443059906050573,
+        "balanced_accuracy": 0.6862916079216932,
+        "brier_score": 0.2075415225320639,
+        "f1_cg": 0.6855472318655217,
+        "fn": 866,
+        "fp": 855,
+        "macro_f1": 0.6862906190242319,
+        "n": 5486,
+        "n_cg": 2742,
+        "n_or": 2744,
+        "precision_cg": 0.6869278652508238,
+        "recall_cg": 0.6841721371261853,
+        "threshold": 0.5,
+        "tn": 1889,
+        "tp": 1876,
+        "undefined_policy": "null for undefined ratios/ranking; fixed two-label macro-F1 uses zero for undefined class F1"
+      }
+    }
+  ],
+  "counts": {
+    "source_control_test": 5482,
+    "target_test": 3845,
+    "train": 25592,
+    "validation": 5486
+  },
+  "embedding_encoding_cost": "Shared frozen-cache construction recorded separately; not included in cached fold timings.",
+  "feature_count": 7,
+  "fold_id": "loco__Clothing_Shoes_and_Jewelry_5",
+  "inference_seconds_by_role": {
+    "source_control_test": 0.028347000014036894,
+    "target_test": 0.02142979996278882,
+    "validation": 4.499917849898338e-06
+  },
+  "model_id": "metadata_logreg",
+  "prediction_sha256": "a7953a4a91c77a926f2f8dc4cb8f8c9f4dc20beec8fa26113334b46594e3b9b7",
+  "preprocessing_seconds": 0.16591380001045763,
+  "protocol_version": "1.1",
+  "recipe_hash": "2b589a4bbfd1f880d7671f84322d18c59b17964ebc4742946c78a46b21a5dc07",
+  "rss_note": "Point samples during the run; not a continuously measured peak.",
+  "run_id": "reproduction_cpu_v2",
+  "sampled_process_rss_max_mib": 340.24609375,
+  "selected_C": 1.0,
+  "test_metrics_used_for_selection": false,
+  "threshold_selection": {
+    "cg_removal_rate": 0.16812545587162656,
+    "coverage": 0.8931826467371491,
+    "max_or_exclusion": 0.05,
+    "n": 5486,
+    "n_cg": 2742,
+    "n_cg_removed": 461,
+    "n_or": 2744,
+    "n_or_removed": 125,
+    "n_retained": 4900,
+    "or_exclusion_rate": 0.045553935860058306,
+    "retained_or_fraction": 0.5344897959183673,
+    "selected_on": "validation",
+    "threshold": 0.75
+  },
+  "total_fold_seconds": 0.5333957001566887
+}
