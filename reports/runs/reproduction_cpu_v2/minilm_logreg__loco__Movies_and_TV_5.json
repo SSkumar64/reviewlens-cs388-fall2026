@@ -1,0 +1,120 @@
+{
+  "artifact_sha256": "e4c75230b7d90a15b79ea44fa01aec986e8dd9d9cee3eaad527b594f854ffe20",
+  "candidates": [
+    {
+      "C": 0.1,
+      "converged": true,
+      "fit_seconds": 1.9603908001445234,
+      "validation_metrics": {
+        "accuracy": 0.7694117647058824,
+        "auprc": 0.8505888787769081,
+        "auroc": 0.8494980740110207,
+        "balanced_accuracy": 0.7694118932767811,
+        "brier_score": 0.16738056146108138,
+        "f1_cg": 0.7693700217233889,
+        "fn": 636,
+        "fp": 638,
+        "macro_f1": 0.7694117571519586,
+        "n": 5525,
+        "n_cg": 2761,
+        "n_or": 2764,
+        "precision_cg": 0.7690915671371698,
+        "recall_cg": 0.7696486780152119,
+        "threshold": 0.5,
+        "tn": 2126,
+        "tp": 2125,
+        "undefined_policy": "null for undefined ratios/ranking; fixed two-label macro-F1 uses zero for undefined class F1"
+      }
+    },
+    {
+      "C": 1,
+      "converged": true,
+      "fit_seconds": 3.4500097997952253,
+      "validation_metrics": {
+        "accuracy": 0.7942081447963801,
+        "auprc": 0.8808067154412598,
+        "auroc": 0.8793662345749222,
+        "balanced_accuracy": 0.7942087720686783,
+        "brier_score": 0.14225287452106544,
+        "f1_cg": 0.7943570265870863,
+        "fn": 565,
+        "fp": 572,
+        "macro_f1": 0.7942080369305654,
+        "n": 5525,
+        "n_cg": 2761,
+        "n_or": 2764,
+        "precision_cg": 0.7933526011560693,
+        "recall_cg": 0.7953639985512495,
+        "threshold": 0.5,
+        "tn": 2192,
+        "tp": 2196,
+        "undefined_policy": "null for undefined ratios/ranking; fixed two-label macro-F1 uses zero for undefined class F1"
+      }
+    },
+    {
+      "C": 10,
+      "converged": true,
+      "fit_seconds": 6.383661499945447,
+      "validation_metrics": {
+        "accuracy": 0.8086877828054299,
+        "auprc": 0.8895760016109598,
+        "auroc": 0.8888182305641269,
+        "balanced_accuracy": 0.8086868418969825,
+        "brier_score": 0.13473170259772585,
+        "f1_cg": 0.8082713586069291,
+        "fn": 533,
+        "fp": 524,
+        "macro_f1": 0.8086868803148426,
+        "n": 5525,
+        "n_cg": 2761,
+        "n_or": 2764,
+        "precision_cg": 0.809593023255814,
+        "recall_cg": 0.8069540021731256,
+        "threshold": 0.5,
+        "tn": 2240,
+        "tp": 2228,
+        "undefined_policy": "null for undefined ratios/ranking; fixed two-label macro-F1 uses zero for undefined class F1"
+      }
+    }
+  ],
+  "counts": {
+    "source_control_test": 5521,
+    "target_test": 3585,
+    "train": 25774,
+    "validation": 5525
+  },
+  "embedding_encoding_cost": "Shared frozen-cache construction recorded separately; not included in cached fold timings.",
+  "feature_count": 384,
+  "fold_id": "loco__Movies_and_TV_5",
+  "inference_seconds_by_role": {
+    "source_control_test": 0.017391799949109554,
+    "target_test": 0.011223800014704466,
+    "validation": 2.500135451555252e-06
+  },
+  "model_id": "minilm_logreg",
+  "prediction_sha256": "c34c0c945b85c746199ab96d41f0411c434ea27a9bb2f9446d0888eb8e762ce3",
+  "preprocessing_seconds": 0.0440144999884069,
+  "protocol_version": "1.1",
+  "recipe_hash": "2b589a4bbfd1f880d7671f84322d18c59b17964ebc4742946c78a46b21a5dc07",
+  "rss_note": "Point samples during the run; not a continuously measured peak.",
+  "run_id": "reproduction_cpu_v2",
+  "sampled_process_rss_max_mib": 411.74609375,
+  "selected_C": 10.0,
+  "test_metrics_used_for_selection": false,
+  "threshold_selection": {
+    "cg_removal_rate": 0.514668598333937,
+    "coverage": 0.7192760180995476,
+    "max_or_exclusion": 0.05,
+    "n": 5525,
+    "n_cg": 2761,
+    "n_cg_removed": 1421,
+    "n_or": 2764,
+    "n_or_removed": 130,
+    "n_retained": 3974,
+    "or_exclusion_rate": 0.04703328509406657,
+    "retained_or_fraction": 0.6628082536487166,
+    "selected_on": "validation",
+    "threshold": 0.8
+  },
+  "total_fold_seconds": 12.070903500076383
+}

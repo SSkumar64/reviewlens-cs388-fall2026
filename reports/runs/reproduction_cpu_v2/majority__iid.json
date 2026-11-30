@@ -1,0 +1,57 @@
+{
+  "artifact_sha256": "9a80b7732ede6af7f0f3dbb5a3954b96824e6e2072a42e7d232faa1301c969d3",
+  "candidates": [
+    {
+      "C": null,
+      "converged": true,
+      "fit_seconds": 0.025287700118497014,
+      "validation_metrics": {
+        "accuracy": 0.500247402276101,
+        "auprc": 0.4997525977238991,
+        "auroc": 0.5,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.4997525977238991,
+        "f1_cg": 0.0,
+        "fn": 3030,
+        "fp": 0,
+        "macro_f1": 0.33344327176781,
+        "n": 6063,
+        "n_cg": 3030,
+        "n_or": 3033,
+        "precision_cg": null,
+        "recall_cg": 0.0,
+        "threshold": 0.5,
+        "tn": 3033,
+        "tp": 0,
+        "undefined_policy": "null for undefined ratios/ranking; fixed two-label macro-F1 uses zero for undefined class F1"
+      }
+    }
+  ],
+  "counts": {
+    "test": 6059,
+    "train": 28283,
+    "validation": 6063
+  },
+  "embedding_encoding_cost": "Shared frozen-cache construction recorded separately; not included in cached fold timings.",
+  "feature_count": 0,
+  "fold_id": "iid",
+  "inference_seconds_by_role": {
+    "test": 7.100007496774197e-05,
+    "validation": 3.500143066048622e-06
+  },
+  "model_id": "majority",
+  "prediction_sha256": "635308a537dcc246611be3cb151515fb2bbb61680444e758de51c06808ad80b6",
+  "preprocessing_seconds": 3.169989213347435e-05,
+  "protocol_version": "1.1",
+  "recipe_hash": "2b589a4bbfd1f880d7671f84322d18c59b17964ebc4742946c78a46b21a5dc07",
+  "rss_note": "Point samples during the run; not a continuously measured peak.",
+  "run_id": "reproduction_cpu_v2",
+  "sampled_process_rss_max_mib": 251.546875,
+  "selected_C": null,
+  "test_metrics_used_for_selection": false,
+  "threshold_selection": {
+    "selected_on": "majority_control_retain_all",
+    "threshold": 1.01
+  },
+  "total_fold_seconds": 0.18564649997279048
+}

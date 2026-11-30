@@ -1,0 +1,59 @@
+{
+  "artifact_sha256": "20ded7adf89f9587a3e908ffdcc4785e9a691200155ce93aa9c513d124095157",
+  "candidates": [
+    {
+      "C": null,
+      "converged": true,
+      "fit_seconds": 0.006590300006791949,
+      "validation_metrics": {
+        "accuracy": 0.5001822821728035,
+        "auprc": 0.4998177178271965,
+        "auroc": 0.5,
+        "balanced_accuracy": 0.5,
+        "brier_score": 0.4998177178271965,
+        "f1_cg": 0.0,
+        "fn": 2742,
+        "fp": 0,
+        "macro_f1": 0.3334143377885784,
+        "n": 5486,
+        "n_cg": 2742,
+        "n_or": 2744,
+        "precision_cg": null,
+        "recall_cg": 0.0,
+        "threshold": 0.5,
+        "tn": 2744,
+        "tp": 0,
+        "undefined_policy": "null for undefined ratios/ranking; fixed two-label macro-F1 uses zero for undefined class F1"
+      }
+    }
+  ],
+  "counts": {
+    "source_control_test": 5482,
+    "target_test": 3845,
+    "train": 25592,
+    "validation": 5486
+  },
+  "embedding_encoding_cost": "Shared frozen-cache construction recorded separately; not included in cached fold timings.",
+  "feature_count": 0,
+  "fold_id": "loco__Clothing_Shoes_and_Jewelry_5",
+  "inference_seconds_by_role": {
+    "source_control_test": 4.3800100684165955e-05,
+    "target_test": 2.6899855583906174e-05,
+    "validation": 2.7997884899377823e-06
+  },
+  "model_id": "majority",
+  "prediction_sha256": "faf1ba30ac6c77e9db879aa398cef5f3cdf3b9f8ab9c9f67086475c7b12418e1",
+  "preprocessing_seconds": 5.050003528594971e-05,
+  "protocol_version": "1.1",
+  "recipe_hash": "2b589a4bbfd1f880d7671f84322d18c59b17964ebc4742946c78a46b21a5dc07",
+  "rss_note": "Point samples during the run; not a continuously measured peak.",
+  "run_id": "reproduction_cpu_v2",
+  "sampled_process_rss_max_mib": 336.26953125,
+  "selected_C": null,
+  "test_metrics_used_for_selection": false,
+  "threshold_selection": {
+    "selected_on": "majority_control_retain_all",
+    "threshold": 1.01
+  },
+  "total_fold_seconds": 0.18641660013236105
+}
