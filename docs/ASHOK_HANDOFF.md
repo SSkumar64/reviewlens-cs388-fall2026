@@ -44,7 +44,9 @@ python -m venv .venv
 .venv\Scripts\python.exe -m streamlit run src/reviewlens/demo.py
 ```
 
-Use a new run ID for a changed code/configuration recipe. Recipe version 2 canonically hashes JSON values and writes new JSON receipts with LF; historical version-1 receipts are preserved and are not relabeled as new runs. Completed identical version-2 model/fold outputs are checksum-verified and reused. Existing matching coding packs retain their original bytes and annotation columns; a differing pack requires a new --case-pack path. The published aggregate receipts describe reviewlens_v1_1_cpu; reproduction outputs have their own run ID/receipts. The pinned environment was verified on Windows/Python 3.14.4. The CPU PyTorch command is intended for Windows/Linux; other platforms may require the platform-specific official PyTorch install.
+Use a new run ID for a changed code/configuration recipe. Recipe version 3 fingerprints models, embeddings, train, metrics, predictions and I/O code, canonically hashes JSON values, and writes new JSON receipts with LF. Historical version-1/2 receipts are preserved and are not relabeled as new runs. Completed identical version-3 model/fold outputs are checksum-verified and reused. Existing matching coding packs retain their original bytes and annotation columns; a differing pack requires a new --case-pack path. The published aggregate receipts describe reviewlens_v1_1_cpu; reproduction outputs have their own run ID/receipts. The pinned environment was verified on Windows/Python 3.14.4. The CPU PyTorch command is intended for Windows/Linux; other platforms may require the platform-specific official PyTorch install.
+
+To validate analysis changes against frozen predictions without replacing published reports, add `--output-dir tmp/NEW_ANALYSIS` to `reviewlens.results`. Its comparison cache now fingerprints the code and protocol in addition to predictions/data. Paired macro bootstrap uses the same defined categories for both models. E3 reports conditional error together with defined/total batch counts and all-filtered share; report limits, injection sizes and bootstrap settings come from the protocol. The source prediction run ID stays unchanged during analysis.
 
 The fast TF-IDF-only path needs requirements-test.txt and the local package, plus download/prepare/train --experiment iid --model tfidf_logreg --run-id quickstart_v2. It does not require MiniLM weights.
 
@@ -68,7 +70,7 @@ Local/ignored: raw reviews, processed rows/manifests, embedding matrix and downl
 
 ## Tests and remaining project work
 
-Run python -m unittest discover -s tests -v. The 48 checks use synthetic fixtures; they need no review dataset or model download. They cover saved model parity, probability orientation, training-only vocabularies, cache checks, validation selection, CSV upload, missing ratings, grouping, empty retained results, annotation preservation, canonical recipe resume, run-ID validation, and submission boundaries. GitHub's synthetic test workflow uses the lightweight requirements-test.txt.
+Run python -m unittest discover -s tests -v. The checks use synthetic fixtures; they need no review dataset or model download. They cover saved model parity, probability orientation, training-only vocabularies, cache checks, validation selection, CSV upload, missing ratings, grouping, empty retained results, annotation preservation, canonical recipe resume, run-ID validation, shared-category bootstrap, protocol-derived reports, and submission boundaries. GitHub's synthetic test workflow uses the lightweight requirements-test.txt.
 
 J01 human coding remains uncompleted: the private pack has 80 error cases and 20 successes, with blank independent-code columns. J02–J05 report, recording, and final Canvas submission remain separate deliverables. Do not claim manual agreement or independently verified honesty from automated outputs.
 

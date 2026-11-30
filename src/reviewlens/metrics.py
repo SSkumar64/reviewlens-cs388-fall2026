@@ -103,11 +103,7 @@ def subgroup_metrics(rows, scores, threshold, training_length_cutpoints=None):
                        "filtering": filtering_metrics(y[subset], scores[subset], threshold)})
     return result
 
-def _bootstrap_value(y, scores, threshold, metric, categories=None):
-    if categories is not None:
-        values = [_bootstrap_value(y[categories == cat], scores[categories == cat], threshold, metric) for cat in np.unique(categories)]
-        values = [value for value in values if value is not None]
-        return float(np.mean(values)) if values else None
+def _bootstrap_value(y, scores, threshold, metric):
     tp, fp, tn, fn = _counts(y, scores, threshold)
     if metric == "f1_cg":
         return ratio(2 * tp, 2 * tp + fp + fn)
@@ -118,6 +114,22 @@ def _bootstrap_value(y, scores, threshold, metric, categories=None):
     if metric == "or_exclusion_rate":
         return ratio(fp, fp + tn)
     raise ValueError("Unsupported bootstrap metric: " + metric)
+
+def _paired_difference(y,a,b,threshold_a,threshold_b,metric,categories=None):
+    if categories is None:
+        first=_bootstrap_value(y,a,threshold_a,metric)
+        second=_bootstrap_value(y,b,threshold_b,metric)
+    else:
+        pairs=[]
+        for category in np.unique(categories):
+            mask=categories==category
+            first=_bootstrap_value(y[mask],a[mask],threshold_a,metric)
+            second=_bootstrap_value(y[mask],b[mask],threshold_b,metric)
+            if first is not None and second is not None:pairs.append((first,second))
+        if not pairs:return None
+        first=float(np.mean([pair[0] for pair in pairs]))
+        second=float(np.mean([pair[1] for pair in pairs]))
+    return second-first if first is not None and second is not None else None
 
 def paired_bootstrap(rows, scores_a, scores_b, *, metric="f1_cg", threshold_a=0.5, threshold_b=0.5,
                      replicates=1000, seed=42, confidence=0.95, macro_category=False):
@@ -140,9 +152,7 @@ def paired_bootstrap(rows, scores_a, scores_b, *, metric="f1_cg", threshold_a=0.
     values = []
     def difference(indices):
         cats = categories[indices] if macro_category else None
-        first = _bootstrap_value(y[indices], a[indices], threshold_a, metric, cats)
-        second = _bootstrap_value(y[indices], b[indices], threshold_b, metric, cats)
-        return second - first if first is not None and second is not None else None
+        return _paired_difference(y[indices],a[indices],b[indices],threshold_a,threshold_b,metric,cats)
     estimate = difference(np.arange(len(y)))
     for _ in range(replicates):
         indices = np.concatenate([family_groups[index] for family_groups in ordered_strata for index in rng.integers(0,len(family_groups),size=len(family_groups))])
@@ -155,4 +165,5 @@ def paired_bootstrap(rows, scores_a, scores_b, *, metric="f1_cg", threshold_a=0.
             "ci_low": interval[0], "ci_high": interval[1], "confidence": confidence,
             "replicates": replicates, "valid_replicates": len(values), "seed": seed,
             "family_units": len(families), "macro_category": macro_category,
+            "undefined_category_policy":"omit a category from both models if either metric is undefined" if macro_category else "require both model metrics defined",
             "scope": "paired family resampling within fixed category/label-signature strata"}

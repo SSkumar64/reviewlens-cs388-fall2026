@@ -121,11 +121,12 @@ def summarize_results(results,replicates=1000,seed=42):
         summaries.append({
             **dict(zip(["model_id","threshold_policy","category","direction","n_cg_added"],key)),
             "batches":len(items),"defined_rating_batches":len(values),
+            "error_scope":"conditional on batches with at least one retained review",
             "mean_absolute_error":float(np.mean(values)) if values else None,
             "mean_coverage":float(np.mean([row["n_retained"]/(row["n_or_reference"]+row["n_cg_added"]) for row in items])),
             "all_filtered_frequency":float(np.mean([row["all_filtered"] for row in items])),
             "paired_improvement_over_no_filter":float(np.mean(improvements)) if improvements else None,
             "paired_improvement_ci_low":low,"paired_improvement_ci_high":high,
-            "ci_scope":"batch resampling conditional on shared/reused source reviews; not independent real products",
+            "ci_scope":"defined-rating batch resampling conditional on shared/reused source reviews; not independent real products",
         })
     return summaries

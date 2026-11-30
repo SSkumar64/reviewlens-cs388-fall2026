@@ -57,11 +57,13 @@ python -m venv .venv
 .venv\Scripts\python.exe -m reviewlens.train --experiment all --model all --all-folds --run-id reproduction_cpu_v2
 ```
 
-Complete evaluation/simulation/results commands, a fast TF-IDF-only path, cache behavior, and artifact contracts are in [ASHOK_HANDOFF.md](docs/ASHOK_HANDOFF.md). Recipe version 2 hashes JSON content independently of formatting and line endings; new JSON receipts use LF on every platform. Historical receipts for reviewlens_v1_1_cpu remain unchanged. Use a new run ID for the updated code/recipe; existing saved models remain usable by the demo. Trained artifacts and downloaded data stay local.
+Complete evaluation/simulation/results commands, a fast TF-IDF-only path, cache behavior, and artifact contracts are in [ASHOK_HANDOFF.md](docs/ASHOK_HANDOFF.md). Recipe version 3 fingerprints the training, model, embedding, metrics, prediction and I/O code; JSON content hashes remain independent of formatting and line endings. New JSON receipts use LF on every platform. Historical receipts for reviewlens_v1_1_cpu remain unchanged. Use a new run ID for the updated code/recipe; existing saved models remain usable by the demo. Trained artifacts and downloaded data stay local.
 
 If an existing virtual environment lacks pip, restore its bundled installer with .venv\Scripts\python.exe -m ensurepip --upgrade, then use the install commands above. This does not require changing the project's research dependencies.
 
 Result regeneration reuses an existing matching coding CSV without rewriting annotations. If a different run selects different cases or scores, it refuses replacement; choose a new ignored destination with --case-pack outputs/analysis/NEW_RUN/human_error_coding.csv. Keep completed coding files and their human authorship separate from generated drafts.
+
+For analysis of existing frozen predictions, `.venv\Scripts\python.exe -m reviewlens.results --run-id reviewlens_v1_1_cpu --output-dir tmp/NEW_ANALYSIS` writes result JSON, figures and measured notes into an isolated directory. The source prediction run keeps its original ID. Comparison caches bind code and protocol hashes as well as prediction/data hashes; changed analysis code cannot reuse the old interval. Simulation errors are conditional on defined filtered ratings, with defined/total batch counts and all-filtered share shown beside the error. Protocol settings determine the exclusion limit, simulation sizes and bootstrap settings.
 
 ## Tests
 
