@@ -68,11 +68,17 @@ def main():
             except (ValueError,KeyError) as exc:
                 st.error(str(exc))
                 st.session_state.pop("scored_reviews",None)
+                if not str(exc).startswith("Add at least"):st.session_state.pop("input_errors",None)
     scored=st.session_state.get("scored_reviews")
     ready=bool(scored) and st.session_state.get("scored_model")==selected
     filtered=filter_rows(scored,effective_threshold) if ready else []
     with tab_score:
-        if not ready:st.info("Nothing scored yet. Add reviews above and press Analyze, or load the sample.")
+        if not ready:
+            errors=st.session_state.get("input_errors",[])
+            if errors:
+                st.warning(f"No valid reviews: {len(errors)} rows were rejected. Fix them and try again.")
+                st.dataframe(pd.DataFrame(errors),hide_index=True,width="stretch")
+            else:st.info("Nothing scored yet. Add reviews above and press Analyze, or load the sample.")
         else:
             flagged=sum(row["status"]=="Flagged" for row in filtered)
             st.success(f"Scored {len(filtered)} reviews: {flagged} flagged, {len(filtered)-flagged} retained at threshold {effective_threshold:.2f}. See the Rating impact tab for the average.")
