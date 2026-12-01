@@ -1,17 +1,20 @@
 {
   "final": false,
   "pdf": "output/pdf/ReviewLens_Report_DRAFT.pdf",
-  "pdf_sha256": "32e8bdfce19b6c5e898d56bb1164679245f9df7f66938d1af56fd52a4f1bcf73",
-  "content_pages": 7,
+  "pdf_sha256": "1e869800bb6466c453f4fb76c7b56ef6f2ec5edd69c722ca2f4c6dbefd196239",
+  "content_pages": 8,
   "reference_pages": 1,
   "sources_sha256": {
-    "report/main.tex": "41f899705a9dcf0f0a0efc66cfdf06a12d0ed978438e225c1a116a29fc5973d6",
+    "report/main.tex": "89f569aa2c7de88b4c0802b9933a1f93160faf2106420020d393d6331af13c01",
     "report/metadata.tex": "63480ad6f77d22606927141b4027af88fa1adadd377c26a37cdfa4e3fbf837ea",
-    "report/human_analysis.tex": "8d95d946f739518cf63d51384c7288bbc958616fd595e1b391d27f877612ec51",
+    "report/human_analysis.tex": "93930f80fe98ff94a3fb01a860e2e7ae9bb545ceb802845522e8a21294b5c6c5",
     "report/references.bib": "1c097a65d11daad0ec2d1396a93fb5b1d0cf6bff1b30195268a830698ff23cec",
     "report/neurips_2026.sty": "c3fc2894e83d2517ca18b66741d6c595986d97957dc08ec08bb2125a7ec4555a",
     "reports/figures/category_transfer.png": "4f1b810ca35a6ca4a17ff8b1946840a59b4d1d97e880c435746adc23b07dffa1",
-    "reports/figures/rating_simulation.png": "cf614c9edb7eaf696fc1a13607dc4915fbe884f5ec3ae125ffd55a0af3cd94ef"
+    "reports/figures/rating_simulation.png": "cf614c9edb7eaf696fc1a13607dc4915fbe884f5ec3ae125ffd55a0af3cd94ef",
+    "reports/results_summary.json": "cc0ad2867b86d20134603d37eb4626bc31cdd169c023b9ace09e2fa5ed975a2a",
+    "reports/error_analysis.json": "4f517f56e3827f11fb0e4fbb371551410ffb4a7406f9e3b1816521ac4069bad4",
+    "reports/ai_assisted_coding.json": "c97087f9a1d6f9128b07586551ea15851c9d7dd526abb248cb115d179e0e06c9"
   },
   "style_sha256": "c3fc2894e83d2517ca18b66741d6c595986d97957dc08ec08bb2125a7ec4555a",
   "video_url": null,

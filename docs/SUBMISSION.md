@@ -1,6 +1,6 @@
 # Report, recording, and submission
 
-The required report is in report/main.tex using the unmodified NeurIPS 2026 style. The current review build has seven content pages and one reference page. It is a draft until the team reviews it and adds the real video link. The saved presentation has ten slides with timed speaker notes; docs/VIDEO_SCRIPT.md provides the same script for both teammates.
+The required report is in report/main.tex using the unmodified NeurIPS 2026 style. The validated page count is recorded in reports/report_build.json. It is a review draft until the team reads it and adds the real video link. The recording PowerPoint has ten slides with timed speaker notes; docs/VIDEO_SCRIPT.md provides the matching script for both teammates.
 
 ## Current files
 
@@ -8,6 +8,8 @@ The required report is in report/main.tex using the unmodified NeurIPS 2026 styl
 - output/submission/ReviewLens_REVIEW_NOT_FOR_SUBMISSION.zip: reviewed PDF and allowlisted code, clearly marked as a review package.
 - docs/ERROR_ANALYSIS.md and reports/error_analysis.json: reproducible diagnostics and disclosed examples.
 - examples/demo_reviews.csv: four invented input rows for a short app demonstration, with no asserted fraud labels.
+- docs/presentation/ReviewLens_Recording_Deck.pptx: updated offline recording copy. The earlier Spaces deck is read-only through the current connection.
+- docs/screenshots/: actual local app screenshots using synthetic review text.
 
 ## Build a review copy
 
@@ -23,7 +25,7 @@ The builder checks the unmodified style hash, six-to-eight content pages, separa
 
 ## Finish after recording
 
-1. Complete the separate 40/20 human-coding sheets and follow `docs/ERROR_ANALYSIS.md` to generate genuine counts/agreement and `report/human_analysis.tex`. Rebuild the report and review every page together. Author names are confirmed as Shiva Kumar Sriramulugari and Venkata Ashok Kumar Gorantla. The current review PDF explicitly marks the coding and video as pending.
+1. Read the current PDF together. The user-requested full-codebook AI analysis is integrated and explicitly disclosed. The original independent-human study was not performed; authorship and independence of the supplied 20-case sheet are unconfirmed, so no human agreement is reported. Author names are confirmed as Shiva Kumar Sriramulugari and Venkata Ashok Kumar Gorantla. Only the video link remains a visible report placeholder.
 2. Record and upload an **Unlisted** 5–6-minute YouTube video using VIDEO_SCRIPT.md. Play the link signed out and record the actual duration in seconds.
 3. Supply the real URL and confirmed details to the final builder. This example deliberately uses placeholder text and cannot pass validation as written:
 
@@ -36,7 +38,7 @@ Replace 335 with your measured duration. The confirmation flag records the team'
 
 4. Both join the same empty FP-Team-## Project Group on Canvas People. One teammate submits the final ZIP to **Final Project Report: Team Project** by **December 4, 2026, 11:59 pm Central**. Do not upload the video to Canvas. Check the submission receipt and downloaded ZIP.
 
-No Canvas submission, group membership, recording, YouTube upload, independent two-coder study, or personal signoff has been performed by these scripts.
+The user confirmed that the video is not recorded yet. No Canvas submission, group membership, recording, YouTube upload, independent two-coder study, or personal signoff is claimed by these scripts. Final PDF/ZIP creation intentionally waits for the real video details.
 
 ## Scope of the optional roadmap
 

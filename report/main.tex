@@ -152,7 +152,7 @@ Word tokens & Reviews & TF-IDF error & MiniLM error\\
 
 Short texts are hardest for both pipelines. TF-IDF makes 798 false positives and 2,640 false negatives; MiniLM makes 3,660 and 5,328. They disagree on 9,202 reviews: TF-IDF alone is correct on 7,376 and MiniLM alone on 1,826. Both miss 1,612. Scores at most 0.1 or at least 0.9 still occur among 441 TF-IDF errors and 1,027 MiniLM errors. High confidence cannot substitute for source verification.
 
-We inspected a transparently selected set of fourteen cases from a private 100-case pack, with assistant support. Illustrative paraphrases include an original repeat-purchase sandal endorsement rejected by TF-IDF (score 0.602), generated shipping boilerplate retained by TF-IDF (0.053), and a generated book comment retained by MiniLM (0.017). Repeated ending comments are correctly detected by MiniLM (0.919), yet repetition alone is not decisive. An original review containing embedded video markup is a MiniLM false positive (0.551), suggesting a formatting question for future controlled testing. These examples illustrate outcomes, not validated causes. These assistant-assisted interpretations are separate from the manual-coding study below.
+We inspected fourteen cases from a private 100-case pack with assistant support. Illustrative paraphrases include an original repeat-purchase sandal endorsement rejected by TF-IDF (score 0.602), generated shipping boilerplate retained by TF-IDF (0.053), and a generated book comment retained by MiniLM (0.017). MiniLM detects repeated ending comments (0.919) but rejects an original review with embedded video markup (0.551). These examples motivate controlled formatting tests; they do not validate causes of errors. The separate fixed-sample AI analysis follows.
 
 \input{human_analysis.tex}
 
@@ -206,7 +206,7 @@ TF-IDF outperforms the specified frozen MiniLM baseline on ordinary and held-cat
 Shiva owns data, evaluation, and simulation; Ashok owns models, caching, and the application. Interpretation and presentation are joint responsibilities.
 
 \paragraph{AI assistance.}
-Codex and Claude Code assisted implementation, testing, debugging, analysis, and editing. Assistant-assisted interpretations are identified and are not counted as independent human annotations.
+Codex and Claude Code assisted implementation, testing, debugging, analysis, and editing. Local Qwen supplied the disclosed exploratory tags. No independent human annotations or agreement statistics are claimed.
 \label{LastContentPage}
 \clearpage
 \bibliographystyle{plainnat}

@@ -70,7 +70,8 @@ def main():
     destination=ROOT/"output/pdf"/("ReviewLens_Report.pdf" if args.final else "ReviewLens_Report_DRAFT.pdf")
     destination.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(pdf,destination)
     source_paths=["report/main.tex","report/metadata.tex","report/human_analysis.tex","report/references.bib","report/neurips_2026.sty",
-        "reports/figures/category_transfer.png","reports/figures/rating_simulation.png"]
+        "reports/figures/category_transfer.png","reports/figures/rating_simulation.png",
+        "reports/results_summary.json","reports/error_analysis.json","reports/ai_assisted_coding.json"]
     receipt={"final":args.final,"pdf":destination.relative_to(ROOT).as_posix(),"pdf_sha256":sha(destination),
         "content_pages":content_pages,"reference_pages":len(reader.pages)-content_pages,
         "sources_sha256":{x:sha(ROOT/x) for x in source_paths},"style_sha256":STYLE_SHA256,

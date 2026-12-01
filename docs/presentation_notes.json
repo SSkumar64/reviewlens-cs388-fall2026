@@ -83,11 +83,12 @@
       "speaker": "Ashok",
       "start": "3:10",
       "end": "3:40",
-      "title": "Short reviews remain the hardest cases",
-      "script": "Our exploratory error analysis uses the full target populations, rather than treating a selected error sample as representative. Reviews shorter than thirty words are hardest for both models. TF-IDF's error rate is about fifteen percent there, compared with under three percent for texts of a hundred words or more. MiniLM shows the same direction. Both models also make highly confident errors. These are descriptive associations, so length and confidence alone cannot tell us whether a reviewer is honest.",
+      "title": "Exploratory error analysis",
+      "script": "Across all held-category predictions, reviews below thirty word tokens have the highest error rates. TF-IDF makes about fifteen percent errors there, compared with under three percent on texts of a hundred words or more. Separately, local AI applied our codebook to forty fixed errors, tagging 20 short texts and 4 source or input truncations. These exploratory tags are AI-assisted. We report no independent human agreement or causal explanation.",
       "sources": [
         "reports/error_analysis.json",
-        "docs/ERROR_ANALYSIS.md"
+        "docs/ERROR_ANALYSIS.md",
+        "reports/ai_assisted_coding.json"
       ]
     },
     {
@@ -108,8 +109,8 @@
       "start": "4:20",
       "end": "5:05",
       "title": "Local demonstration",
-      "script": "The local app makes this tradeoff inspectable. I upload our small synthetic CSV and choose the real TF-IDF artifact. We can see generated-source scores, apply the validation threshold, and compare the original and filtered means alongside retained counts. The app also shows weighted terms and exports scored rows. If we remove every row, the filtered rating becomes undefined. These sample texts are for demonstrating the interface and have no fraud ground truth. A displayed score does not certify honesty.",
-      "action": "Switch to the running Streamlit app. Upload examples/demo_reviews.csv, choose TF-IDF and score. Point to scores, retained count, means, and one term explanation. Briefly choose retain-all or change threshold, then show export. Pre-open the app and select the file before recording to avoid delays. Return to slide 10.",
+      "script": "The local app has three tabs. In Score reviews, I upload our synthetic CSV and use the trained TF-IDF model. Rating impact shows the original and estimated filtered averages, with retained and flagged counts. Results displays the saved benchmark metrics. The sample button can load two hundred local benchmark reviews. We can inspect term evidence, adjust the threshold, and export scored rows. An empty retained set has no filtered average. These synthetic examples demonstrate the interface and have no fraud ground truth.",
+      "action": "Pre-open the app and examples/demo_reviews.csv. Show Score reviews and analyze, then Rating impact and its means/counts, then Results. Briefly show retain-all or export if time permits. The sample button is optional and uses local data. Return to slide 10.",
       "sources": [
         "src/reviewlens/demo.py",
         "examples/demo_reviews.csv",
@@ -127,5 +128,7 @@
         "report/main.tex"
       ]
     }
-  ]
+  ],
+  "page_id_status": "Original saved deck is read-only in current connection; current recording deliverable is the local PowerPoint copy.",
+  "recording_deck": "docs/presentation/ReviewLens_Recording_Deck.pptx"
 }

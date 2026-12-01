@@ -29,37 +29,44 @@ We inspected complete texts for cases 001, 005, 006, 011, 016, 026, 036, 051, 05
 | 066 | OR, MiniLM score .551 | Ice-cream-maker review with embedded video markup becomes a false positive. |
 | 026 | OR, TF-IDF score .844 | Brief negative movie review with a positive scenery detail is excluded at classification threshold. |
 
-These observations motivate controlled formatting/length work. They do not establish why any model made a decision. This earlier assistant-assisted analysis did not produce independent Shiva/Ashok annotations or agreement statistics. The current manual-coding workflow below adds a separate study after the authors supply their own labels.
+These observations motivate controlled formatting/length work. They do not establish why any model made a decision. This earlier assistant-assisted analysis did not produce independent Shiva/Ashok annotations or agreement statistics. The fixed-sample AI analysis below is a separate exploratory analysis.
 
-## AI-assisted primary labels
+## Full-codebook AI analysis (v2)
 
-At the user's request, the 40 primary cases were labeled using local `qwen3.5-coder:latest` (Ollama 0.40.11), temperature 0 and seed 42. This is AI-assisted qualitative coding. Exact source excerpts were validated, with corrections requested when copying failed. Short-text tags use the fixed whitespace-word rule; truncation tags use the cached pinned MiniLM tokenizer and the 256-token input limit. These checks establish source alignment and mechanical rules, not the correctness of every semantic interpretation.
+The user requested that AI redo the 40 assigned cases and close the technical work. The fixed sample is unchanged: two errors per model/category, selected before coding. Local `qwen3.5-coder:latest` (temperature 0, seed 42) received review text and the full codebook, without benchmark labels, predictions, scores or the supplied 20-case annotations. Every supported tag could apply. Source-segment evidence was checked; short text uses fewer than 30 whitespace-separated words. Verified MiniLM truncation uses the pinned tokenizer and input limit of 256, including special tokens.
 
 | Tag | Cases out of 40 |
 |---|---:|
-| generic_language | 36 |
-| detailed_experience | 25 |
+| detailed_experience | 26 |
+| generic_language | 32 |
+| lexical_style | 3 |
+| mixed_sentiment | 11 |
+| other_unclear | 0 |
+| repeated_wording | 7 |
 | short_text | 20 |
-| mixed_sentiment | 10 |
-| repeated_wording | 5 |
-| lexical_style | 5 |
-| truncation | 1 |
-| other_unclear | 1 |
+| truncation | 4 |
 
-Multiple tags can apply to a case. Counts describe the fixed stratified error sample, not population prevalence or causes of model errors. `reports/ai_assisted_coding.json` records the aggregate results, exact model digest, input/codebook hashes and original runner hash. `scripts/label_ai_reviews.py` preserves that executed runner byte-for-byte. Case-level labels, evidence, notes, model responses and completed workbooks remain outside Git so Ashok can code his 20 cases independently. No human agreement has been calculated. A later comparison with Ashok must be described as human-AI agreement, with its own validation path.
+The truncation union contains 3 model-assessed visible source cutoffs and 1 mechanically verified MiniLM input-limit cases, with 0 overlap. Missing punctuation alone does not count as a visible cutoff. Exact evidence alignment does not establish semantic accuracy. These selected-error counts are exploratory, overlap, and do not estimate population prevalence or causes of classifier errors.
+
+### Correction and preserved evidence
+
+The first AI runner omitted visible cutoffs from the original codebook's truncation definition. After the supplied 20-case sheet disagreed with that run, we corrected the implementation and reran all 40. This is a post-hoc method correction, not a preregistered annotation experiment. The supplied labels never entered v2 prompts or served as a matching target. Other semantic tags could also change because the full prompt was revised.
+
+`reports/ai_assisted_coding_v1.json` preserves the original aggregate receipt; `scripts/label_ai_reviews.py` preserves the original executed runner. `reports/ai_assisted_coding.json` is the current v2 aggregate. It records the exact model digest, source/manifest/codebook/runner hashes and truncation subtypes. Both completed private CSVs, caches, notes and evidence remain under ignored `outputs/`. The original 100-case pack and both blank workbooks/CSVs remain byte-identical. Classifier, threshold, simulation and population-diagnostic numbers did not change.
+
+Reproduce v2 only with the original private pack, matching manifest, installed local model and cached pinned tokenizer:
+
+```powershell
+.venv\Scripts\python.exe scripts/label_ai_reviews_v2.py
+.venv\Scripts\python.exe scripts/export_ai_coding_summary.py --version 2 --latex
+```
+
+The runner validates cache requests/digests and requires a new directory if inputs differ. Private notes and review text are excluded from Git and the submission ZIP. `ai_assisted` status is deliberately rejected by the genuine two-human command.
 
 <!-- HUMAN_CODING_BEGIN -->
 ## Independent human coding
 
-The original two-human study has not been performed. The user delegated the 40 primary labels to AI as disclosed above; Ashok's 20-case independent coding remains pending. No agreement statistic is available yet. `configs/human_coding.json` is the codebook and `reports/human_coding_manifest.json` freezes the assigned IDs. The original 100-case pack remains unchanged. The instructions below are retained for genuine two-human coding; they must not be used to relabel the AI output as human work.
+The original two-human study was not performed. The user delegated primary coding to AI. A completed 20-case workbook was supplied and preserved, but the user could not confirm human authorship, AI use or independence. It is excluded from human reliability claims. The earlier file-to-file comparison matched zero of 20 complete tag sets; that is a comparison of unverified files, not an inter-rater reliability estimate. We report no human-human or human-AI agreement in the paper.
 
-Each coder fills only their own sheet without seeing the other's labels or AI tag suggestions. Set `reviewed` to `yes`, enter one or more exact tag codes separated by semicolons, and add private notes. Save the workbook, then export only its `Cases` sheet as CSV UTF-8. For `other_unclear`, a brief note is required.
-
-Prepare or verify the private templates with `.venv\Scripts\python.exe scripts/human_coding.py prepare`. Existing matching annotation files are preserved. Once both exported CSVs are complete, run:
-
-```powershell
-.venv\Scripts\python.exe scripts/human_coding.py analyze --shiva outputs/human_coding_20261130/shiva_completed.csv --ashok outputs/human_coding_20261130/ashok_completed.csv
-```
-
-This rejects missing/duplicate IDs, incomplete rows, unknown tags and changed source provenance before publication. It appends IDs/tags/counts/agreement to `reports/error_analysis.json`, replaces this section with observed results, and writes `report/human_analysis.tex`. Private review text and notes are excluded. Rebuild and inspect the report after adding genuine results. The optional AI draft-tag step is not needed for this independent coding workflow.
+The user-requested AI analysis supersedes the pending independent-coding task. This does not imply that independent coding was completed. Future genuine two-human work can still use `scripts/human_coding.py prepare` and `analyze --shiva PATH --ashok PATH`, with confirmed independent human CSVs. Frozen assignments and provenance checks remain intact.
 <!-- HUMAN_CODING_END -->

@@ -1,26 +1,30 @@
-"""Export aggregate AI results without review text, notes or case-level labels."""
-import csv
-import json
-from pathlib import Path
-from reviewlens.io import ROOT,sha256_file,write_json
+"""Export verified aggregate AI results; private text and labels stay local."""
+import argparse
+from reviewlens.ai_coding import validate_run, latex_fragment
+from reviewlens.io import ROOT, write_json
 
-directory=ROOT/"outputs/human_coding_20261130/ai_assisted"
-receipt=json.loads((directory/"AI_LABELING_PROVENANCE.json").read_text())
-assert receipt["cases"]==40 and receipt["annotation_origin"]=="ai"
-assert sha256_file(ROOT/"scripts/label_ai_reviews.py")==receipt["runner_sha256"]
-assert sha256_file(directory/"Shiva_40_cases_AI_assisted.csv")==receipt["csv_sha256"]
-with (directory/"Shiva_40_cases_AI_assisted.csv").open(encoding="utf-8",newline="") as stream:rows=list(csv.DictReader(stream))
-assert len(rows)==40 and all(row["annotation_origin"]=="ai" for row in rows)
-counts={tag:sum(tag in row["tags"].split(";") for row in rows) for tag in receipt["tag_counts"]}
-assert counts==receipt["tag_counts"]
-result={**receipt,
-        "method":"Local Ollama structured annotation with source-excerpt validation/correction and deterministic length/truncation checks.",
-        "sample":"40 errors, two per model/category stratum, fixed before annotation; multi-label counts are descriptive of this selected sample.",
-        "independent_human_labels_used_in_this_run":0,
-        "case_level_labels":"Private until Ashok completes independent coding; no per-case AI tags, notes or excerpts are in this aggregate file.",
-        "reproduction_script":"scripts/label_ai_reviews.py",
-        "aggregate_export_script":"scripts/export_ai_coding_summary.py",
-        "human_ai_agreement_status":"Not computed; requires Ashok's independently completed 20-case CSV and a distinct human-AI analysis mode."}
-assert not any(key in result for key in ["text","notes","case_tags","evidence","responses"])
-write_json(ROOT/"reports/ai_assisted_coding.json",result)
-print("Exported 40-case aggregate counts/provenance only; runner hash and private CSV match the completed run.")
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", type=int, choices=[1, 2], default=2)
+    parser.add_argument("--latex", action="store_true")
+    args = parser.parse_args()
+    if args.latex and args.version != 2:
+        raise ValueError("Only the full-codebook v2 run belongs in the current report.")
+    receipt = validate_run(ROOT, args.version)
+    result = {**receipt,
+        "method": "Local structured AI annotation with validated source segments and mechanical word/token checks.",
+        "sample": "40 fixed errors, two per model/category stratum; descriptive multi-label counts.",
+        "independent_human_labels_used_in_this_run": 0,
+        "case_level_labels": "Private; review text, per-case labels, notes and responses are excluded from Git.",
+        "reproduction_script": "scripts/label_ai_reviews.py" if args.version == 1 else "scripts/label_ai_reviews_v2.py",
+        "aggregate_export_script": "scripts/export_ai_coding_summary.py",
+        "human_ai_agreement_status": "Not reported: supplied 20-case sheet has unconfirmed authorship/independence."}
+    write_json(ROOT / "reports" / ("ai_assisted_coding_v1.json" if args.version == 1 else "ai_assisted_coding.json"), result)
+    if args.latex:
+        (ROOT / "report/human_analysis.tex").write_text(latex_fragment(receipt), encoding="utf-8", newline="\n")
+    print(f"Validated AI v{args.version}: 40 cases, aggregate-only export, no human agreement claim.")
+
+
+if __name__ == "__main__":
+    main()

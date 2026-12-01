@@ -4,17 +4,17 @@ Agreed by Ashok and Shiva on Nov 29, 2026. Source of truth for task IDs. Each pe
 
 ## Already implemented
 
-Pipeline, splits, M0-M3 across E1 + E2 (44 runs), E3 simulation (7,000 groups), synthetic tests + CI, the three-tab Streamlit demo, a 7-content-page report draft, video script and slides. Headline numbers: `docs/MEASURED_RESULTS.md`.
+Pipeline, splits, M0-M3 across E1 + E2 (44 runs), E3 simulation (7,000 groups), synthetic tests + CI, the three-tab Streamlit demo, an 8-content-page report draft, video script and slides. Headline numbers: `docs/MEASURED_RESULTS.md`.
 
-Remaining: Ashok's independent coding and a correctly disclosed human-AI comparison, final report integration/review, recording/upload, final packaging and Canvas submission. UI code and the invalid-CSV fix are merged; screenshot attachment/formal C1/C2 closeout remains. The 40 primary cases now have user-requested AI-assisted labels; independent human labels are not generated or claimed.
+Closeout scope (user-directed Dec 1): finish the UI, rerun full-codebook AI analysis, integrate and check the report, update recording materials, and validate a review ZIP. The proposed independent-human study is superseded, not performed: authorship/independence of the supplied 20-case sheet is unconfirmed. Remaining external steps are team review, recording/upload, the video-dependent final build, and Canvas group/submission.
 
 ## Task status
 
 - [x] A1 A2 A3 (Ashok) · [x] A4 (Shiva)
 - [x] B1 B2 (Ashok) · [x] B3 (both) · [x] B4 (Shiva)
-- [ ] C1 C2 (Ashok) · [x] C3 (Shiva)
-- [ ] D1 (optional) D3 (Ashok) · [x] D2 (AI-assisted, user-directed) · [ ] D4 (Shiva)
-- [ ] E2 E4 (Ashok) · [ ] E1 E3 (Shiva)
+- [x] C1 C2 (implementation + Codex visual review/screenshots) · [x] C3 (Shiva)
+- D1 optional/superseded by D2 · D3 superseded/unperformed · [x] D2 D4 (AI-assisted, user-directed)
+- [x] E1 E2 E3 (technical integration/claims/layout checks) · [ ] E4 (team's personal read-through)
 - [ ] F1 F3 (Ashok) · [ ] F2 F4 (Shiva)
 
 ## Phases at a glance (about 20 hours)
@@ -69,15 +69,15 @@ No new dependencies; models load only from local `models/`; keep `demo_logic.py`
 | --- | --- | --- | --- |
 | D1 | Ashok (Ollama, optional) | A script sends 40 cases from the pack to a local 7-8B model with the protocol tag list; draft tags go to Drive `private/`. Runs outside chat, so no agent tokens. | Draft tags file exists |
 | D2 | Shiva / Codex | User-directed amendment Nov 30: label the fixed 40 primary cases using local AI, retaining model/input provenance and explicit AI origin. This replaces Shiva's planned manual coding; no independent human completion is claimed. | 40 AI-labeled cases and private workbook/CSV exist; aggregate evidence committed |
-| D3 | Ashok | Independently code 20 of the same 40, without seeing Shiva's tags. | 20 coded |
-| D4 | Shiva (Codex) | Integrate the disclosed AI-assisted counts and, after Ashok independently codes 20 overlaps, implement/validate human-AI agreement. Keep this separate from the existing genuine two-human analysis command; do not claim two human raters. | Real human-AI comparison committed and integrated into the report; CI green |
+| D3 | Ashok | Superseded by the user's Dec 1 AI closeout request. A supplied 20-case sheet is preserved, with authorship/independence unconfirmed. | Unperformed as an independent-human study; no reliability claim |
+| D4 | Shiva (Codex) | Integrate full-codebook AI v2 counts and provenance. Disclose the post-hoc truncation correction and exclude the unverified supplied sheet from reliability claims. Preserve v1 and the genuine two-human command. | Aggregate/report agree, private inputs preserved, CI green |
 
 ## Phase E: Report final edits (Wed Dec 2)
 
 | ID | Owner (tool) | What to do | Done when |
 | --- | --- | --- | --- |
 | E1 | Shiva (Codex) | In `report/main.tex`, replace the MarkItDown paragraph with the D4 results; apply B3 number changes; add a short AI-use statement at the end. | Every number traces to `reports/` |
-| E2 | Ashok (Claude) | Review the models, demo and limitations sections against `docs/MEASURED_RESULTS.md`; optional UI screenshot figure if it fits. | Comments resolved |
+| E2 | Codex, delegated by user | Check models, demo, limitations and numerical claims against frozen evidence. This technical review does not substitute for E4 personal signoff. | Claims checked; no classifier/simulation number changes |
 | E3 | Shiva | Rebuild with Tectonic (`scripts/build_report.py`) and read every page. | 6-8 content pages |
 | E4 | Ashok | Read the full PDF once as a second check. | Sign-off in PR |
 
@@ -141,6 +141,8 @@ Do not change files.
 ## Log
 
 Blockers from the daily 15-minute check-in go here, newest first.
+
+- Dec 1, user-directed technical closeout (Shiva/Codex): reran all 40 fixed errors with the full original codebook, correcting v1's omission of visible source cutoffs. V2 has 20 short-text and 4 truncation tags (3 visible cutoffs, 1 verified encoder-limit case). The supplied 20-case sheet was not a model input or matching target; authorship/independence remain unconfirmed, so the independent-human study is superseded/unperformed and no agreement is reported. Both AI runs, the original pack, blank templates and supplied workbook are preserved. Integrated aggregate provenance/counts, checked 40 numeric report claims, and confirmed classifier/simulation summaries and population diagnostics byte-identical to main. All 69 tests pass; affected annotation/delivery checks also pass after final edits. Captured and reviewed synthetic-only screenshots for all three UI tabs. Rebuilt and visually checked all pages of the official-template PDF (8 content + 1 reference) and all ten recording slides, including the embedded screenshot; the matching 741-word two-speaker script targets 5:35. The review ZIP is verified and explicitly not for submission. E4 personal team review, F1 recording/YouTube, video-dependent F2 final build, F3 final review and F4 Canvas group/submission remain; the user confirms the video is not recorded.
 
 - Nov 30, user-requested D2 AI labeling (Shiva/Codex): all 40 primary cases have AI-assisted tags/reasons from local qwen3.5-coder:latest; exact source excerpts and deterministic word/token rules were checked. The original 100-case pack, both blank human sheets and existing published results were preserved. Committed the executed local runner and text-free aggregate counts/provenance; row-level labels, notes, model responses and workbooks stay private to protect Ashok's independent coding. No human agreement is claimed; D4's human-AI comparison and report integration remain pending.
 

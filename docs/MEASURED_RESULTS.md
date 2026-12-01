@@ -63,9 +63,9 @@ Frozen encoding took 276.4 seconds on the recorded CPU configuration. 2,748 of 4
 
 The source labels compare original Amazon text with an older generator. Success here does not establish detection of paid human reviews, current generators, restaurant/hospital/doctor reviews, or truthful experience. Near-duplicate checks cover the registered lexical rule, not unknown generation families or semantic paraphrases.
 
-## Human analysis still to do
+## Qualitative analysis status
 
-A private coding pack contains 100 model cases (80 errors, 20 successes; 100 unique reviews). Human coding columns are blank. No independent human coding or agreement result is claimed.
+A private coding pack contains 100 model cases (80 errors, 20 successes; 100 unique reviews). Its original human columns remain blank and preserved. The fixed 40-case derivative now has a disclosed exploratory AI analysis in `reports/ai_assisted_coding.json` and `docs/ERROR_ANALYSIS.md`. The original independent-human study is superseded by the user's AI request. The supplied 20-case file has unconfirmed authorship/independence, so no human agreement result is claimed. Classification and simulation numbers above are unchanged.
 
 ## Evidence
 
