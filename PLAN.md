@@ -85,7 +85,7 @@ No new dependencies; models load only from local `models/`; keep `demo_logic.py`
 
 | ID | Owner | What to do | Done when |
 | --- | --- | --- | --- |
-| F1 | Ashok | Record a 5-6 minute video from `docs/VIDEO_SCRIPT.md` with a live UI clip; upload to YouTube as unlisted; play it signed out; note the exact duration. | URL and duration shared |
+| F1 | One presenter | Record a 5-6 minute video from `docs/VIDEO_SCRIPT.md` with a live UI clip; upload to YouTube as unlisted; play it signed out; note the exact duration. The deck has no personal names or speaker assignments. | URL and duration shared |
 | F2 | Shiva | `build_report.py --final` with real names, URL and duration; then `create_submission.py --final` (see `docs/SUBMISSION.md`). | Final PDF and ZIP built |
 | F3 | Ashok | Check the final PDF and ZIP: first-page link works; no data or video inside. | Sign-off |
 | F4 | Shiva | Submit the ZIP on Canvas ("Final Project Report: Team Project") by 8 p.m. Dec 4; save the receipt. | Submitted |
@@ -141,6 +141,8 @@ Do not change files.
 ## Log
 
 Blockers from the daily 15-minute check-in go here, newest first.
+
+- Dec 1, presentation correction: the user confirmed that one person will present. Removed all personal names from the deck, including the opening author block, every named footer, and narration notes. The matching 689-word script has no speaker assignments or handoffs; the ten-slide problem/solution/findings flow and planned 5:35 duration remain. Verified all presentation XML for name removal, matching narration, preserved evidence and embedded screenshot; refreshed the review ZIP. Report authorship and experiment results are unchanged.
 
 - Dec 1, requested report/deck revision (Shiva/Codex): used both supplied example reports as structure references while retaining the unmodified NeurIPS 2026 style. The report now separates Approach, Experimental setup, Results, Analysis and discussion, and Conclusion; all original evidence tables/figures and experiment numbers are preserved. The ten-slide recording deck opens with Problem, ReviewLens solution, and Key findings, then presents supporting evidence and the demo. Updated all slide notes and both speakers' script (691 words, planned 5:35). Rebuilt and visually checked all 8 content + 1 reference pages and all ten slides; verified slide/script order, embedded screenshot, preserved tables/figures, unchanged evidence/style, and the refreshed review package. Recording, real video details and submission remain pending.
 
