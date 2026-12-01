@@ -24,40 +24,27 @@ A generated-review detector can achieve high benchmark accuracy while still disc
 \end{abstract}
 
 \section{Introduction}
-This project follows the \textbf{Behavioral Evaluation and Robustness} track. Our starting application is a review interface that estimates how ratings change after filtering likely generated text. A useful system must do more than distinguish two balanced classes. It must transfer to unfamiliar categories, preserve original negative feedback, expose uncertain decisions, and avoid presenting a filtered average as objective product quality.
 
-We study three questions. \textbf{RQ1:} How much does classification performance change when the entire test category is absent from model selection? \textbf{RQ2:} Does a source-validation threshold preserve original reviews, including criticism, after category shift? \textbf{RQ3:} Does filtering improve rating estimates beyond removing an equal number of arbitrary reviews? These questions connect predictive performance with a downstream decision.
+Generated product reviews can alter an average rating, while an overly aggressive detector can discard original customer feedback. High classification accuracy alone does not show whether filtering will be useful after the product category changes. Our practical goal is to help a reader inspect that tradeoff without treating a model score as proof of honesty.
 
-Our contributions are an audited family-separated evaluation, a comparison of lexical and frozen semantic representations with simple controls, and paired rating simulations with no-filter, random-removal, and oracle references. A local application makes scores, exclusions, counts, and rating changes inspectable. We report the observed lexical advantage rather than assuming that a pretrained representation must perform better. All headline experiments use fixed settings recorded before reading test outcomes.
+We develop \textbf{ReviewLens}, an evaluation pipeline and local application that scores review text, applies a validation-selected filter, and compares original and estimated filtered averages with retained counts. We test lexical and frozen semantic classifiers alongside majority and length/rating controls. The project follows the \textbf{Behavioral Evaluation and Robustness} track: category shift and controlled review injection define systematic changes in evaluation conditions.
 
-\subsection{Related work and task boundaries}
+We study three questions. \textbf{RQ1:} How does classification change when the test category is absent from model selection? \textbf{RQ2:} Does a source-validation threshold preserve original reviews, including criticism, after category shift? \textbf{RQ3:} Does filtering improve rating estimates beyond removing an equal number of arbitrary reviews?
+
+Our experiments favor TF-IDF on this benchmark, but reveal category-specific threshold failures and a cost from filtering clean data. We contribute an audited family-separated evaluation, paired rating simulations, and an application for inspecting the outcomes. Settings were fixed before reading headline test outcomes. Sections~3--4 describe the approach and experiments; Section~5 reports results, followed by error analysis, limitations, and conclusions.
+
+\section{Related work}
+
 \citet{salminen2022} release the source benchmark using original Amazon reviews and GPT-2-generated reviews. We evaluate generalization and downstream filtering on that release, rather than reproducing their full experimental pipeline. Human-authored deception is a different target: \citet{ott2011} study deceptive opinion spam with a distinct data collection setting. Neither task licenses a universal claim about honesty.
 
 CheckList motivates tests organized around explicit behaviors beyond aggregate accuracy \citep{ribeiro2020}. Our behaviors are category transfer, preservation by star group, and rating recovery under controlled injection. Sentence-BERT motivates fixed sentence representations \citep{reimers2019}; MiniLM supplies compressed transformer background \citep{wang2020}. We use a specific released sentence-embedding checkpoint, not the original MiniLM paper's full task suite. Selective classification provides context for coverage/error tradeoffs \citep{geifman2017}. Our empirical threshold constraint is not that method's statistical guarantee.
 
-\section{Data and evaluation design}
-\subsection{Provenance, schema, and labels}
-We acquire the 40,432-row CSV from the authors' official OSF release.\footnote{\url{https://osf.io/tyue9/}; raw SHA-256 begins \texttt{ea03422988824bc9}. Full hashes and download instructions are in the code.} The schema contains category, rating, source label, and text. There are 20,216 OR rows and 20,216 CG rows across ten product categories, with ratings from one to five. OR means an original source review and CG means generated text. An OR label does not establish a real purchase or truthful account, and a CG label alone does not establish a fraudulent posting.
+\section{Approach}
 
-The release has no product identifiers, reviewer identities, or timestamps. Consequently, we cannot reconstruct actual product ratings, reviewer networks, coordinated posting bursts, or temporal generalization. The benchmark includes Books, Clothing/Shoes/Jewelry, Electronics, Home/Kitchen, Kindle Store, Movies/TV, Pet Supplies, Sports/Outdoors, Tools/Home Improvement, and Toys/Games. These product domains do not validate restaurant or medical review applications.
+ReviewLens estimates a generated-source score for each review, filters at a source-validation threshold, and reports how the retained ratings change the mean. We use OR for original source text and CG for generated text. The system exposes scores and counts for inspection; it does not certify review honesty.
 
-\subsection{Duplicate control}
-We case-fold text and collapse whitespace for identity checking, retaining original text as model input. Removing 27 normalized duplicates leaves 40,405 reviews: 20,215 OR and 20,190 CG. Nine duplicate groups differ in category or rating metadata, but none has conflicting class labels. The deterministic keep-first policy and dropped-row audit make this choice visible.
+\subsection{Models and baselines}
 
-A lexical near-duplicate rule links texts of at least ten word tokens when their word-trigram sets have Jaccard similarity at least 0.85. Shorter texts link only on the same nonempty token sequence. We use an exact prefix-index candidate procedure followed by full similarity checks. Connected components define families. The audit finds 105 edges, 74 nonsingleton families containing 165 reviews, and 40,314 families overall. The largest family has six rows. No detected family mixes categories or class labels. These checks cover this explicit lexical relation, not all semantic paraphrases or unknown generator ancestry.
-
-\subsection{Splits and selection boundaries}
-An ordinary split assigns whole families to approximately 70\% training, 15\% validation, and 15\% test, stratifying category and label. Actual counts are 28,283/6,063/6,059. This supplies the familiar within-corpus benchmark.
-
-For category transfer, each of ten outer folds holds out one entire category. The other nine categories supply family-separated source training, validation, and control-test sets in the same proportions. A family touching the target category would be quarantined from source roles. No such quarantine is necessary for this release. Source-control and target results use the \emph{same fitted model} in each fold. Their difference is a descriptive transfer gap, not a causal estimate isolating every distributional change.
-
-Only source validation selects regularization and filtering thresholds. Target labels are unavailable to those selection steps. The ordinary test split has a different training composition and serves as context rather than a training-size-controlled comparison. We run four models on eleven manifests, yielding 44 model/fold runs.
-
-\subsection{Reproducibility contract}
-Protocol v1.1 fixes seed 42, class orientation, split rules, selection grids, metrics, and simulation settings. Hash receipts bind raw data, prepared populations, model recipes, and prediction files. Predictions must cover each required population exactly once with matching metadata. Preparation was repeated under another process hash seed, reproducing all fifteen prepared artifact hashes. Original human review/signoff fields were not retrospectively filled by automation. The execution freeze records authorization and the technical boundary before test evaluation.
-
-\section{Models, thresholds, and measurements}
-\subsection{Four classifiers}
 The \textbf{majority control} predicts the training majority class. Slight OR predominance after deduplication makes it an OR predictor in the recorded runs. It reveals the behavior of balanced accuracy and CG-class F1 under a trivial decision.
 
 The \textbf{metadata classifier} uses standardized log character count and log word count, together with one-hot star ratings, in logistic regression. It receives no review word identities. Its purpose is to reveal how far simple length/rating associations can go, not to supply a credible fraud detector. Category is not a predictor in these models.
@@ -68,19 +55,62 @@ The \textbf{semantic classifier} freezes \texttt{sentence-transformers/all-MiniL
 
 For each nontrivial model, source validation chooses $C\in\{0.1,1,10\}$ by two-label macro-F1 at threshold 0.5. A tie favors smaller $C$. We use \texttt{liblinear}, at most 2,000 iterations, and verify convergence for every candidate. This is a comparison of the specified feature pipelines, not a comprehensive search over lexical or transformer models.
 
-\subsection{Classification and filtering}
+\subsection{Review scoring and filtering}
+
 Let $y_i=1$ denote CG and $s_i$ the model's estimated CG probability. Classification uses $\hat y_i=\mathbf{1}[s_i\geq0.5]$. We report CG F1 as the primary source-detection metric, alongside accuracy, two-label macro-F1, AUROC, average precision, and Brier score. We distinguish undefined ratios from zero performance; JSON reports use null where a ratio or ranking metric is undefined.
 
 Filtering excludes a row when $s_i\geq t$. For each source validation population, we choose the threshold maximizing CG removal subject to OR exclusion at most 5\%. Candidates are 0.05, 0.10, \ldots, 0.95, plus 1.01 to retain all. A tie favors the larger threshold. We also evaluate the fixed 0.5 reference. Classification scores and selected-filter behavior therefore answer different questions.
 
 We define coverage as retained rows divided by all rows, OR exclusion as removed OR divided by OR support, and CG removal analogously. We report actual numerators and denominators by category, star group, and training-defined length quartile. The 5\% constraint applies to observed overall source validation. It is neither a bound for unseen categories nor a guarantee for every subgroup. Logistic output is a model score; we do not claim calibrated probabilities of deception.
 
-\subsection{Uncertainty and computation}
+\subsection{ReviewLens application}
+
+The local Streamlit application separates review scoring, rating impact, and recorded results into three tabs. It accepts CSV or pasted reviews, validates optional ratings and group identifiers, and exposes all four models. Users inspect scores, adjust thresholds, compare original and estimated filtered means, and export scored rows. Counts accompany aggregates; empty retained groups have undefined ratings. TF-IDF term contributions describe the linear score, not reviewer intent. A seeded sample loads 100 OR and 100 CG reviews from the local IID test split; review text stays outside Git.
+
+\section{Experimental setup}
+
+\subsection{Data sources and task labels}
+
+We acquire the 40,432-row CSV from the authors' official OSF release.\footnote{\url{https://osf.io/tyue9/}; raw SHA-256 begins \texttt{ea03422988824bc9}. Full hashes and download instructions are in the code.} The schema contains category, rating, source label, and text. There are 20,216 OR rows and 20,216 CG rows across ten product categories, with ratings from one to five. OR means an original source review and CG means generated text. An OR label does not establish a real purchase or truthful account, and a CG label alone does not establish a fraudulent posting.
+
+The release has no product identifiers, reviewer identities, or timestamps. Consequently, we cannot reconstruct actual product ratings, reviewer networks, coordinated posting bursts, or temporal generalization. The benchmark includes Books, Clothing/Shoes/Jewelry, Electronics, Home/Kitchen, Kindle Store, Movies/TV, Pet Supplies, Sports/Outdoors, Tools/Home Improvement, and Toys/Games. These product domains do not validate restaurant or medical review applications.
+
+\subsection{Duplicate control}
+
+We case-fold text and collapse whitespace for identity checking, retaining original text as model input. Removing 27 normalized duplicates leaves 40,405 reviews: 20,215 OR and 20,190 CG. Nine duplicate groups differ in category or rating metadata, but none has conflicting class labels. The deterministic keep-first policy and dropped-row audit make this choice visible.
+
+A lexical near-duplicate rule links texts of at least ten word tokens when their word-trigram sets have Jaccard similarity at least 0.85. Shorter texts link only on the same nonempty token sequence. We use an exact prefix-index candidate procedure followed by full similarity checks. Connected components define families. The audit finds 105 edges, 74 nonsingleton families containing 165 reviews, and 40,314 families overall. The largest family has six rows. No detected family mixes categories or class labels. These checks cover this explicit lexical relation, not all semantic paraphrases or unknown generator ancestry.
+
+\subsection{Splits and model selection}
+
+An ordinary split assigns whole families to approximately 70\% training, 15\% validation, and 15\% test, stratifying category and label. Actual counts are 28,283/6,063/6,059. This supplies the familiar within-corpus benchmark.
+
+For category transfer, each of ten outer folds holds out one entire category. The other nine categories supply family-separated source training, validation, and control-test sets in the same proportions. A family touching the target category would be quarantined from source roles. No such quarantine is necessary for this release. Source-control and target results use the \emph{same fitted model} in each fold. Their difference is a descriptive transfer gap, not a causal estimate isolating every distributional change.
+
+Only source validation selects regularization and filtering thresholds. Target labels are unavailable to those selection steps. The ordinary test split has a different training composition and serves as context rather than a training-size-controlled comparison. We run four models on eleven manifests, yielding 44 model/fold runs.
+
+\subsection{Uncertainty estimates}
+
 Paired comparisons resample detected families, using the same resampled units for both models. For the headline comparison, each replicate computes CG-F1 differences within the ten fixed target categories and averages them equally. We use 1,000 bootstrap replicates. The interval describes these fixed categories and corpus, not a random sample of future industries. We do not adjust exploratory subgroup comparisons for multiplicity.
+
+\subsection{Rating simulation design}
+
+Because product IDs are absent, we construct category-matched \emph{simulated groups}. Each replicate samples 50 OR reference reviews and adds 0, 5, 15, or 50 CG reviews from the same category. Positive injections use four/five-star CG rows and negative injections use one/two-star CG rows. With 100 replicates per category/condition and a shared zero-injection condition, there are 7,000 batches. Methods use identical batch memberships.
+
+For batch $b$, let $\mu_b^{OR}$ be the mean of its 50 original source ratings and $\hat\mu_b^m$ the mean retained by method $m$. The error is $|\hat\mu_b^m-\mu_b^{OR}|$. This reference defines recovery of the sampled OR average, not objective product quality. If filtering retains nothing, the rating is undefined; we report that failure and coverage rather than replacing the mean with zero.
+
+Controls include retaining all, an oracle removing all CG rows, fixed/selected model filters, and random removal matched to the number each model removes. We average twenty random draws per batch. The oracle has zero error by construction. Matched random removal tests whether improvement follows simply from discarding the same amount of text. Category summaries are averaged equally. Batch-bootstrap comparisons are conditional on these sampled groups, which reuse underlying source reviews; they are not independent product-level confidence intervals.
+
+\subsection{Implementation and reproducibility}
+
+Protocol v1.1 fixes seed 42, class orientation, splits, selection grids, and simulation settings. Hash receipts bind prepared populations, recipes, and predictions; predictions must cover each required population exactly once. Repeating preparation under another process hash seed reproduced all fifteen prepared artifact hashes. Synthetic tests cover family boundaries, selection, metrics, artifact tampering, saved-model parity, and application behavior. Acquisition/reproduction scripts regenerate local data and weights, which are excluded from the submission ZIP along with private predictions and caches. Pinned versions describe the Windows/Python 3.14.4 run; fresh runs use new identifiers.
 
 CPU frozen encoding takes 276.4 seconds with batch size 64 and six Torch threads. Of 40,405 texts, 2,748 (6.80\%) exceed the 256-token limit. Summed fold runtimes are 69.9 seconds for TF-IDF and 85.4 seconds for the MiniLM heads, including recorded fold processing but excluding shared encoding. These are one-machine observations, not general performance benchmarks.
 
-\section{Classification results and category transfer}
+\section{Results}
+
+\subsection{Classification and category transfer}
+
 \begin{table}[h]
 \centering
 \caption{CG-class F1. Source-control and target columns average the same ten fitted outer-fold models. The ordinary split uses a different training composition.}
@@ -112,8 +142,8 @@ Performance varies across categories (Figure~\ref{fig:transfer}). TF-IDF ranges 
 
 Both text models lose performance from source control to target, although the lexical model retains a substantial advantage. Metadata's smaller gap accompanies a much lower performance level; small degradation alone does not make a model useful. Its above-majority performance also shows that source-associated length/rating information is available without word identities. Together with the lexical advantage, this is consistent with benchmark artifacts or stylistic cues being useful. Our experiments do not identify their causal contribution or prove which features transfer across generators.
 
-\section{Preservation and exploratory error analysis}
-\subsection{Original reviews and criticism}
+\subsection{Preservation of original reviews}
+
 At selected thresholds, mean target OR exclusion is 3.62\% for TF-IDF and 4.02\% for MiniLM, while CG removal is 86.02\% and 41.07\%, respectively. Corresponding mean target coverage is 55.20\% and 77.47\%. Higher coverage here partly reflects retaining more generated text, so coverage must be read with class-conditional outcomes.
 
 \begin{table}[h]
@@ -133,36 +163,7 @@ Stars & OR support & TF-IDF removed & MiniLM removed\\
 
 Original low-star criticism is excluded less often than high-star OR text in these pooled data (Table~\ref{tab:preserve}). We therefore cannot claim that these filters disproportionately suppress negative feedback. Nevertheless, the nonzero losses matter, and a source-validation constraint does not hold everywhere after transfer. TF-IDF exceeds 5\% OR exclusion for Clothing/Shoes/Jewelry (6.96\%) and Kindle Store (5.45\%). MiniLM exceeds it for Electronics (5.47\%), Home/Kitchen (5.23\%), and Movies/TV (8.14\%). Target thresholds remain unchanged after observing these violations.
 
-\subsection{Where the models make mistakes}
-The following diagnostics are exploratory, computed after the frozen headline runs. They use all 40,405 reviews, each scored once as a held-category target, rather than estimating prevalence from a selected error sample. Word bands use lowercase Unicode word tokens and differ from the training-defined quartiles used in the registered subgroup reports.
-
-\begin{table}[h]
-\centering
-\caption{Pooled classification error at threshold 0.5 by review length. Length, label mix, and category may be associated, so these are descriptive rates.}
-\begin{tabular}{lrrr}
-\toprule
-Word tokens & Reviews & TF-IDF error & MiniLM error\\
-\midrule
-1--29 & 15,683 & 14.94\% & 28.83\%\\
-30--99 & 15,937 & 5.28\% & 21.11\%\\
-100+ & 8,785 & 2.88\% & 12.54\%\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Short texts are hardest for both pipelines. TF-IDF makes 798 false positives and 2,640 false negatives; MiniLM makes 3,660 and 5,328. They disagree on 9,202 reviews: TF-IDF alone is correct on 7,376 and MiniLM alone on 1,826. Both miss 1,612. Scores at most 0.1 or at least 0.9 still occur among 441 TF-IDF errors and 1,027 MiniLM errors. High confidence cannot substitute for source verification.
-
-We inspected fourteen cases from a private 100-case pack with assistant support. Illustrative paraphrases include an original repeat-purchase sandal endorsement rejected by TF-IDF (score 0.602), generated shipping boilerplate retained by TF-IDF (0.053), and a generated book comment retained by MiniLM (0.017). MiniLM detects repeated ending comments (0.919) but rejects an original review with embedded video markup (0.551). These examples motivate controlled formatting tests; they do not validate causes of errors. The separate fixed-sample AI analysis follows.
-
-\input{human_analysis.tex}
-
-\section{Rating simulations}
-\subsection{Paired construction and controls}
-Because product IDs are absent, we construct category-matched \emph{simulated groups}. Each replicate samples 50 OR reference reviews and adds 0, 5, 15, or 50 CG reviews from the same category. Positive injections use four/five-star CG rows and negative injections use one/two-star CG rows. With 100 replicates per category/condition and a shared zero-injection condition, there are 7,000 batches. Methods use identical batch memberships.
-
-For batch $b$, let $\mu_b^{OR}$ be the mean of its 50 original source ratings and $\hat\mu_b^m$ the mean retained by method $m$. The error is $|\hat\mu_b^m-\mu_b^{OR}|$. This reference defines recovery of the sampled OR average, not objective product quality. If filtering retains nothing, the rating is undefined; we report that failure and coverage rather than replacing the mean with zero.
-
-Controls include retaining all, an oracle removing all CG rows, fixed/selected model filters, and random removal matched to the number each model removes. We average twenty random draws per batch. The oracle has zero error by construction. Matched random removal tests whether improvement follows simply from discarding the same amount of text. Category summaries are averaged equally. Batch-bootstrap comparisons are conditional on these sampled groups, which reuse underlying source reviews; they are not independent product-level confidence intervals.
+\subsection{Rating recovery}
 
 \begin{figure}[h]
 \centering
@@ -189,24 +190,51 @@ Oracle & 0.0000 & 0.0000\\
 
 TF-IDF reduces distortion more than MiniLM and matched random removal in both directions. At this contamination level, TF-IDF retains 55.41\%/54.72\% for positive/negative injection, compared with MiniLM's 77.39\%/78.67\%. These gains coexist with a clean-condition cost: without added CG, TF-IDF and MiniLM introduce errors of 0.0220 and 0.0241 stars, retaining 96.31\% and 95.85\%. No filtering has zero error there by definition. Negative injection causes larger errors because the OR distribution is skewed high; these raw directional results do not isolate differential detection under equal attack severity.
 
-\section{Implementation, limitations, and conclusions}
-\subsection{Inspectable application and reproducibility}
-The local Streamlit application separates review scoring, rating impact, and recorded results into three tabs. It accepts CSV or pasted reviews, validates optional ratings and group identifiers, and offers all four models. Users inspect scores, adjust thresholds, compare original and estimated filtered means, and export scored rows. Counts accompany aggregates; empty retained groups have undefined ratings. TF-IDF term contributions describe the linear score, not reviewer intent. A seeded sample loads 100 OR and 100 CG reviews from the local IID test split; review text stays outside Git.
+\section{Analysis and discussion}
 
-Synthetic tests cover family boundaries, source-only selection, metrics, prediction coverage, artifact tampering, saved-model parity, and application behavior. Receipts record settings and hashes. Acquisition and reproduction scripts regenerate local data and weights; these, private predictions, and caches are excluded from the submission ZIP. Pinned versions describe the recorded Windows/Python 3.14.4 run. New runs use new identifiers; other stacks may vary numerically.
+\subsection{Error patterns}
 
-\subsection{Limitations}
+The following diagnostics are exploratory, computed after the frozen headline runs. They use all 40,405 reviews, each scored once as a held-category target, rather than estimating prevalence from a selected error sample. Word bands use lowercase Unicode word tokens and differ from the training-defined quartiles used in the registered subgroup reports.
+
+\begin{table}[h]
+\centering
+\caption{Pooled classification error at threshold 0.5 by review length. Length, label mix, and category may be associated, so these are descriptive rates.}
+\begin{tabular}{lrrr}
+\toprule
+Word tokens & Reviews & TF-IDF error & MiniLM error\\
+\midrule
+1--29 & 15,683 & 14.94\% & 28.83\%\\
+30--99 & 15,937 & 5.28\% & 21.11\%\\
+100+ & 8,785 & 2.88\% & 12.54\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Short texts are hardest for both pipelines. TF-IDF makes 798 false positives and 2,640 false negatives; MiniLM makes 3,660 and 5,328. They disagree on 9,202 reviews: TF-IDF alone is correct on 7,376 and MiniLM alone on 1,826. Both miss 1,612. Scores at most 0.1 or at least 0.9 still occur among 441 TF-IDF errors and 1,027 MiniLM errors. High confidence cannot substitute for source verification.
+
+We inspected fourteen cases from a private 100-case pack with assistant support. Illustrative paraphrases include an original repeat-purchase sandal endorsement rejected by TF-IDF (score 0.602), generated shipping boilerplate retained by TF-IDF (0.053), and a generated book comment retained by MiniLM (0.017). MiniLM detects repeated ending comments (0.919) but rejects an original review with embedded video markup (0.551). These examples motivate controlled formatting tests; they do not validate causes of errors. The separate fixed-sample AI analysis follows.
+
+\input{human_analysis.tex}
+
+\subsection{Interpretation, limitations, and future work}
+
+Together, the results separate three aspects of review filtering: source detection, retention of original feedback, and recovery of a reference average. TF-IDF leads the specified MiniLM pipeline, yet five target model/category pairs violate the source exclusion constraint. The random-removal controls show that rating recovery exceeds the effect of discarding an equal number of arbitrary reviews. The no-injection control also shows why recovery gains must be read alongside clean-data costs.
+
 The central limitation is the target label. Original-versus-GPT-2 classification can exploit collection style or length without identifying deception. It does not establish purchase verification, paid-human-review detection, or performance on current generators. The frozen semantic model's weaker results do not explain causally which stylistic features matter or predict fine-tuned transformer performance.
 
 Detected lexical families reduce obvious overlap but cannot recover unknown generation ancestry. Held categories remain within one corpus; we do not hold out platforms, languages, periods, or generators. Threshold violations and confident errors show why source validation alone cannot justify real moderation. Simulated groups reuse reviews, lack product histories, and reference OR text that may itself be deceptive. Unequal directional attack magnitudes limit comparisons. Exploratory diagnostics and assistant-assisted examples do not replace independent human annotation.
 
-\subsection{Conclusion and contributions}
+Future tests should introduce newer generators and independently collected platforms before extending the application to other industries. Product identifiers and verified provenance would support a stronger rating-recovery study. Controlled edits of formatting, length, and sentiment would help distinguish the descriptive error patterns from causal effects.
+
+\section{Conclusion}
+
 TF-IDF outperforms the specified frozen MiniLM baseline on ordinary and held-category tests. Category shift reduces F1 and sometimes breaks the source exclusion constraint. Filtering improves simulated rating recovery beyond matched random removal, while also shifting clean OR averages. The supported application is an aid for inspecting benchmark-source scores and rating sensitivity.
 
 Shiva owns data, evaluation, and simulation; Ashok owns models, caching, and the application. Interpretation and presentation are joint responsibilities.
 
 \paragraph{AI assistance.}
 Codex and Claude Code assisted implementation, testing, debugging, analysis, and editing. Local Qwen supplied the disclosed exploratory tags. No independent human annotations or agreement statistics are claimed.
+
 \label{LastContentPage}
 \clearpage
 \bibliographystyle{plainnat}
