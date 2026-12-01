@@ -5,11 +5,10 @@
   "slides": [
     {
       "n": 1,
-      "speaker": "Shiva",
       "start": "0:00",
       "end": "0:30",
       "title": "ReviewLens: The problem",
-      "script": "Hi, we are Shiva and Ashok. Generated product reviews can shift an average star rating. A detector can help, but it can also discard original customer feedback, especially when the product category changes. High accuracy alone misses that tradeoff. Our Behavioral Evaluation and Robustness project asks how well review filtering transfers, what it removes, and whether the remaining ratings better recover an original reference.",
+      "script": "This presentation introduces ReviewLens. Generated product reviews can shift an average star rating. A detector can help, but it can also discard original customer feedback, especially when the product category changes. High accuracy alone misses that tradeoff. Our Behavioral Evaluation and Robustness project asks how well review filtering transfers, what it removes, and whether the remaining ratings better recover an original reference.",
       "sources": [
         "report/main.tex",
         "docs/COURSE_REQUIREMENTS.md"
@@ -17,7 +16,6 @@
     },
     {
       "n": 2,
-      "speaker": "Shiva",
       "start": "0:30",
       "end": "1:00",
       "title": "Our solution: ReviewLens",
@@ -29,7 +27,6 @@
     },
     {
       "n": 3,
-      "speaker": "Shiva",
       "start": "1:00",
       "end": "1:35",
       "title": "Key findings",
@@ -41,7 +38,6 @@
     },
     {
       "n": 4,
-      "speaker": "Ashok",
       "start": "1:35",
       "end": "2:10",
       "title": "Benchmark and evaluation",
@@ -54,7 +50,6 @@
     },
     {
       "n": 5,
-      "speaker": "Ashok",
       "start": "2:10",
       "end": "2:40",
       "title": "Models and controls",
@@ -66,7 +61,6 @@
     },
     {
       "n": 6,
-      "speaker": "Shiva",
       "start": "2:40",
       "end": "3:10",
       "title": "Preserving original reviews",
@@ -78,7 +72,6 @@
     },
     {
       "n": 7,
-      "speaker": "Shiva",
       "start": "3:10",
       "end": "3:50",
       "title": "Simulated rating recovery",
@@ -90,7 +83,6 @@
     },
     {
       "n": 8,
-      "speaker": "Ashok",
       "start": "3:50",
       "end": "4:20",
       "title": "Exploratory error analysis",
@@ -102,7 +94,6 @@
     },
     {
       "n": 9,
-      "speaker": "Ashok",
       "start": "4:20",
       "end": "5:05",
       "title": "Local demonstration",
@@ -115,7 +106,6 @@
     },
     {
       "n": 10,
-      "speaker": "Ashok",
       "start": "5:05",
       "end": "5:35",
       "title": "Conclusions and next steps",
@@ -132,5 +122,6 @@
     "Problem",
     "ReviewLens solution",
     "Key findings"
-  ]
+  ],
+  "presenter_count": 1
 }

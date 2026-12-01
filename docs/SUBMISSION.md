@@ -1,6 +1,6 @@
 # Report, recording, and submission
 
-The required report is in report/main.tex using the unmodified NeurIPS 2026 style. The validated page count is recorded in reports/report_build.json. It is a review draft until the team reads it and adds the real video link. The recording PowerPoint has ten slides with timed speaker notes; docs/VIDEO_SCRIPT.md provides the matching script for both teammates.
+The required report is in report/main.tex using the unmodified NeurIPS 2026 style. The validated page count is recorded in reports/report_build.json. It is a review draft until the team reads it and adds the real video link. The recording PowerPoint has ten slides with timed narration notes; docs/VIDEO_SCRIPT.md provides the matching script for one presenter. Personal names and speaker assignments are omitted from the deck.
 
 The report follows the supplied examples' research structure: Introduction, Related work, Approach, Experimental setup, Results, Analysis and discussion, Conclusion, then References. Their older visual format does not replace this year's required NeurIPS template. The deck opens with the problem, the ReviewLens solution, and key findings before presenting evaluation details, error analysis and the demo.
 
