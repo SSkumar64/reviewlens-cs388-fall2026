@@ -65,6 +65,14 @@ Result regeneration reuses an existing matching coding CSV without rewriting ann
 
 For analysis of existing frozen predictions, `.venv\Scripts\python.exe -m reviewlens.results --run-id reviewlens_v1_1_cpu --output-dir tmp/NEW_ANALYSIS` writes result JSON, figures and measured notes into an isolated directory. The source prediction run keeps its original ID. Comparison caches bind code and protocol hashes as well as prediction/data hashes; changed analysis code cannot reuse the old interval. Simulation errors are conditional on defined filtered ratings, with defined/total batch counts and all-filtered share shown beside the error. Protocol settings determine the exclusion limit, simulation sizes and bootstrap settings.
 
+## Exploratory error coding
+
+The fixed 40-case sample now has a full-codebook AI-assisted analysis, disclosed in the report and [analysis notes](docs/ERROR_ANALYSIS.md). `reports/ai_assisted_coding.json` contains verified v2 aggregate counts and provenance. The original v1 receipt and runner are preserved. No independent human coding or human agreement is claimed: the supplied 20-case file has unconfirmed authorship and independence.
+
+Run `scripts/label_ai_reviews_v2.py` only with the private original pack, matching manifest, installed local Ollama model and cached tokenizer. Then `scripts/export_ai_coding_summary.py --version 2 --latex` checks input/runner/CSV hashes, frozen IDs, counts and mechanical rules before updating the public aggregate and report fragment. Private review text, per-case labels, evidence and workbooks stay under ignored `outputs/`. The original pack and blank coding sheets are preserved. The original genuine two-human workflow remains available for future confirmed independent annotations and rejects AI status.
+
+The recording deck is [available as PowerPoint](docs/presentation/ReviewLens_Recording_Deck.pptx), with [timed narration](docs/VIDEO_SCRIPT.md). [Scoring](docs/screenshots/score-reviews.jpg), [rating impact](docs/screenshots/rating-impact.jpg) and [results](docs/screenshots/results.jpg) screenshots show the local app using synthetic inputs.
+
 ## Tests
 
 ```powershell

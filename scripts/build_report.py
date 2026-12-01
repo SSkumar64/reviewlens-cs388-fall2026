@@ -31,7 +31,8 @@ def validate_final(args):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--final",action="store_true")
-    p.add_argument("--shiva-name");p.add_argument("--ashok-name");p.add_argument("--video-url")
+    p.add_argument("--shiva-name",default="Shiva Kumar Sriramulugari")
+    p.add_argument("--ashok-name",default="Venkata Ashok Kumar Gorantla");p.add_argument("--video-url")
     p.add_argument("--video-duration-seconds",type=float)
     p.add_argument("--confirm-video-unlisted",action="store_true",help="Team confirms Unlisted, signed-out playback, and recorded duration.")
     args=p.parse_args()
@@ -68,8 +69,9 @@ def main():
         raise ValueError("Report has overflowing TeX boxes. Inspect and fix before delivery.")
     destination=ROOT/"output/pdf"/("ReviewLens_Report.pdf" if args.final else "ReviewLens_Report_DRAFT.pdf")
     destination.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(pdf,destination)
-    source_paths=["report/main.tex","report/metadata.tex","report/references.bib","report/neurips_2026.sty",
-        "reports/figures/category_transfer.png","reports/figures/rating_simulation.png"]
+    source_paths=["report/main.tex","report/metadata.tex","report/human_analysis.tex","report/references.bib","report/neurips_2026.sty",
+        "reports/figures/category_transfer.png","reports/figures/rating_simulation.png",
+        "reports/results_summary.json","reports/error_analysis.json","reports/ai_assisted_coding.json"]
     receipt={"final":args.final,"pdf":destination.relative_to(ROOT).as_posix(),"pdf_sha256":sha(destination),
         "content_pages":content_pages,"reference_pages":len(reader.pages)-content_pages,
         "sources_sha256":{x:sha(ROOT/x) for x in source_paths},"style_sha256":STYLE_SHA256,

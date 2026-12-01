@@ -3,7 +3,7 @@ import argparse,hashlib,json,subprocess,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DIRECTORIES=("src","tests","scripts","configs","docs","reports","examples","report",".github")
-EXTENSIONS={".py",".md",".json",".txt",".toml",".yml",".yaml",".tex",".bib",".sty",".png",".svg"}
+EXTENSIONS={".py",".md",".json",".txt",".toml",".yml",".yaml",".tex",".bib",".sty",".png",".jpg",".svg",".pptx"}
 ROOT_FILES={"README.md","CONTRIBUTING.md","THIRD_PARTY_NOTICES.md","PLAN.md","AGENTS.md",
             "CLAUDE.md","pyproject.toml",".gitignore",".gitattributes"}
 SHARED_CONFIG_FILES=(".streamlit/config.toml",".claude/settings.json")
@@ -47,7 +47,7 @@ def main():
     for path in source_files(ROOT):
         if path.is_symlink():raise ValueError("Refusing symlink.")
         entries["code/"+path.relative_to(ROOT).as_posix()]=path.read_bytes()
-    state="FINAL BUILD: team must still review, join an FP-Team group, and submit once." if args.final else "REVIEW ONLY: NOT FOR CANVAS SUBMISSION. Record/upload the 5-6-minute video, supply the real URL and author details, then rebuild with --final."
+    state="FINAL BUILD: team must still review, join an FP-Team group, and submit once." if args.final else "REVIEW ONLY: NOT FOR CANVAS SUBMISSION. Record/upload the 5-6-minute video, supply its real URL and measured duration, then rebuild with --final. Author names are confirmed."
     entries["README_FIRST.txt"]=(state+"\n\nReport: 6-8 content pages plus references, official NeurIPS 2026 format.\nCode/reproduction: code/README.md and code/docs/SUBMISSION.md.\nNo dataset, downloaded weights, trained models, private predictions, cache, or video file is included.\nCanvas: Final Project Report: Team Project, one teammate submits for the joined group.\nDeadline: December 4, 2026, 11:59 pm America/Chicago.\n").encode()
     try:commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True,stderr=subprocess.DEVNULL).strip()
     except (OSError,subprocess.CalledProcessError):commit="unavailable"

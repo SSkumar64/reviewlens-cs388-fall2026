@@ -1,0 +1,23 @@
+\paragraph{AI-assisted qualitative coding.}
+A fixed stratified sample contains 40 errors, two per model/category. We applied the eight-tag codebook using local \texttt{qwen3.5-coder:latest} (temperature 0, seed 42). The annotator received review text without source labels or classifier outputs. Multiple tags could apply. We checked evidence against source segments, counted short texts mechanically, and verified MiniLM token limits with the pinned tokenizer. Evidence alignment does not validate semantic judgments.
+
+\begin{table}[h]
+\centering
+\caption{Exploratory AI-assigned tags in 40 selected errors. Counts overlap and do not estimate population prevalence.}
+\begin{tabular}{lr}
+\toprule
+Pattern & Cases\\
+\midrule
+Generic language & 32\\
+Detailed experience & 26\\
+Short text & 20\\
+Source/input truncation & 4\\
+Mixed sentiment & 11\\
+Repeated wording & 7\\
+Lexical style & 3\\
+Other/unclear & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Truncation includes 3 visibly cut-off source texts and 1 verified encoder-limit case, with 0 overlap. A first AI run omitted visible cutoffs; after receiving a discrepant 20-case sheet, we corrected that implementation and reran all 40 cases. The supplied sheet never entered the rerun prompts or served as a matching target. Its authorship and independence are unconfirmed, so we report no human agreement. Both runs remain preserved. These descriptions motivate hypotheses about incomplete text and mixed evaluative cues, not causal explanations of the classifiers.

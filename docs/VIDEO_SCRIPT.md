@@ -10,7 +10,7 @@ Target: **5 minutes 35 seconds**, including the short application segment. Shiva
 | 4 | Ashok | 1:35–2:05 | Four models separate simple signals from text |
 | 5 | Ashok | 2:05–2:40 | The lexical model leads on unseen categories |
 | 6 | Shiva | 2:40–3:10 | Original criticism survives more often |
-| 7 | Ashok | 3:10–3:40 | Short reviews remain the hardest cases |
+| 7 | Ashok | 3:10–3:40 | Exploratory error analysis |
 | 8 | Shiva | 3:40–4:20 | Filtering reduces simulated rating distortion |
 | 9 | Ashok | 4:20–5:05 | Local demonstration |
 | 10 | Ashok | 5:05–5:35 | A useful benchmark result with clear limits |
@@ -39,9 +39,9 @@ The simple lexical model leads. TF-IDF achieves generated-class F1 of point nine
 
 For filtering, source validation maximizes generated-review removal while excluding at most five percent of original reviews. On targets, low-star originals are removed less often than high-star originals. TF-IDF excludes one point eight six percent of one-to-two-star originals, versus four percent of four-to-five-star originals. That is reassuring for criticism in this dataset. However, five model-category combinations exceed the source five-percent constraint after transfer. We report those violations without retuning on target labels.
 
-## 7. Short reviews remain the hardest cases — Ashok, 3:10–3:40
+## 7. Exploratory error analysis — Ashok, 3:10–3:40
 
-Our exploratory error analysis uses the full target populations, rather than treating a selected error sample as representative. Reviews shorter than thirty words are hardest for both models. TF-IDF's error rate is about fifteen percent there, compared with under three percent for texts of a hundred words or more. MiniLM shows the same direction. Both models also make highly confident errors. These are descriptive associations, so length and confidence alone cannot tell us whether a reviewer is honest.
+Across all held-category predictions, reviews below thirty word tokens have the highest error rates. TF-IDF makes about fifteen percent errors there, compared with under three percent on texts of a hundred words or more. Separately, local AI applied our codebook to forty fixed errors, tagging 20 short texts and 4 source or input truncations. These exploratory tags are AI-assisted. We report no independent human agreement or causal explanation.
 
 ## 8. Filtering reduces simulated rating distortion — Shiva, 3:40–4:20
 
@@ -49,9 +49,9 @@ Each simulation samples fifty original reference reviews, then adds generated re
 
 ## 9. Local demonstration — Ashok, 4:20–5:05
 
-The local app makes this tradeoff inspectable. I upload our small synthetic CSV and choose the real TF-IDF artifact. We can see generated-source scores, apply the validation threshold, and compare the original and filtered means alongside retained counts. The app also shows weighted terms and exports scored rows. If we remove every row, the filtered rating becomes undefined. These sample texts are for demonstrating the interface and have no fraud ground truth. A displayed score does not certify honesty.
+The local app has three tabs. In Score reviews, I upload our synthetic CSV and use the trained TF-IDF model. Rating impact shows the original and estimated filtered averages, with retained and flagged counts. Results displays the saved benchmark metrics. The sample button can load two hundred local benchmark reviews. We can inspect term evidence, adjust the threshold, and export scored rows. An empty retained set has no filtered average. These synthetic examples demonstrate the interface and have no fraud ground truth.
 
-Screen action: Switch to the running Streamlit app. Upload examples/demo_reviews.csv, choose TF-IDF and score. Point to scores, retained count, means, and one term explanation. Briefly choose retain-all or change threshold, then show export. Pre-open the app and select the file before recording to avoid delays. Return to slide 10.
+Screen action: Pre-open the app and examples/demo_reviews.csv. Show Score reviews and analyze, then Rating impact and its means/counts, then Results. Briefly show retain-all or export if time permits. The sample button is optional and uses local data. Return to slide 10.
 
 ## 10. A useful benchmark result with clear limits — Ashok, 5:05–5:35
 
@@ -60,7 +60,7 @@ Our main finding is that a lexical baseline performs strongly, but accuracy alon
 ## Recording and upload
 
 1. Both review the report and rehearse once with a timer. Record the actual results, including the limitation about original/generated labels.
-2. Open the saved deck in this chat. The viewer can export a .pptx for offline recording or sharing with your teammate. The public repository includes this script and slide notes; it does not automatically share your private Spaces deck.
+2. Open `docs/presentation/ReviewLens_Recording_Deck.pptx` in PowerPoint. It contains ten slides and the timed speaker notes. The earlier saved Spaces deck is read-only through the current connection; this updated file is the recording copy. Keep the rehearsal near 5:35 and measure the actual recording.
 3. Start the local demo before recording: `.venv\\Scripts\\python.exe -m streamlit run src/reviewlens/demo.py`. Use the existing trained workspace or follow ASHOK_HANDOFF.md to recreate artifacts.
 4. Record the screen and both speakers using your preferred recorder. Keep the final duration between 5:00 and 6:00. Check audio and the readability of chart labels and the app.
 5. Upload to YouTube and choose **Unlisted**. Open the resulting watch link in a signed-out/private window and play it. Do not upload the video file to Canvas.

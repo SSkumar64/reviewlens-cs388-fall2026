@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "seed": 42,
+  "source_pack_sha256": "3f8ba1a17fdfec7f7cfffbf866161bdf8238c72f8577fc355835f821de0ee055",
+  "errors_per_model_category": 2,
+  "overlap_per_model_category": 1,
+  "expected_primary_cases": 40,
+  "expected_overlap_cases": 20,
+  "selection": "SHA-256 ranking of seed, selection role and case ID within model/category error strata",
+  "annotators": {
+    "shiva": "Shiva Kumar Sriramulugari",
+    "ashok": "Venkata Ashok Kumar Gorantla"
+  },
+  "tags": {
+    "generic_language": "Broad praise or criticism with little review-specific information.",
+    "detailed_experience": "Concrete use, events, features or circumstances. Detail does not establish authenticity.",
+    "short_text": "Fewer than 30 whitespace-separated words; the sheet supplies the word count.",
+    "truncation": "Explicitly cut-off text or verified model-input truncation. Do not infer this from an error or length alone.",
+    "mixed_sentiment": "Both positive and negative evaluations occur in the review.",
+    "repeated_wording": "A phrase or passage is repeated beyond ordinary function-word repetition.",
+    "lexical_style": "Notable wording, grammar, spelling, markup or formatting worth describing in notes.",
+    "other_unclear": "Another pattern, or insufficient evidence for the other tags; explain briefly in notes."
+  }
+}

@@ -37,6 +37,15 @@ def main():
         "rules":{"words":"Unicode word tokens, lowercase; bands <30, 30-99, >=100","repeated_4gram":"At least one repeated contiguous lowercase four-word sequence"},
         "prediction_sha256":hashes,"groups":groups,"confidence":confidence,"disagreement":disagreement,
         "human_annotation":"No independent human annotations or agreement statistics were produced."}
-    write_json(ROOT/"reports/error_analysis.json",out)
+    destination=ROOT/"reports/error_analysis.json"
+    if destination.exists():
+        previous=json.loads(destination.read_text())
+        if "human_coding" in previous:
+            human=previous["human_coding"]
+            if previous.get("prediction_sha256")!=hashes or human["source_pack_sha256"]!=sha256_file(ROOT/"outputs/analysis/human_error_coding.csv"):
+                raise ValueError("Existing human study has different provenance; preserve it and revalidate before replacing diagnostics.")
+            out["human_coding"]=human
+            out["human_annotation"]=previous["human_annotation"]
+    write_json(destination,out)
     print(json.dumps({"confidence":confidence,"disagreement":disagreement,"length":[g for g in groups if g["kind"]=="word_count"]},indent=2))
 if __name__=="__main__":main()
