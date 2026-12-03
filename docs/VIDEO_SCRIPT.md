@@ -1,6 +1,6 @@
 # ReviewLens recording script
 
-Target: about **5:40**, one presenter. The times are a rehearsal plan, so measure the real recording and keep it between 5:00 and 6:00. The same text is in the speaker notes of `docs/presentation/ReviewLens_Recording_Deck.pptx`.
+Target: about **5:30**, one presenter. The times are a rehearsal plan, so measure the real recording and keep it between 5:00 and 6:00. The same text is in the speaker notes of `docs/presentation/ReviewLens_Recording_Deck.pptx`.
 
 | Slide | Time | Topic |
 |---|---|---|
@@ -11,8 +11,8 @@ Target: about **5:40**, one presenter. The times are a rehearsal plan, so measur
 | 5 | 2:15-2:55 | A simple text model works best |
 | 6 | 2:55-3:40 | Filtering pulls the rating back |
 | 7 | 3:40-4:15 | Where it goes wrong |
-| 8 | 4:15-5:05 | The ReviewLens demo |
-| 9 | 5:05-5:40 | What to take away |
+| 8 | 4:15-4:55 | The ReviewLens app |
+| 9 | 4:55-5:30 | What to take away |
 
 ## 1. ReviewLens (0:00-0:30)
 
@@ -42,11 +42,11 @@ Now the rating. We simulated product pages by mixing fifty original reviews with
 
 When does the best model get it wrong? Mostly on short reviews. Under thirty words, it is wrong about fifteen percent of the time. At a hundred words or more, that falls below three percent. This is a pattern we observed across all the held-out predictions, so we describe it but don't claim to know why. A short review simply gives the model less to go on, and that matters for anyone using a filter like this.
 
-## 8. The ReviewLens demo (4:15-5:05)
+## 8. The ReviewLens app (4:15-4:55)
 
-Now a quick look at the app. I'll switch to it and run the example reviews. On the first tab you paste or upload reviews and get a score for each one, flagged or kept. The second tab shows the average rating before and after filtering, with the counts. The third tab holds the saved results. The example reviews in this demo are made up, so this just shows how the tool works. [Switch to the live app, then come back to this deck.]
+We also built a small app so the filter can be tried on any set of reviews. This is a screenshot of it. On the first tab you upload or paste reviews, and each one gets a score and a flagged or kept label. The second tab, the one on screen, shows the average rating before and after filtering, along with how many reviews were kept. The third tab holds our saved results. This run uses a built-in sample of 200 benchmark reviews. It's a research prototype, so it shows what the filter does to a rating, not who is honest.
 
-## 9. What to take away (5:05-5:40)
+## 9. What to take away (4:55-5:30)
 
 To wrap up. A simple text model finds generated reviews well, even in categories it never saw. Filtering cut the simulated rating error by about three quarters, but it also removes some real reviews, so the cost is real. And our labels mark original versus GPT-2 text, not fraud. The next tests are newer generators, other platforms, and real product histories. Thanks for watching.
 
@@ -54,7 +54,7 @@ To wrap up. A simple text model finds generated reviews well, even in categories
 
 1. Read the report once and rehearse with a timer.
 2. Open `docs/presentation/ReviewLens_Recording_Deck.pptx` in PowerPoint. It has nine slides with the narration in the notes.
-3. Start the local demo before recording: `.venv\Scripts\python.exe -m streamlit run src/reviewlens/demo.py`. On slide 8, switch to the app, upload `examples/demo_reviews.csv`, press Analyze reviews, then show Rating impact and Results. Come back to slide 9.
-4. Record the screen and your voice with any recorder. Check the audio and that the chart labels and the app are readable.
+3. No live app is needed. Slide 8 uses a screenshot of the app, so just present the deck.
+4. Record the screen and your voice with any recorder. Check the audio and that the chart labels and the screenshot are readable.
 5. Upload to YouTube as **Unlisted**, open the link in a signed-out window and play it. Do not upload the video file to Canvas.
 6. Give Shiva the link and the exact duration for the final report build described in SUBMISSION.md.

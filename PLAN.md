@@ -85,7 +85,7 @@ No new dependencies; models load only from local `models/`; keep `demo_logic.py`
 
 | ID | Owner | What to do | Done when |
 | --- | --- | --- | --- |
-| F1 | One presenter | Record a 5-6 minute video from `docs/VIDEO_SCRIPT.md` with a live UI clip; upload to YouTube as unlisted; play it signed out; note the exact duration. The deck has no personal names or speaker assignments. | URL and duration shared |
+| F1 | One presenter | Record a 5-6 minute video from `docs/VIDEO_SCRIPT.md` of the deck (slide 8 shows an app screenshot, no live demo); upload to YouTube as unlisted; play it signed out; note the exact duration. The deck has no personal names or speaker assignments. | URL and duration shared |
 | F2 | Shiva | `build_report.py --final` with real names, URL and duration; then `create_submission.py --final` (see `docs/SUBMISSION.md`). | Final PDF and ZIP built |
 | F3 | Ashok | Check the final PDF and ZIP: first-page link works; no data or video inside. | Sign-off |
 | F4 | Shiva | Submit the ZIP on Canvas ("Final Project Report: Team Project") by 8 p.m. Dec 4; save the receipt. | Submitted |
