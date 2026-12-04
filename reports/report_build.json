@@ -1,7 +1,7 @@
 {
-  "final": false,
-  "pdf": "output/pdf/ReviewLens_Report_DRAFT.pdf",
-  "pdf_sha256": "157868493c0a7e3321ceea46b38b29ad4b06d130582b0fada60aba387ab938d4",
+  "final": true,
+  "pdf": "output/pdf/ReviewLens_Report.pdf",
+  "pdf_sha256": "41ec91aa0c21ecfbcd497ad1b85f278800a6fd35cba8e9f4ec25e9c19b482635",
   "authors": [
     "Shiva Kumar Sriramulugari",
     "Venkata Ashok Kumar Gorantla"
@@ -13,7 +13,7 @@
   "reference_pages": 1,
   "sources_sha256": {
     "report/main.tex": "8a312c5a96b994f3a166acc94c866770041f24c062139b1cba190615f8a2488f",
-    "report/metadata.tex": "62f48cc0aa619970ba7188e176867a182608d7d55245bdbbdda55c0839eca607",
+    "report/metadata.tex": "0defd676d23084e643a91ec42a2ba5c03f9c05660ebacad0f84bedeba65cd11e",
     "report/human_analysis.tex": "93930f80fe98ff94a3fb01a860e2e7ae9bb545ceb802845522e8a21294b5c6c5",
     "report/references.bib": "7f16ce2a287fb0a59417419f241a4480d0da3fa4296980822b196adb37e14383",
     "report/neurips_2026.sty": "c3fc2894e83d2517ca18b66741d6c595986d97957dc08ec08bb2125a7ec4555a",
@@ -25,8 +25,11 @@
   },
   "style_sha256": "c3fc2894e83d2517ca18b66741d6c595986d97957dc08ec08bb2125a7ec4555a",
   "video_url": "https://docs.google.com/videos/u/0/d/178w40aLuoTuGLDvxoenltpkrGaYkG6XKi-SfssjuTzE/play?usp=chrome_extension_sharing",
-  "video_duration_seconds": null,
+  "video_duration_seconds": 300.0,
   "team_confirmed_unlisted_and_playback": false,
+  "team_confirmed_playback": true,
+  "google_vids_final_exception": true,
+  "course_video_requirements_confirmed": false,
   "video_verification": "User-supplied assertions only; builder does not remotely verify visibility, content, or duration.",
   "visual_review": "Re-render and inspect the current PDF after changes; compilation is not visual proof."
 }
