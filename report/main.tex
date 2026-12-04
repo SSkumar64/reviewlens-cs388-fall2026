@@ -17,8 +17,7 @@
 \maketitle
 \begin{center}
 \small \ProjectTeam\\
-\VideoLine\\
-Code: \href{https://github.com/SSkumar64/reviewlens-cs388-fall2026}{github.com/SSkumar64/reviewlens-cs388-fall2026}
+\VideoLine
 \end{center}
 \begin{abstract}
 A generated-review detector can achieve high benchmark accuracy while still discarding original customer feedback or changing an aggregate rating. We evaluate this tradeoff on 40,405 deduplicated product reviews using family-separated random splits, ten held-category experiments, and paired rating simulations. A word TF-IDF logistic classifier achieves 0.9429 generated-class F1 on the ordinary test split and 0.9095 mean F1 on unseen categories. A frozen MiniLM classifier achieves 0.8074 and 0.7660, respectively. Validation-selected filters reduce simulated rating distortion, but also shift ratings when no generated reviews are added. Short reviews and cross-category threshold failures expose limits hidden by overall accuracy. Our results support a useful benchmark-specific filter, while distinguishing original/generated source labels from verified honesty and category-level simulations from actual product histories.
@@ -234,7 +233,7 @@ TF-IDF outperforms the specified frozen MiniLM baseline on ordinary and held-cat
 Shiva owns data, evaluation, and simulation; Ashok owns models, caching, and the application. Interpretation and presentation are joint responsibilities.
 
 \section*{Acknowledgments}
-We used Codex (GPT-6, OpenAI) for planning, coding/testing, analysis support, and drafting/editing Sections~1--7 \citep{openai_codex2026}. Claude Code (Claude Sonnet~5.5 and Opus~5.5, Anthropic) assisted model/demo development, reproduction checks, code review, and presentation revisions \citep{anthropic_sonnet55,anthropic_opus55}. Local Qwen~3.5 generated the exploratory error labels in Section~6.1 \citep{qwen35_2026}; these are not independent human annotations.
+Codex (GPT-6, OpenAI) and Claude Code (Sonnet~5.5/Opus~5.5, Anthropic) assisted project planning, coding/testing, analysis, and report/presentation drafting and revision \citep{openai_codex2026,anthropic_sonnet55,anthropic_opus55}. Qwen~3.5 supplied the exploratory AI labels in Section~6.1 \citep{qwen35_2026}.
 
 \label{LastContentPage}
 \clearpage

@@ -20,6 +20,13 @@ class DeliveryTests(unittest.TestCase):
         args.confirm_video_unlisted=True;args.video_duration_seconds=299
         with self.assertRaises(ValueError):build.validate_final(args)
         args.video_duration_seconds=335;build.validate_final(args)
+    def test_google_vids_is_supported_only_in_review_copies(self):
+        url="https://docs.google.com/videos/u/0/d/Synthetic_Recording-123/play?usp=chrome_extension_sharing"
+        self.assertEqual(build.recording_url(url),url)
+        with self.assertRaises(ValueError):build.recording_url(url,final=True)
+        self.assertEqual(build.recording_url("https://youtu.be/Abcdef123_-",final=True),"https://www.youtube.com/watch?v=Abcdef123_-")
+        for bad in [url.replace("docs.google.com","docs.google.com.evil.test"),url.replace("https:","http:"),url.replace("/play","/delete"),url+"&injected={}"]:
+            with self.subTest(bad=bad),self.assertRaises(ValueError):build.recording_url(bad)
     def test_literal_author_text(self):
         self.assertEqual(build.latex_text("A&B_50%"),r"A\&B\_50\%")
         self.assertNotIn("\n",build.latex_text("Name\nSurname"))
