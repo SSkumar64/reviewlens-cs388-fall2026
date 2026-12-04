@@ -6,7 +6,7 @@ Agreed by Ashok and Shiva on Nov 29, 2026. Source of truth for task IDs. Each pe
 
 Pipeline, splits, M0-M3 across E1 + E2 (44 runs), E3 simulation (7,000 groups), synthetic tests + CI, the three-tab Streamlit demo, an 8-content-page report draft, video script and slides. Headline numbers: `docs/MEASURED_RESULTS.md`.
 
-Closeout scope (user-directed Dec 1): finish the UI, rerun full-codebook AI analysis, integrate and check the report, update recording materials, and validate delivery files. The proposed independent-human study is superseded, not performed: authorship/independence of the supplied 20-case sheet is unconfirmed. On Dec 4 the user requested final files with the supplied Google Vids recording and confirmed five minutes and playback; finalization records an exception to the unlisted-YouTube requirement. Remaining external steps are team review, the required YouTube hosting, and Canvas group/submission.
+Closeout scope (user-directed Dec 1): finish the UI, rerun full-codebook AI analysis, integrate and check the report, update recording materials, and validate delivery files. The proposed independent-human study is superseded, not performed: authorship/independence of the supplied 20-case sheet is unconfirmed. On Dec 4 the user specified Google Vids as the final video host, confirmed five minutes and playback, and clarified that no separate YouTube upload is required. Remaining external steps are team review and Canvas group/submission.
 
 ## Task status
 
@@ -15,7 +15,7 @@ Closeout scope (user-directed Dec 1): finish the UI, rerun full-codebook AI anal
 - [x] C1 C2 (implementation + Codex visual review/screenshots) · [x] C3 (Shiva)
 - D1 optional/superseded by D2 · D3 superseded/unperformed · [x] D2 D4 (AI-assisted, user-directed)
 - [x] E1 E2 E3 (technical integration/claims/layout checks) · [ ] E4 (team's personal read-through)
-- [ ] F1 F3 (Ashok) · [x] F2 (final files with recorded Google Vids hosting exception) · [ ] F4 (Shiva)
+- [x] F1 (Google Vids recording, duration/playback confirmed) · [ ] F3 (Ashok) · [x] F2 (final files) · [ ] F4 (Shiva)
 
 ## Phases at a glance (about 20 hours)
 
@@ -85,8 +85,8 @@ No new dependencies; models load only from local `models/`; keep `demo_logic.py`
 
 | ID | Owner | What to do | Done when |
 | --- | --- | --- | --- |
-| F1 | One presenter | Recording supplied on Google Vids; user confirms five minutes and playback. The handout's unlisted YouTube upload is still pending. Cover identifies FP-Team 149 and both EIDs; no speaker assignments. | Required YouTube URL and confirmed details shared |
-| F2 | Shiva | Final PDF and ZIP built at the user's request with the supplied Google Vids URL, 300-second duration and playback assertion; explicit hosting exception recorded (see `docs/SUBMISSION.md`). | Final files built; course-hosting requirement remains with F1 |
+| F1 | One presenter | Final recording supplied on Google Vids; user confirms five minutes and playback and specifies no YouTube upload. Cover identifies FP-Team 149 and both EIDs; no speaker assignments. | Recording URL and duration/playback confirmed |
+| F2 | Shiva | Final PDF and ZIP built with the supplied Google Vids URL, 300-second duration and playback assertion (see `docs/SUBMISSION.md`). | Final files built |
 | F3 | Ashok | Check the final PDF and ZIP: first-page link works; no data or video inside. | Sign-off |
 | F4 | Shiva | Submit the ZIP on Canvas ("Final Project Report: Team Project") by 8 p.m. Dec 4; save the receipt. | Submitted |
 
@@ -141,6 +141,8 @@ Do not change files.
 ## Log
 
 Blockers from the daily 15-minute check-in go here, newest first.
+
+- Dec 4, final delivery clarification (Shiva/Codex): the user clarified that YouTube hosting is not needed and Google Vids is the final video delivery. Updated active task status, build/package handling and submission notes accordingly; final packages have status `final`, with Google Vids and the user-confirmed 300-second duration/playback recorded. The short cited Acknowledgments now leads with coding and edge-case tests while retaining the other documented AI uses. The presentation and experiment results are unchanged. Personal review and Canvas remain external steps; earlier log entries describe the prior delivery assumptions.
 
 - Dec 4, requested final files (Shiva/Codex): finalized the paper and PDF/code ZIP using the supplied Google Vids URL; the user confirms a five-minute recording and signed-out playback. Removed the remaining PDF draft label, retained both authors/EIDs, FP-Team 149 and the short cited Acknowledgments, and preserved the final nine-slide deck. The explicit final-file mode records `final_with_video_host_exception`: the handout still requires unlisted YouTube hosting, so no unlisted-YouTube confirmation or course-video compliance is asserted. The report remains eight content pages plus references; experiment results/style are unchanged. F2 file preparation is complete; personal team review, YouTube hosting and Canvas remain external steps. Repository is public at the user's request.
 

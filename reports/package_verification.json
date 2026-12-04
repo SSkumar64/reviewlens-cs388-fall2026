@@ -1,8 +1,8 @@
 {
   "path": "output/submission/ReviewLens_Submission.zip",
-  "sha256": "fa548ded076ba7ca0b084431fc6a4e73b9723b57b808cb25d12a6795fdc6cc12",
-  "bytes": 1696934,
+  "sha256": "fff4ed074874e9aece10988676e369453d0713e311bf31871cb24165d229598d",
+  "bytes": 1696516,
   "files": 219,
-  "status": "final_with_video_host_exception",
+  "status": "final",
   "zip_crc_and_contents_verified": true
 }

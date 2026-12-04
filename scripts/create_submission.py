@@ -29,7 +29,7 @@ def source_files(root):
     return sorted(set(files))
 def validate_receipt(root,receipt,final):
     if final and not receipt.get("final"):raise ValueError("Build a final report with the real video URL before final packaging.")
-    if final and receipt.get("google_vids_final_exception"):
+    if final and receipt.get("video_platform")=="google_vids":
         duration=receipt.get("video_duration_seconds")
         if not receipt.get("team_confirmed_playback") or duration is None or not 300<=duration<=360:
             raise ValueError("The Google Vids final-file receipt needs confirmed playback and a 300-360-second duration.")
@@ -51,16 +51,16 @@ def main():
     for path in source_files(ROOT):
         if path.is_symlink():raise ValueError("Refusing symlink.")
         entries["code/"+path.relative_to(ROOT).as_posix()]=path.read_bytes()
-    google_exception=bool(args.final and receipt.get("google_vids_final_exception"))
-    state="FINAL BUILD: team must still review, join an FP-Team group, and submit once." if args.final else "REVIEW ONLY: NOT FOR CANVAS SUBMISSION. Supply the required unlisted YouTube URL and confirmed 5-6-minute duration/playback, then rebuild with --final. Author names are confirmed."
-    if google_exception:
+    google_vids=bool(args.final and receipt.get("video_platform")=="google_vids")
+    state="FINAL BUILD: team must still review, join an FP-Team group, and submit once." if args.final else "REVIEW ONLY: NOT FOR CANVAS SUBMISSION. Supply the recording URL and confirmed 5-6-minute duration/playback, then rebuild with --final. Author names are confirmed."
+    if google_vids:
         duration=receipt.get("video_duration_seconds")
         duration_note=f"Team-supplied duration: {duration} seconds."
-        state="FINAL FILES WITH VIDEO HOSTING EXCEPTION: finalized at the user's request with the supplied Google Vids recording. The handout requires an unlisted YouTube link; that requirement is not met by Google Vids. "+duration_note+" Playback is a team assertion only. Team review and Canvas submission remain external steps."
+        state="FINAL BUILD: the supplied Google Vids recording is the user's specified final video link. No separate YouTube upload is required for this delivery. "+duration_note+" Playback is a team assertion only. Team review and Canvas submission remain external steps."
     entries["README_FIRST.txt"]=(state+"\n\nReport: 6-8 content pages plus references, official NeurIPS 2026 format.\nCode/reproduction: code/README.md and code/docs/SUBMISSION.md.\nNo dataset, downloaded weights, trained models, private predictions, cache, or video file is included.\nCanvas: Final Project Report: Team Project, one teammate submits for the joined group.\nDeadline: December 4, 2026, 11:59 pm America/Chicago.\n").encode()
     try:commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True,stderr=subprocess.DEVNULL).strip()
     except (OSError,subprocess.CalledProcessError):commit="unavailable"
-    status="final_with_video_host_exception" if google_exception else "final" if args.final else "review_only_not_for_submission"
+    status="final" if args.final else "review_only_not_for_submission"
     manifest={"status":status,"base_git_commit":commit,
         "git_note":"File hashes below are authoritative; working tree can contain newer deliverable changes.",
         "files":{name:{"sha256":sha_bytes(data),"bytes":len(data)} for name,data in sorted(entries.items())},
