@@ -112,7 +112,7 @@
       ]
     }
   ],
-  "page_id_status": "Original saved deck is read-only in current connection; current recording deliverable is the local PowerPoint copy.",
+  "page_id_status": "Historical Spaces deck; current recording deliverable is the local PowerPoint copy. Live export failed during this revision.",
   "recording_deck": "docs/presentation/ReviewLens_Recording_Deck.pptx",
   "opening_order": [
     "Project question",
@@ -122,5 +122,10 @@
     "Findings"
   ],
   "presenter_count": 1,
-  "latest_deck_source": "Ashok PR #17, commit 8883ff493fbf8f395032fc1565b239a5108d9c45; workbook literal roundoff repaired without slide/content changes."
+  "latest_deck_source": "Ashok PR #17 with workbook rounding repair; Dec 4 user-requested team/EID line added to the cover only.",
+  "cover_identity": {
+    "group": "FP-Team 149",
+    "Shiva UT EID": "ss237949",
+    "Ashok UT EID": "vg25344"
+  }
 }

@@ -47,7 +47,7 @@ def main():
     for path in source_files(ROOT):
         if path.is_symlink():raise ValueError("Refusing symlink.")
         entries["code/"+path.relative_to(ROOT).as_posix()]=path.read_bytes()
-    state="FINAL BUILD: team must still review, join an FP-Team group, and submit once." if args.final else "REVIEW ONLY: NOT FOR CANVAS SUBMISSION. Record/upload the 5-6-minute video, supply its real URL and measured duration, then rebuild with --final. Author names are confirmed."
+    state="FINAL BUILD: team must still review, join an FP-Team group, and submit once." if args.final else "REVIEW ONLY: NOT FOR CANVAS SUBMISSION. Supply the required unlisted YouTube URL and confirmed 5-6-minute duration/playback, then rebuild with --final. A Google Vids link is accepted only in review copies. Author names are confirmed."
     entries["README_FIRST.txt"]=(state+"\n\nReport: 6-8 content pages plus references, official NeurIPS 2026 format.\nCode/reproduction: code/README.md and code/docs/SUBMISSION.md.\nNo dataset, downloaded weights, trained models, private predictions, cache, or video file is included.\nCanvas: Final Project Report: Team Project, one teammate submits for the joined group.\nDeadline: December 4, 2026, 11:59 pm America/Chicago.\n").encode()
     try:commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True,stderr=subprocess.DEVNULL).strip()
     except (OSError,subprocess.CalledProcessError):commit="unavailable"

@@ -1,12 +1,12 @@
 # Report, recording, and submission
 
-The required report is in report/main.tex using the unmodified NeurIPS 2026 style. The validated page count is recorded in reports/report_build.json. It is a review draft until the team reads it and adds the real video link. Ashok's latest recording PowerPoint (PR #17) has nine slides with matching narration notes; docs/VIDEO_SCRIPT.md provides the approximately 5:30 script for one presenter. Personal names and speaker assignments are omitted from the deck. Slide 8 uses an app screenshot, so the recording does not require a live demo.
+The required report is in report/main.tex using the unmodified NeurIPS 2026 style. The validated page count is recorded in reports/report_build.json. The user's Google Vids link is near the top of page one; the GitHub URL is removed. It remains a review draft until the team reads it and supplies the required unlisted YouTube link and confirmed duration. Ashok's latest recording PowerPoint (PR #17) has nine slides with matching narration notes; docs/VIDEO_SCRIPT.md provides the approximately 5:30 script for one presenter. The cover identifies FP-Team 149, Shiva (ss237949), and Ashok (vg25344); there are no speaker assignments. Slide 8 uses an app screenshot, so the recording does not require a live demo.
 
 The report follows the supplied examples' research structure: Introduction, Related work, Approach, Experimental setup, Results, Analysis and discussion, Conclusion, Acknowledgments, then References. Their older visual format does not replace this year's required NeurIPS template. The deck opens with the project question and problem, then the ReviewLens solution, evaluation and findings. The visible unnumbered Acknowledgments names and cites the AI tools and briefly describes their assistance.
 
 ## Current files
 
-- output/pdf/ReviewLens_Report_DRAFT.pdf: compiled review PDF, with a visible pending-video notice.
+- output/pdf/ReviewLens_Report_DRAFT.pdf: compiled review PDF, with the Google Vids hyperlink and a visible pending-YouTube notice.
 - output/submission/ReviewLens_REVIEW_NOT_FOR_SUBMISSION.zip: reviewed PDF and allowlisted code, clearly marked as a review package.
 - docs/ERROR_ANALYSIS.md and reports/error_analysis.json: reproducible diagnostics and disclosed examples.
 - examples/demo_reviews.csv: four invented input rows for a short app demonstration, with no asserted fraud labels.
@@ -19,7 +19,7 @@ Install Tectonic separately and make it available on PATH. The build uses the of
 
 ```powershell
 .venv\\Scripts\\python.exe -m pip install -r requirements-report.txt
-.venv\\Scripts\\python.exe scripts/build_report.py
+.venv\\Scripts\\python.exe scripts/build_report.py --video-url "https://docs.google.com/videos/u/0/d/178w40aLuoTuGLDvxoenltpkrGaYkG6XKi-SfssjuTzE/play?usp=chrome_extension_sharing"
 .venv\\Scripts\\python.exe scripts/create_submission.py
 ```
 
@@ -27,8 +27,8 @@ The builder checks the unmodified style hash, six-to-eight content pages, separa
 
 ## Finish after recording
 
-1. Read the current PDF together and verify its content and citations. The user-requested full-codebook AI analysis is integrated and explicitly disclosed. The original independent-human study was not performed; authorship and independence of the supplied 20-case sheet are unconfirmed, so no human agreement is reported. The confirmed report identity is FP-Team 149: Shiva Kumar Sriramulugari (ss237949) and Venkata Ashok Kumar Gorantla (vg25344). Only the video link remains a visible report placeholder. Automated checks do not certify the team's personal authorship or compliance with the course's research-ownership policy.
-2. Record and upload an **Unlisted** 5–6-minute YouTube video using VIDEO_SCRIPT.md. Play the link signed out and record the actual duration in seconds.
+1. Read the current PDF together and verify its content and citations. The user-requested full-codebook AI analysis is integrated and explicitly disclosed. The original independent-human study was not performed; authorship and independence of the supplied 20-case sheet are unconfirmed, so no human agreement is reported. The confirmed report identity is FP-Team 149: Shiva Kumar Sriramulugari (ss237949) and Venkata Ashok Kumar Gorantla (vg25344). The brief two-sentence Acknowledgments retains the model names, citations and substantive uses. Automated checks do not certify the team's personal authorship or compliance with the course's research-ownership policy.
+2. Upload the recording as an **Unlisted** 5–6-minute YouTube video. The supplied Google Vids URL does not meet the handout's YouTube-hosting requirement. Play the YouTube link signed out and record the actual duration in seconds.
 3. Supply the real URL and confirmed details to the final builder. This example deliberately uses placeholder text and cannot pass validation as written:
 
 ```powershell
@@ -40,7 +40,7 @@ Replace 330 with your measured duration. The confirmation flag records the team'
 
 4. On Canvas People, confirm both teammates belong to the user's designated **FP-Team 149** Project Group; membership has not been verified here. One teammate submits the final ZIP to **Final Project Report: Team Project** by **December 4, 2026, 11:59 pm Central**. Do not upload the video to Canvas. Check the submission receipt and downloaded ZIP.
 
-The user confirmed that the video is not recorded yet. No Canvas submission, group membership, recording, YouTube upload, independent two-coder study, or personal signoff is claimed by these scripts. Final PDF/ZIP creation intentionally waits for the real video details.
+The user supplied a Google Vids recording link on December 4. Its duration and signed-out playback have not been verified. No Canvas submission, group membership, YouTube upload, independent two-coder study, or personal signoff is claimed by these scripts. Final PDF/ZIP creation intentionally waits for the required YouTube URL and confirmed video details; Google Vids links are accepted only in review builds.
 
 ## Scope of the optional roadmap
 

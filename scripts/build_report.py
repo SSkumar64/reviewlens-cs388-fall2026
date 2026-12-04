@@ -22,6 +22,13 @@ def youtube_url(value):
     if not re.fullmatch(r"[A-Za-z0-9_-]{11}",video_id):
         raise ValueError("YouTube video ID must have eleven valid characters.")
     return "https://www.youtube.com/watch?v="+video_id
+def recording_url(value,*,final=False):
+    value=value.strip()
+    # The supplied Google Vids recording is useful in a review copy; final
+    # submissions still require the handout's unlisted YouTube URL.
+    if not final and re.fullmatch(r"https://docs\.google\.com/videos/(?:u/\d+/)?d/[A-Za-z0-9_-]+/(?:play|edit)(?:\?usp=[A-Za-z0-9_-]+)?",value):
+        return value
+    return youtube_url(value)
 def validate_final(args):
     if not args.final:return
     if not (args.shiva_name and args.ashok_name and args.video_url and args.confirm_video_unlisted):
@@ -60,12 +67,15 @@ def main():
     p.add_argument("--confirm-video-unlisted",action="store_true",help="Team confirms Unlisted, signed-out playback, and recorded duration.")
     args=p.parse_args()
     validate_final(args)
-    url=youtube_url(args.video_url) if args.video_url else None
+    url=recording_url(args.video_url,final=args.final) if args.video_url else None
+    google_vids=bool(url and urlsplit(url).hostname=="docs.google.com")
     report=ROOT/"report";build=report/"build";build.mkdir(parents=True,exist_ok=True)
     if sha(report/"neurips_2026.sty")!=STYLE_SHA256:
         raise ValueError("Official stylesheet bytes changed. Restore the supplied unmodified style.")
     video=r"\textbf{Review draft: video link pending team recording and upload.}"
-    if url:video=r"Video: \href{"+url+"}{"+latex_text(url)+"}"
+    if url:
+        video=r"Video: \href{"+url+"}{Watch the presentation"+(" (Google Vids)" if google_vids else "")+"}"
+        if google_vids:video+=r"\\\textit{Review copy: unlisted YouTube link pending.}"
     metadata=(r"\newcommand{\ShivaName}{"+latex_text(args.shiva_name or "Shiva")+"}\n"+
         r"\newcommand{\AshokName}{"+latex_text(args.ashok_name or "Ashok")+"}\n"+
         r"\newcommand{\ProjectTeam}{"+latex_text(args.team_name)+"}\n"+
