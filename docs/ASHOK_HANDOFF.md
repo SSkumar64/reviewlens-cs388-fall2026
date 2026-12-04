@@ -1,6 +1,6 @@
 # Ashok implementation handoff
 
-Completed implementation checkpoint: November 27, 2026. Branch: ashok/models-demo (includes Shiva's implementation). The user authorized both roles; this is an automated implementation/technical review, not a claim that either teammate personally signed off.
+Completed implementation checkpoint: November 27, 2026. Branch: ashok/models-demo (includes Shiva's implementation). The user authorized both roles. The implementation and technical review were automated, and neither teammate has personally signed off because of them.
 
 ## Completed core work
 
@@ -20,9 +20,9 @@ Additional completed features: linear model evidence (X01), batch/group displays
 .venv\Scripts\python.exe -m streamlit run src/reviewlens/demo.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-Local URL: http://127.0.0.1:8501 . This is local to your computer; the public repository shares the source, not a hosted prediction service.
+Local URL: http://127.0.0.1:8501 . It runs only on your computer. The public repository shares the source code and hosts no prediction service.
 
-The default is the fast TF-IDF text model. Models load from models/RUN/iid/*.joblib. These are trusted project artifacts; the app does not accept uploaded model files. A CSV needs text (or text_/review); rating, category, group_id are optional. The metadata baseline requires ratings. The input limit is 5,000 valid reviews per batch.
+The default is the fast TF-IDF text model. Models load from models/RUN/iid/*.joblib. These are trusted project artifacts, and the app does not accept uploaded model files. A CSV needs text (or text_/review); rating, category, group_id are optional. The metadata baseline requires ratings. The input limit is 5,000 valid reviews per batch.
 
 ## Reproduce the full run from the public branch
 
@@ -60,7 +60,7 @@ Read [MEASURED_RESULTS.md](MEASURED_RESULTS.md) for actual tables and limitation
 - Simulated filtering reduced rating distortion, but zero-injection controls show a small shift from removing original reviews.
 - The source-validation 5% OR-exclusion constraint did not hold in every target category; those breaches are retained in the results.
 
-These findings support claims about this original/GPT-2 benchmark and simulated category groups. They do not establish universal fraud detection or a verified true product rating.
+These findings hold for this original/GPT-2 benchmark and the simulated category groups. They don't show that we can detect fraud in general or recover a product's true rating.
 
 ## Evidence and local artifacts
 
@@ -72,7 +72,7 @@ Local/ignored: raw reviews, processed rows/manifests, embedding matrix and downl
 
 Run python -m unittest discover -s tests -v. The checks use synthetic fixtures; they need no review dataset or model download. They cover saved model parity, probability orientation, training-only vocabularies, cache checks, validation selection, CSV upload, missing ratings, grouping, empty retained results, annotation preservation, canonical recipe resume, run-ID validation, shared-category bootstrap, protocol-derived reports, and submission boundaries. GitHub's synthetic test workflow uses the lightweight requirements-test.txt.
 
-J01 human coding remains uncompleted: the private pack has 80 error cases and 20 successes, with blank independent-code columns. J02–J05 report, recording, and final Canvas submission remain separate deliverables. Do not claim manual agreement or independently verified honesty from automated outputs.
+J01 human coding remains uncompleted: the private pack has 80 error cases and 20 successes, with blank independent-code columns. J02 to J05 report, recording, and final Canvas submission remain separate deliverables. Automated outputs are no basis for claiming manual agreement or independently verified honesty.
 
 ## Timing interpretation
 

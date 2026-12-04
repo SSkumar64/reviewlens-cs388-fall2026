@@ -4,13 +4,13 @@ Planning date: November 27, 2026. All dates and milestones use America/Chicago t
 
 ## 1. Purpose and main track
 
-**Main track: Behavioral Evaluation and Robustness.**
+Main track: Behavioral Evaluation and Robustness.
 
 Study how generated-review detectors behave when the product category changes and when filtering affects negative versus positive ratings. Use a controlled manipulation experiment to connect detection errors to a downstream rating outcome.
 
-Primary question: **Do detectors trained on some product categories generalize to an unseen category, and can filtering reduce distortion while retaining original criticism?**
+Primary question: Do detectors trained on some product categories generalize to an unseen category, and can filtering reduce distortion while retaining original criticism?
 
-The benchmark supports source classification: original Amazon reviews versus GPT-2-generated reviews. It does not provide independently verified truthfulness for every original review. We will make claims at that level and describe broader fraud detection as future validation work.
+The benchmark supports source classification: original Amazon reviews versus GPT-2-generated reviews. It does not independently verify that every original review is truthful. We will keep our claims at that level and leave broader fraud detection to future validation work.
 
 ## 2. Testable hypotheses
 
@@ -18,7 +18,7 @@ The benchmark supports source classification: original Amazon reviews versus GPT
 |---|---|---|
 | H1 | Within-category results overestimate performance on unseen categories. | Compare source-control and target-category scores for the same trained model across ten folds. |
 | H2 | Frozen sentence embeddings transfer differently from lexical TF-IDF features. | Compare both on identical splits, label definitions, thresholds, and metrics. Either representation may win. |
-| H3 | Filtering errors differ between original low-star and high-star reviews. | Report OR exclusion rates separately for 1–2, 3, and 4–5 stars, with group counts. |
+| H3 | Filtering errors differ between original low-star and high-star reviews. | Report OR exclusion rates separately for 1-2, 3, and 4-5 stars, with group counts. |
 | H4 | Validation-selected thresholds can reduce rating distortion at a cost in coverage. | Compare unfiltered, model-filtered, random-removal, and oracle-reference averages under the same simulated attacks. |
 
 We will not rewrite hypotheses after seeing test results. Negative results are reportable.
@@ -32,7 +32,7 @@ We will not rewrite hypotheses after seeing test results. Negative results are r
 5. Analyze performance by category, rating group, review length, and threshold. Use sample sizes and uncertainty estimates.
 6. Simulate adding positive or negative generated reviews to category-matched original-review groups; evaluate average-rating recovery and review retention.
 7. Build a local CSV-based demonstration backed by a real trained model. Show generated-review scores, original/filtered averages, counts, a threshold control, and a CSV export.
-8. Produce the required 6–8-page report, reproducible code package, and 5–6-minute presentation.
+8. Produce the required 6 to 8 page report, reproducible code package, and 5 to 6 minute presentation.
 
 ## 4. Full capability roadmap
 
@@ -59,7 +59,7 @@ P0 is the grade-critical research scope. P1 follows once the required runs are h
 
 ## 5. Contribution and analysis
 
-The contribution is a controlled comparison connecting three outcomes: category transfer, preservation of original criticism, and rating distortion. A classifier plus one overall accuracy number would not answer the question.
+Our contribution is a controlled comparison that links category transfer, preservation of original criticism and rating distortion. A classifier with one overall accuracy number would not answer the question.
 
 Expected analysis includes a transfer matrix, per-rating OR exclusion rates, length effects, threshold-versus-retention curves, and simulation error plots. Independently code a fixed sample of failures, including false alarms and missed generated reviews. Summarize the frequency of each error type before choosing illustrative examples.
 
@@ -70,8 +70,8 @@ Expected analysis includes a transfer matrix, per-rating OR exclusion rates, len
 - Category-level simulated batches are not actual product histories; this file has no product IDs.
 - The original mean is an experimental reference, not a measure of objective product quality.
 - The model estimates a benchmark source label, not proof that a reviewer is lying.
-- Avoid replacing “OR” with “verified genuine” in figures or the interface.
-- An attractive demo supports the presentation; experiment quality and analysis drive the research report.
+- Don't replace "OR" with "verified genuine" in figures or the interface.
+- A good-looking demo helps the presentation, but the research report rests on the experiments and analysis.
 
 ## 7. Compute and fallback plan
 
@@ -88,7 +88,7 @@ If embedding preparation cannot be made reliable by November 29 noon, record the
 | Test-driven iteration | Select using source validation only; record all protocol changes and separate pilot from final runs. |
 | Rating imbalance | Include metadata control and report rating-group counts and separate outcomes. |
 | Filtering changes ratings even with no added attack | Include a zero-injection condition and matched random-removal control. |
-| Too much implementation | Freeze P0 first, time-box the demo, and keep December 2–4 for communication and verification. |
+| Too much implementation | Freeze P0 first, time-box the demo, and keep December 2 to 4 for communication and verification. |
 
 ## 9. Current verified preparation
 

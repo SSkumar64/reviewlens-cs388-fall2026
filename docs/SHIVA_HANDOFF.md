@@ -1,6 +1,6 @@
 # Shiva implementation handoff to Ashok
 
-Checkpoint: November 27, 2026. Branch: shiva/data-evaluation. Protocol v1.1. **No model has been trained and no benchmark model result is claimed.**
+Checkpoint: November 27, 2026. Branch: shiva/data-evaluation. Protocol v1.1. No model has been trained yet, so there are no benchmark results to report.
 
 ## Completed implementation and observed data facts
 
@@ -41,7 +41,7 @@ family_id and n_words extend the original planned row contract. The required ori
 
 Manifests are data/processed/manifests/iid.csv and loco__CATEGORY.csv. Their fields are protocol_version,dataset_sha256,fold_id,row_id,family_id,role. Train only on train, tune only on validation. For E2, source_control_test and target_test remain held out.
 
-The registered near-duplicate definition is word-trigram set Jaccard >=0.85 for at least ten word tokens, plus exact nonempty token sequences for shorter text. Connected components define families. Source rows belonging to a held-out target family are quarantined. None required quarantine in this particular data version. This lexical audit does not establish semantic/source-family independence.
+The registered near-duplicate definition is word-trigram set Jaccard >=0.85 for at least ten word tokens, plus exact nonempty token sequences for shorter text. Connected components define families. Source rows belonging to a held-out target family are quarantined. None required quarantine in this particular data version. Since the audit is lexical, it cannot show that families are independent in meaning or source.
 
 ## Prediction CSV Ashok must produce
 
@@ -59,7 +59,7 @@ protocol_version,run_id,model_id,fold_id,role,row_id,category,rating,y_true,scor
 - Reuse that threshold for source-control and target rows in the fold.
 - Do not put text into prediction CSVs.
 
-All score/model files remain in ignored outputs/. The evaluator checks identities, metadata, complete populations, manifest checksums, protocol version, and validation-selected thresholds. It rejects inconsistencies rather than publishing partial results.
+All score/model files remain in ignored outputs/. The evaluator checks identities, metadata, complete populations, manifest checksums, protocol version and validation-selected thresholds. If anything is inconsistent, it rejects the run and publishes no partial results.
 
 ## Run when actual predictions are ready
 

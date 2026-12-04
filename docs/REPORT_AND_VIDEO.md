@@ -14,7 +14,7 @@ Use the [official NeurIPS 2026 template](https://media.neurips.cc/Conferences/Ne
 | 2.0 | E1/E2/E3 findings, plots, subgroup/error analysis | Joint |
 | 1.0 | Discussion, limitations, conclusion | Joint |
 
-References follow content and do not count toward 6–8 pages. Adapt allocations to actual findings; do not write results before experiments.
+References follow content and do not count toward the 6 to 8 pages. Adjust the page allocations to what we actually find, and don't write results before running experiments.
 
 ## Planned visuals
 
@@ -29,22 +29,22 @@ Combine panels to fit. Captions define population, metric, threshold, support, a
 
 ## Writing limits and terminology
 
-Use original review, generated review, simulated review group, and reference average. Explain source-label versus honesty limits, old generator artifacts, missing product IDs, unknown encoder pretraining, and truncation. Text patterns are associations, not internal causal explanations. Discuss failed and successful methods.
+Use original review, generated review, simulated review group, and reference average. Explain source-label versus honesty limits, old generator artifacts, missing product IDs, unknown encoder pretraining, and truncation. Text patterns are associations and do not explain what happens inside a model. Discuss the methods that failed as well as the ones that worked.
 
 ## Video: target 5:30
 
 | Time | Content | Speaker |
 |---|---|---|
-| 0:00–0:40 | Motivation, question, track | Shiva |
-| 0:40–1:25 | Dataset and label meaning | Shiva |
-| 1:25–2:15 | Models/splits/thresholds | Ashok |
-| 2:15–3:20 | Transfer and rating-group results | Ashok |
-| 3:20–4:20 | Manipulation experiment | Shiva |
-| 4:20–4:55 | Working demo or reproducible output | Ashok |
-| 4:55–5:30 | Limitations/takeaway/future validation | Joint |
+| 0:00-0:40 | Motivation, question, track | Shiva |
+| 0:40-1:25 | Dataset and label meaning | Shiva |
+| 1:25-2:15 | Models/splits/thresholds | Ashok |
+| 2:15-3:20 | Transfer and rating-group results | Ashok |
+| 3:20-4:20 | Manipulation experiment | Shiva |
+| 4:20-4:55 | Working demo or reproducible output | Ashok |
+| 4:55-5:30 | Limitations/takeaway/future validation | Joint |
 
 Rehearse with a timer. Preserve methodology and limitations when cutting time. Both teammates should contribute substantively.
 
 ## Final verification
 
-Render/inspect every PDF page; verify page count, readable figures/references, video link placement/access, 5–6-minute duration, and ZIP contents. Dataset/video files are excluded from Canvas.
+Render/inspect every PDF page; verify page count, readable figures/references, video link placement/access, 5 to 6 minute duration, and ZIP contents. Leave dataset and video files out of the Canvas upload.

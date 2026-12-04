@@ -18,7 +18,7 @@ flowchart LR
   K --> L[Local searchable notes]
 ```
 
-MarkItDown extracts supporting documents. Parse review CSVs as structured tables; do not flatten training data into Markdown.
+MarkItDown extracts supporting documents. Parse review CSVs as structured tables and never flatten training data into Markdown.
 
 ## Current implementation boundary
 
@@ -30,7 +30,7 @@ Implemented: download/profiling/document conversion, family-aware data preparati
 | src/reviewlens/splits.py | Shiva | Split manifests and overlap checks |
 | src/reviewlens/metrics.py | Shiva | Classification and subgroup metrics |
 | src/reviewlens/simulation.py | Shiva | Paired batches, filtering, rating error |
-| src/reviewlens/models.py | Ashok | Common wrapper and M0–M3 |
+| src/reviewlens/models.py | Ashok | Common wrapper and M0-M3 |
 | src/reviewlens/embeddings.py | Ashok | Frozen encoder and cache |
 | src/reviewlens/train.py | Ashok | Fit/tune/predict CLI and run manifests |
 | src/reviewlens/demo.py | Ashok | CSV demonstration |
@@ -39,7 +39,7 @@ Implemented: download/profiling/document conversion, family-aware data preparati
 
 ## Row contract v1
 
-Processed fields: row_id (full SHA-256 of normalized text), text (original), category, rating (integer 1–5), label (OR/CG), y (0/1), raw_row_number, family_id, n_words.
+Processed fields: row_id (full SHA-256 of normalized text), text (original), category, rating (integer 1-5), label (OR/CG), y (0/1), raw_row_number, family_id, n_words.
 
 Shiva owns this interface. Changes require agreement. Preserve dropped-duplicate/conflict provenance. Processed rows stay in ignored data/processed/.
 
@@ -97,4 +97,4 @@ Agree on command names at the first integration checkpoint and then maintain the
 
 Validate malformed rows/conflicting labels; prove no row/family overlap or target training rows; verify score orientation and metrics on a hand-worked fixture; test threshold boundaries and retain-all fallback; verify zero attack, oracle recovery, attack direction, random removal, and all-filtered simulation cases; compare demo means/counts against the same fixture.
 
-Only add tests that protect substantive correctness.
+Add a test only if it protects something that affects correctness.
