@@ -1,14 +1,21 @@
 {
   "final": false,
   "pdf": "output/pdf/ReviewLens_Report_DRAFT.pdf",
-  "pdf_sha256": "f36da931706309cfcf05561ce5e5d932724be7b77fd463c8b74ae6a6992abf74",
+  "pdf_sha256": "6f3081cb059048709b6b0a58229656b4fbcedb477fd424c5b3fe742d2b260a04",
+  "authors": [
+    "Shiva Kumar Sriramulugari",
+    "Venkata Ashok Kumar Gorantla"
+  ],
+  "project_team": "FP-Team 149",
+  "shiva_ut_eid": "ss237949",
+  "ashok_ut_eid": "vg25344",
   "content_pages": 8,
   "reference_pages": 1,
   "sources_sha256": {
-    "report/main.tex": "d5ba48d3e5829afd5c269018d286d665bcd0fd6f5a3a549449938cfec409c472",
-    "report/metadata.tex": "63480ad6f77d22606927141b4027af88fa1adadd377c26a37cdfa4e3fbf837ea",
+    "report/main.tex": "a7a48414d9766f7991170449fab5e6c37a5e04e0df1cb43843d9ab35b38eacd3",
+    "report/metadata.tex": "ea22d1a181a7b47947953f6d7b640e8a03c9e83a97c08a11f09489fea150cc9e",
     "report/human_analysis.tex": "93930f80fe98ff94a3fb01a860e2e7ae9bb545ceb802845522e8a21294b5c6c5",
-    "report/references.bib": "1c097a65d11daad0ec2d1396a93fb5b1d0cf6bff1b30195268a830698ff23cec",
+    "report/references.bib": "7f16ce2a287fb0a59417419f241a4480d0da3fa4296980822b196adb37e14383",
     "report/neurips_2026.sty": "c3fc2894e83d2517ca18b66741d6c595986d97957dc08ec08bb2125a7ec4555a",
     "reports/figures/category_transfer.png": "4f1b810ca35a6ca4a17ff8b1946840a59b4d1d97e880c435746adc23b07dffa1",
     "reports/figures/rating_simulation.png": "cf614c9edb7eaf696fc1a13607dc4915fbe884f5ec3ae125ffd55a0af3cd94ef",

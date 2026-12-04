@@ -28,11 +28,34 @@ def validate_final(args):
         raise ValueError("Final build needs both author names, real video URL, and explicit unlisted/playback confirmation.")
     if args.video_duration_seconds is None or not 300<=args.video_duration_seconds<=360:
         raise ValueError("Final video duration must be between 300 and 360 seconds.")
+def validate_identity(first_page,author_names,project_team,shiva_eid,ashok_eid):
+    text=" ".join(first_page.split())
+    fields=[("author",name) for name in author_names]+[("project team",project_team),("Shiva UT EID",shiva_eid),("Ashok UT EID",ashok_eid)]
+    for label,value in fields:
+        expected=" ".join(value.split())
+        if not expected or expected not in text:
+            raise ValueError(f"Required {label} is missing from the PDF first page: {value}")
+
+def validate_acknowledgments(source,pdf_text):
+    heading=r"\section*{Acknowledgments}"
+    if heading not in source or r"\begin{ack}" in source:
+        raise ValueError("Use a visible unnumbered Acknowledgments section, not the ack environment.")
+    if not source.index(r"\section{Conclusion}")<source.index(heading)<source.index(r"\bibliography{"):
+        raise ValueError("Acknowledgments must follow Conclusion and precede References.")
+    conclusion=re.search(r"\bConclusion\b",pdf_text)
+    acknowledgments=re.search(r"\bAcknowledgments\b",pdf_text)
+    references=re.search(r"(?:^|\n)\s*References\b",pdf_text)
+    if not all([conclusion,acknowledgments,references]) or not conclusion.start()<acknowledgments.start()<references.start():
+        raise ValueError("The compiled PDF must show Acknowledgments between Conclusion and References.")
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--final",action="store_true")
     p.add_argument("--shiva-name",default="Shiva Kumar Sriramulugari")
     p.add_argument("--ashok-name",default="Venkata Ashok Kumar Gorantla");p.add_argument("--video-url")
+    p.add_argument("--team-name",default="FP-Team 149")
+    p.add_argument("--shiva-eid",default="ss237949")
+    p.add_argument("--ashok-eid",default="vg25344")
     p.add_argument("--video-duration-seconds",type=float)
     p.add_argument("--confirm-video-unlisted",action="store_true",help="Team confirms Unlisted, signed-out playback, and recorded duration.")
     args=p.parse_args()
@@ -45,6 +68,9 @@ def main():
     if url:video=r"Video: \href{"+url+"}{"+latex_text(url)+"}"
     metadata=(r"\newcommand{\ShivaName}{"+latex_text(args.shiva_name or "Shiva")+"}\n"+
         r"\newcommand{\AshokName}{"+latex_text(args.ashok_name or "Ashok")+"}\n"+
+        r"\newcommand{\ProjectTeam}{"+latex_text(args.team_name)+"}\n"+
+        r"\newcommand{\ShivaEID}{"+latex_text(args.shiva_eid)+"}\n"+
+        r"\newcommand{\AshokEID}{"+latex_text(args.ashok_eid)+"}\n"+
         r"\newcommand{\VideoLine}{"+video+"}\n")
     (report/"metadata.tex").write_text(metadata,encoding="utf-8",newline="\n")
     executable=shutil.which("tectonic")
@@ -59,7 +85,9 @@ def main():
     refs=[i+1 for i,page in enumerate(reader.pages) if re.match(r"^\s*References\b",page.extract_text())]
     if not 6<=content_pages<=8 or refs!=[content_pages+1]:
         raise ValueError(f"Course page rules failed: content={content_pages}, references={refs}.")
-    first=reader.pages[0].extract_text()
+    first=reader.pages[0].extract_text(extraction_mode="layout")
+    validate_identity(first,[args.shiva_name,args.ashok_name],args.team_name,args.shiva_eid,args.ashok_eid)
+    validate_acknowledgments((report/"main.tex").read_text(encoding="utf-8"),"\n".join(page.extract_text() for page in reader.pages))
     if args.final and ("Review draft" in first or "video link pending" in first):
         raise ValueError("Final PDF still contains a draft notice.")
     if url:
@@ -73,6 +101,7 @@ def main():
         "reports/figures/category_transfer.png","reports/figures/rating_simulation.png",
         "reports/results_summary.json","reports/error_analysis.json","reports/ai_assisted_coding.json"]
     receipt={"final":args.final,"pdf":destination.relative_to(ROOT).as_posix(),"pdf_sha256":sha(destination),
+        "authors":[args.shiva_name,args.ashok_name],"project_team":args.team_name,"shiva_ut_eid":args.shiva_eid,"ashok_ut_eid":args.ashok_eid,
         "content_pages":content_pages,"reference_pages":len(reader.pages)-content_pages,
         "sources_sha256":{x:sha(ROOT/x) for x in source_paths},"style_sha256":STYLE_SHA256,
         "video_url":url,"video_duration_seconds":args.video_duration_seconds,
