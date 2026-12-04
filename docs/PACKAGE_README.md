@@ -1,8 +1,8 @@
 # ReviewLens code
 
-ReviewLens evaluates original-versus-generated product-review classifiers, transfer to unseen product categories, and the effect of filtering on average ratings. Source labels do not establish fraud or honesty. The rating experiments use simulated category-matched groups, not real product histories.
+ReviewLens tests classifiers that separate original product reviews from generated ones. It measures how well they carry over to unseen product categories and what filtering does to average ratings. Source labels do not establish fraud or honesty. The rating experiments use simulated category-matched groups, not real product histories.
 
-Unzip the archive and open the `code` folder. The distribution contains application/source code, research tests, configuration, acquisition/analysis scripts, aggregate results and figures, and four invented demo reviews. Datasets, trained models, cached embeddings, private predictions, and private annotation text are not included.
+Unzip the archive and open the `code` folder. Inside are the application and source code, research tests, configuration, data acquisition and analysis scripts, aggregate results and figures, and four invented demo reviews. We left out datasets, trained models, cached embeddings, private predictions and private annotation text.
 
 ## Setup and tests
 
@@ -19,7 +19,7 @@ The tests use synthetic fixtures and do not need the review dataset or downloade
 
 ## Reproduce the experiments
 
-The complete CPU run additionally uses the pinned modeling dependencies. Install PyTorch using the command for the tested Windows/Linux CPU setup, then run:
+The full CPU run also needs the pinned modeling dependencies. Install PyTorch using the command for the tested Windows/Linux CPU setup, then run:
 
 ```powershell
 .venv\Scripts\python.exe -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
@@ -34,9 +34,9 @@ The complete CPU run additionally uses the pinned modeling dependencies. Install
 .venv\Scripts\python.exe -m reviewlens.results --run-id reproduction_cpu_v3 --case-pack outputs/analysis/reproduction_cpu_v3/human_error_coding.csv
 ```
 
-Use a new run ID after changing the code or configuration. The included aggregate results describe the original `reviewlens_v1_1_cpu` run; newly generated artifacts have their own run identifiers. The configuration retains the exact MiniLM model revision, tokenizer limit, seeds, selection grids and simulation settings. File/content hashes support reproducibility and integrity.
+Use a new run ID after changing the code or configuration. The included aggregate results describe the original `reviewlens_v1_1_cpu` run; newly generated artifacts have their own run identifiers. The configuration records the exact MiniLM model revision, tokenizer limit, seeds, selection grids and simulation settings. File and content hashes let you check reproducibility and integrity.
 
-A quick text-model run avoids MiniLM downloads: after dataset download/preparation, run `reviewlens.train --experiment iid --model tfidf_logreg --run-id quickstart_v2` with the same Python executable.
+For a quick run of the text model without downloading MiniLM, after dataset download/preparation, run `reviewlens.train --experiment iid --model tfidf_logreg --run-id quickstart_v2` with the same Python executable.
 
 ## Demo
 
@@ -46,12 +46,12 @@ After the full reproduction, open the three-tab application with:
 .venv\Scripts\python.exe -m streamlit run src/reviewlens/demo.py
 ```
 
-The local sample loads 100 original and 100 generated reviews from the reproduced test split. `examples/demo_reviews.csv` contains invented inputs. Scores estimate benchmark source, not verified deception. The application compares original and estimated filtered averages and handles missing ratings and empty retained groups.
+The built-in sample loads 100 original and 100 generated reviews from the reproduced test split. `examples/demo_reviews.csv` contains invented inputs. Scores estimate benchmark source, not verified deception. The app compares the original and estimated filtered averages, and handles missing ratings and cases where no reviews are retained.
 
 ## Analysis and optional conversion
 
-Dataset details are in [DATA_CARD.md](docs/DATA_CARD.md), the evaluation design in [EXPERIMENT_PROTOCOL.md](docs/EXPERIMENT_PROTOCOL.md), and observed results in [MEASURED_RESULTS.md](docs/MEASURED_RESULTS.md). The [error analysis](docs/ERROR_ANALYSIS.md) and `reports/ai_assisted_coding.json` describe exploratory AI-assisted labels; these are not independent human annotations. Row-level labels/review text remain private, so the exact annotation rerun requires its original private inputs. The supplied scripts retain the annotation method and aggregate-export checks.
+Dataset details are in [DATA_CARD.md](docs/DATA_CARD.md), the evaluation design in [EXPERIMENT_PROTOCOL.md](docs/EXPERIMENT_PROTOCOL.md), and observed results in [MEASURED_RESULTS.md](docs/MEASURED_RESULTS.md). The [error analysis](docs/ERROR_ANALYSIS.md) and `reports/ai_assisted_coding.json` describe exploratory AI-assisted labels; these are not independent human annotations. Row-level labels and review text are private, so you can only rerun the annotation exactly with the original private inputs. The scripts still contain the annotation method and the aggregate-export checks.
 
-`scripts/convert_materials.py` supports optional document conversion through Microsoft MarkItDown; install `requirements-tools.txt` as needed. This is separate from the research pipeline. Cloud, OCR, speech and other external conversion services require their own available tools or configured services.
+`scripts/convert_materials.py` supports optional document conversion through Microsoft MarkItDown; install `requirements-tools.txt` as needed. The research pipeline does not depend on it. Cloud, OCR, speech and other external conversion services need their own tools or configured services.
 
-The report PDF is supplied separately from this code distribution. Document-authoring tools and report source are not included here. Attribution is in `THIRD_PARTY_NOTICES.md`. Dependency links and exact model revisions identify the materials needed for reproduction.
+The report PDF is supplied separately from this code distribution. Document-authoring tools and report source are not included here. Attribution is in `THIRD_PARTY_NOTICES.md`. The dependency links and exact model revisions tell you what you need to reproduce the work.

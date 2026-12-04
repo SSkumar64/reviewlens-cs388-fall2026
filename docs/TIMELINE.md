@@ -1,6 +1,6 @@
 # Delivery timeline
 
-All dates are 2026, America/Chicago. Hard deadline: **Friday, December 4, 11:59 p.m.** Target upload: **8 p.m.**
+All dates are 2026, America/Chicago. Hard deadline: Friday, December 4, 11:59 p.m. Target upload: 8 p.m.
 
 | Date | Shiva: data/evaluation | Ashok: models/demo | Shared milestone |
 |---|---|---|---|
@@ -19,4 +19,4 @@ Spend 15 minutes daily on evidence, handoffs, and blockers. Merge small reviewed
 
 Correctness failures take priority over extensions. After December 1, repair/re-run affected experiments rather than adding a new core domain. After December 2, finish report/video first. Optional capabilities can remain documented future work.
 
-If MiniLM cannot run reliably by November 29 noon, preserve the baseline result set and use a predefined character-TF-IDF comparison while investigating. If the demo is unstable, present reproducible outputs and saved figures. Underperforming methods are analyzed honestly. A December 4 long-running job cannot be the only source of required findings.
+If MiniLM cannot run reliably by November 29 noon, preserve the baseline result set and use a predefined character-TF-IDF comparison while investigating. If the demo is unstable, present reproducible outputs and saved figures. We analyze the methods that underperform too. No required finding should depend only on a long job still running on December 4.

@@ -1,6 +1,6 @@
 # Sources and reading assignments
 
-Primary sources checked while preparing the plan. Read the full relevant sections before citing claims. This is a reading list, not a claim that the team has already completed a literature review.
+Primary sources checked while preparing the plan. Read the full relevant sections before citing claims. It is a reading list. The team has not necessarily finished a literature review.
 
 | Source | Role | Owner |
 |---|---|---|
@@ -24,7 +24,7 @@ The seven research papers above are candidates within the handout's suggested li
 - [Older example report 1](https://www.cs.utexas.edu/~gdurrett/courses/online-course/project-ex-1.pdf)
 - [Older example report 2](https://www.cs.utexas.edu/~gdurrett/courses/online-course/project-ex-2.pdf)
 
-Older reports illustrate structure and analysis, not the current format/page requirements.
+Use the older reports for structure and analysis only. Their format and page requirements are out of date.
 
 ## Evaluation implementation references
 

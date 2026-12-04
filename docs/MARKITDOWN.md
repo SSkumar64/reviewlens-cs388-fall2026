@@ -27,7 +27,7 @@ Convert course documents and research materials to searchable Markdown, preservi
 | Third-party plugins / OCR | Additional formats or image-text extraction | Separate opt-in installation and review; plugins disabled in the supplied wrapper. |
 | MCP integration | Optional agent-facing converter | Separate upstream component; not required by the local preparation workflow. |
 
-“All optional dependencies installed” is not “every external service configured” or “every format tested.” Track actual smoke checks in reports/preparation_status.json. No credentials are bundled, no cloud endpoint is silently enabled, and no service call is part of the core research plan.
+Installing all the optional dependencies does not configure every external service or test every format. Track the smoke checks we actually ran in reports/preparation_status.json. We bundle no credentials and enable no cloud endpoint behind your back, and the core research plan makes no service calls.
 
 ## Usage
 
@@ -42,7 +42,7 @@ The installed upstream CLI can also be used for configured capabilities. Before 
 
 ## Acceptance criteria for additional formats
 
-Ashok owns X07: choose a small representative fixture per needed format; convert it; verify expected text/tables/fields; record exact package/tool versions and limitations. Do not promise OCR for a scanned PDF merely because text-PDF conversion succeeded. Keep full extracted source documents local.
+Ashok owns X07: choose a small representative fixture per needed format; convert it; verify expected text/tables/fields; record exact package/tool versions and limitations. A successful conversion of a text PDF does not mean OCR will work on a scanned one. Keep full extracted source documents local.
 
 ## Distinction from the final deliverables
 
@@ -54,4 +54,4 @@ The provided PDF converts successfully, but some words lose spaces in extracted 
 
 ## Verified dependency combination
 
-DOCX conversion initially failed because XML namespaces were lost during preprocessing with the initial dependency set. The locally passing combination pins lxml 6.0.2 and BeautifulSoup 4.13.5 alongside MarkItDown 0.1.9. The final verification passed PDF, CSV, DOCX, HTML, JSON, PPTX, TXT, XLSX, XML, and ZIP checks. Additional formats and service-backed capabilities remain separately listed as untested in the preparation status. These are small-fixture smoke checks, not comprehensive format-fidelity tests.
+DOCX conversion initially failed because XML namespaces were lost during preprocessing with the initial dependency set. The locally passing combination pins lxml 6.0.2 and BeautifulSoup 4.13.5 alongside MarkItDown 0.1.9. The final verification passed PDF, CSV, DOCX, HTML, JSON, PPTX, TXT, XLSX, XML, and ZIP checks. Additional formats and service-backed capabilities remain separately listed as untested in the preparation status. These are smoke checks on small fixtures. They don't test format fidelity thoroughly.

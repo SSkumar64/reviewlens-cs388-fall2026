@@ -20,6 +20,6 @@ Do not commit downloaded reviews, course PDFs, credentials, model caches, row-le
 
 ## Access
 
-This repository is public as requested, so your friend can read/clone it. The owner can add their GitHub account through Settings → Collaborators for write access. No invitations are sent automatically.
+This repository is public as requested, so your friend can read and clone it. The owner can add their GitHub account through Settings > Collaborators for write access. No invitations are sent automatically.
 
 Canvas still requires a PDF/code ZIP; the GitHub URL alone is not the submission.
