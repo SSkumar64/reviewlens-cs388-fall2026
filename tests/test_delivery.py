@@ -128,4 +128,66 @@ class DeliveryTests(unittest.TestCase):
                 self.assertNotIn("HOSTING EXCEPTION",note);self.assertNotIn("still requires",note)
                 self.assertEqual(archive.read("ReviewLens_Report.pdf"),pdf.read_bytes())
 
+    def test_clean_distribution_excludes_workflow_and_uses_standalone_readme(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            keep=["src/reviewlens/a.py","tests/test_models.py","scripts/download_dataset.py","configs/models.json",
+                  "reports/results_summary.json","reports/figures/a.png","docs/DATA_CARD.md","examples/demo_reviews.csv",
+                  ".streamlit/config.toml","pyproject.toml","requirements-test.txt","data/README.md"]
+            omit=["README.md","PLAN.md","AGENTS.md","CLAUDE.md",".claude/settings.json",".github/workflows/ci.yml",
+                  "tests/test_delivery.py","scripts/create_submission.py","scripts/build_report.py","report/main.tex",
+                  "src/__pycache__/a.py","data/raw/private.csv","models/trained.joblib","reports/report_build.json","docs/SUBMISSION.md"]
+            for name in [*keep,*omit,"docs/PACKAGE_README.md"]:
+                p=root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text("standalone" if name=="docs/PACKAGE_README.md" else name)
+            entries=package.clean_entries(root)
+            self.assertEqual(set(entries),{"code/"+p for p in keep}|{"code/README.md"})
+            self.assertEqual(entries["code/README.md"],b"standalone")
+
+    def test_project_reference_scan_preserves_dependency_pins(self):
+        entries={"dependency.json":b'{"revision":"1110a243fdf4706b3f48f1d95db1a4f5529b4d41"}',
+                 "dependency.md":b'https://github.com/microsoft/markitdown',
+                 "own.md":b'https://github.com/SSkumar64/reviewlens-cs388-fall2026',
+                 "history.txt":b'commit abcdef0',"metadata.json":b'{"base_git_commit":"abc"}'}
+        self.assertEqual(package.project_reference_hits(entries,["abcdef0"]),["history.txt","metadata.json","own.md"])
+        with tempfile.TemporaryDirectory() as temp:
+            import zipfile
+            p=Path(temp)/"code.zip";package.write_archive(p,{"code/a.py":b'pass\n'},"final")
+            with zipfile.ZipFile(p) as z:
+                manifest=json.loads(z.read("PACKAGE_MANIFEST.json"))
+                self.assertNotIn("base_git_commit",manifest);self.assertNotIn("git_note",manifest)
+                self.assertEqual(manifest["files"]["code/a.py"]["sha256"],package.sha_bytes(b'pass\n'))
+
+    def test_supplied_pdf_is_inspected_without_claiming_a_source_build(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        pages=[SimpleNamespace(extract_text=lambda:"Paper text") for _ in range(9)]+[SimpleNamespace(extract_text=lambda:"References\nSources")]
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);pdf=root/"output/pdf/supplied.pdf";pdf.parent.mkdir(parents=True);pdf.write_bytes(b"synthetic PDF")
+            with patch.dict("sys.modules",{"pypdf":SimpleNamespace(PdfReader=lambda _:SimpleNamespace(pages=pages))}),patch.object(package,"project_revisions",return_value=[]):
+                result,record=package.inspect_supplied_pdf(root,Path("output/pdf/supplied.pdf"))
+            self.assertEqual(result,pdf.resolve());self.assertEqual(record["content_pages"],9)
+            self.assertEqual(record["reference_pages"],1);self.assertFalse(record["content_page_limit_met"])
+            self.assertFalse(record["source_build_verified"])
+            with self.assertRaises(ValueError):package.inspect_supplied_pdf(root,Path("../outside.pdf"))
+
+    def test_clean_full_and_code_archives_have_identical_code(self):
+        import zipfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            for name in ["docs/PACKAGE_README.md","src/reviewlens/a.py","PLAN.md"]:
+                p=root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text("standalone")
+            pdf=root/"output/pdf/supplied.pdf";pdf.parent.mkdir(parents=True);pdf.write_bytes(b"supplied")
+            record={"origin":"supplied_pdf","total_pages":10,"content_pages":9,"reference_pages":1,"source_build_verified":False}
+            (root/"reports").mkdir()
+            with patch.object(package,"ROOT",root),patch.object(package,"inspect_supplied_pdf",return_value=(pdf,record)),patch.object(package,"project_revisions",return_value=[]),patch("sys.argv",["create_submission.py","--final","--clean-code","--supplied-report","output/pdf/supplied.pdf"]):
+                package.main()
+            with zipfile.ZipFile(root/"output/submission/ReviewLens_Submission.zip") as full,zipfile.ZipFile(root/"output/submission/ReviewLens_Code.zip") as code:
+                a={n:full.read(n) for n in full.namelist() if n.startswith("code/")}
+                b={n:code.read(n) for n in code.namelist() if n.startswith("code/")}
+                self.assertEqual(a,b);self.assertNotIn("code/PLAN.md",a)
+                self.assertEqual(full.read("ReviewLens_Report.pdf"),b"supplied")
+                self.assertNotIn("ReviewLens_Report.pdf",code.namelist())
+                self.assertEqual(json.loads(full.read("PACKAGE_MANIFEST.json"))["report_artifact"],record)
+
 if __name__=="__main__":unittest.main()

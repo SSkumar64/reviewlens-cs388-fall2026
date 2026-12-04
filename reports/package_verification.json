@@ -1,8 +1,17 @@
 {
   "path": "output/submission/ReviewLens_Submission.zip",
-  "sha256": "fff4ed074874e9aece10988676e369453d0713e311bf31871cb24165d229598d",
-  "bytes": 1696516,
-  "files": 219,
+  "sha256": "0a9eb15626f61a90140355b656d56a5e952d8326cb56aea7a2af3cfdaafe3724",
+  "bytes": 915744,
+  "files": 69,
   "status": "final",
-  "zip_crc_and_contents_verified": true
+  "zip_crc_and_contents_verified": true,
+  "code_archive": {
+    "path": "output/submission/ReviewLens_Code.zip",
+    "sha256": "a5a78d4e97bf341339b127dd635cd5edb62d6c483073d58b427f8dcf506af92a",
+    "bytes": 520591,
+    "files": 68,
+    "status": "final",
+    "zip_crc_and_contents_verified": true
+  },
+  "clean_code": true
 }
