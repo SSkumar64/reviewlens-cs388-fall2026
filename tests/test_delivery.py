@@ -23,6 +23,22 @@ class DeliveryTests(unittest.TestCase):
     def test_literal_author_text(self):
         self.assertEqual(build.latex_text("A&B_50%"),r"A\&B\_50\%")
         self.assertNotIn("\n",build.latex_text("Name\nSurname"))
+    def test_pdf_identity_requires_names_team_and_eid(self):
+        names=["Shiva Kumar Sriramulugari","Venkata Ashok Kumar Gorantla"]
+        first="Shiva Kumar\nSriramulugari\nVenkata Ashok Kumar Gorantla\nFP-Team 149\nss237949\nvg25344"
+        build.validate_identity(first,names,"FP-Team 149","ss237949","vg25344")
+        for changed in [first.replace("Gorantla","Another"),first.replace("149","150"),first.replace("ss237949","ss000000"),first.replace("vg25344","vg00000")]:
+            with self.subTest(changed=changed),self.assertRaises(ValueError):
+                build.validate_identity(changed,names,"FP-Team 149","ss237949","vg25344")
+    def test_acknowledgments_must_be_visible_and_correctly_placed(self):
+        source=r"\section{Conclusion} Findings. \section*{Acknowledgments} AI tools. \bibliography{references}"
+        pdf="7 Conclusion\nFindings.\nAcknowledgments\nAI tools.\nReferences\nCitations."
+        build.validate_acknowledgments(source,pdf)
+        for changed in [pdf.replace("Acknowledgments\nAI tools.\n",""),"Acknowledgments\n7 Conclusion\nReferences","7 Conclusion\nReferences\nAcknowledgments"]:
+            with self.subTest(changed=changed),self.assertRaises(ValueError):
+                build.validate_acknowledgments(source,changed)
+        with self.assertRaises(ValueError):
+            build.validate_acknowledgments(source.replace(r"\section*{Acknowledgments}",r"\begin{ack}"),pdf)
     def test_package_omits_downloads_and_private_text(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)

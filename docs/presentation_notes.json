@@ -1,127 +1,126 @@
 {
   "title": "ReviewLens",
   "page_id": "page_625c56155c44819192bc032d73eebccb",
-  "target_seconds": 335,
+  "target_seconds": 330,
   "slides": [
     {
       "n": 1,
       "start": "0:00",
       "end": "0:30",
-      "title": "ReviewLens: The problem",
-      "script": "This presentation introduces ReviewLens. Generated product reviews can shift an average star rating. A detector can help, but it can also discard original customer feedback, especially when the product category changes. High accuracy alone misses that tradeoff. Our Behavioral Evaluation and Robustness project asks how well review filtering transfers, what it removes, and whether the remaining ratings better recover an original reference.",
+      "title": "ReviewLens",
+      "script": "Hi, this is ReviewLens, our CS 388 final project. It fits the Behavioral Evaluation and Robustness track: we test how a review filter behaves when the conditions change, and in particular what happens when it meets a product category it has never seen. The question we care about is simple. Can we filter out machine-written reviews without throwing away the real ones?",
       "sources": [
-        "report/main.tex",
-        "docs/COURSE_REQUIREMENTS.md"
+        "reports/results_summary.json",
+        "reports/error_analysis.json",
+        "src/reviewlens/demo.py"
       ]
     },
     {
       "n": 2,
       "start": "0:30",
-      "end": "1:00",
-      "title": "Our solution: ReviewLens",
-      "script": "ReviewLens combines trained review classifiers with an inspection app. It assigns each review a generated-source score, applies a threshold chosen using source validation, and compares the original and estimated filtered averages with retained counts. We evaluate lexical and frozen semantic models against simple controls. The app exposes scoring, rating impact, and saved results. Scores describe the benchmark source label and do not certify honesty.",
+      "end": "1:05",
+      "title": "Why review filtering is tricky",
+      "script": "Here is the problem. Machine-written reviews can push an average rating up or down. Add a batch of fake five-star reviews and a product looks better than it is. Add a batch of one-star reviews and it looks worse. A detector can remove them, but a detector also makes mistakes, and those mistakes land on real customers. Accuracy alone hides that. So we ask two things: how much does filtering help the rating, and what does it cost?",
       "sources": [
-        "src/reviewlens/demo.py",
-        "report/main.tex"
+        "reports/results_summary.json",
+        "reports/error_analysis.json",
+        "src/reviewlens/demo.py"
       ]
     },
     {
       "n": 3,
-      "start": "1:00",
-      "end": "1:35",
-      "title": "Key findings",
-      "script": "Our strongest model is the lexical TF-IDF classifier. It reaches generated-class F1 of point nine four three on the ordinary split and point nine one zero across held-out categories. Frozen MiniLM reaches point eight zero seven and point seven six six. The paired difference favors TF-IDF by about fourteen F1 points. Filtering also improves simulated rating recovery, although it can exclude original feedback. I will show the evaluation behind these findings next.",
+      "start": "1:05",
+      "end": "1:40",
+      "title": "What ReviewLens does",
+      "script": "ReviewLens does three things. It scores every review for how much it looks like machine-written text. It flags the reviews above a cutoff, and we choose that cutoff on validation data so the test reviews stay untouched. Then it shows the average rating before and after filtering, along with how many reviews were kept. One caution: a high score only says a review resembles the generated text in our benchmark. It does not prove anyone cheated.",
       "sources": [
         "reports/results_summary.json",
-        "reports/macro_category_comparison.json"
+        "reports/error_analysis.json",
+        "src/reviewlens/demo.py"
       ]
     },
     {
       "n": 4,
-      "start": "1:35",
-      "end": "2:10",
-      "title": "Benchmark and evaluation",
-      "script": "We use the official Salminen benchmark: forty thousand four hundred five deduplicated reviews across ten product categories. OR means original source text and CG means GPT-2-generated text. Neither label independently verifies honesty. We keep detected near-duplicate families together. Alongside an ordinary split, ten folds each hold out one category. Only the other nine categories supply training and validation. Across four models and eleven manifests, we complete forty-four runs.",
+      "start": "1:40",
+      "end": "2:15",
+      "title": "How we tested it",
+      "script": "We used a public benchmark of forty thousand four hundred and five reviews across ten product categories. About half are original Amazon reviews and half were written by GPT-2. We compared four models, from a simple length-and-rating baseline up to sentence embeddings. The hard test is to train on nine categories and test on the tenth, one the model has never seen, and then repeat that for all ten. That tells us whether a filter still works in a new setting.",
       "sources": [
-        "reports/data_preparation.json",
         "reports/results_summary.json",
-        "docs/DATA_CARD.md"
+        "reports/error_analysis.json",
+        "src/reviewlens/demo.py"
       ]
     },
     {
       "n": 5,
-      "start": "2:10",
-      "end": "2:40",
-      "title": "Models and controls",
-      "script": "The majority predictor gives a minimal control. A metadata classifier uses review length and star rating. TF-IDF uses word unigrams and bigrams with a logistic head. The semantic classifier freezes a pinned MiniLM encoder and fits a logistic head to its sentence embeddings. Source validation chooses regularization from point one, one, and ten. The comparison concerns these specific pipelines, rather than every transformer detector.",
+      "start": "2:15",
+      "end": "2:55",
+      "title": "A simple text model works best",
+      "script": "Here are the results. The scores on the chart measure how well each model finds generated reviews, where one would be perfect. The word-pattern model, TF-IDF, does best. It scores about point nine four on the regular test and point nine one on categories it never saw. The sentence-embedding model is clearly behind, by roughly fourteen points on unseen categories, and the length-and-rating baseline trails further. So a simple model wins here, and it holds up in new categories.",
       "sources": [
-        "configs/models.json",
-        "report/main.tex"
+        "reports/results_summary.json",
+        "reports/error_analysis.json",
+        "src/reviewlens/demo.py"
       ]
     },
     {
       "n": 6,
-      "start": "2:40",
-      "end": "3:10",
-      "title": "Preserving original reviews",
-      "script": "Our source-validation threshold maximizes generated-review removal while excluding at most five percent of original reviews. On targets, TF-IDF excludes one point eight six percent of low-star originals and four percent of high-star originals. Original criticism is therefore preserved more often in this corpus. However, five model-category combinations exceed the source constraint after transfer. We report those violations without retuning on target labels.",
+      "start": "2:55",
+      "end": "3:40",
+      "title": "Filtering pulls the rating back",
+      "script": "Now the rating. We simulated product pages by mixing fifty original reviews with fifty generated ones, then compared the average rating with and without the filter. With fake five-star reviews added, the error in the average drops from about point two five stars to about point zero seven. With fake one-star reviews, it drops from about one point four to about point three. But it has a cost. Roughly two to four percent of original reviews get flagged as well, and in five held-out cases that went past the five percent limit we aimed for.",
       "sources": [
         "reports/results_summary.json",
-        "docs/MEASURED_RESULTS.md"
+        "reports/error_analysis.json",
+        "src/reviewlens/demo.py"
       ]
     },
     {
       "n": 7,
-      "start": "3:10",
-      "end": "3:50",
-      "title": "Simulated rating recovery",
-      "script": "Because product IDs are absent, we simulate category groups. Each batch samples fifty original reference reviews, then adds generated reviews from the same category. All methods receive identical batches. With fifty added reviews, TF-IDF lowers positive-injection star error from point two five five to point zero six six. Under negative injection it lowers error from one point three eight five to point three three six. Matched random removal does not produce that gain. Filtering also shifts clean original averages slightly, so recovery has a cost.",
+      "start": "3:40",
+      "end": "4:15",
+      "title": "Where it goes wrong",
+      "script": "When does the best model get it wrong? Mostly on short reviews. Under thirty words, it is wrong about fifteen percent of the time. At a hundred words or more, that falls below three percent. This is a pattern we observed across all the held-out predictions, so we describe it but don't claim to know why. A short review simply gives the model less to go on, and that matters for anyone using a filter like this.",
       "sources": [
         "reports/results_summary.json",
-        "docs/MEASURED_RESULTS.md"
+        "reports/error_analysis.json",
+        "src/reviewlens/demo.py"
       ]
     },
     {
       "n": 8,
-      "start": "3:50",
-      "end": "4:20",
-      "title": "Exploratory error analysis",
-      "script": "Across all held-category predictions, reviews below thirty word tokens have the highest error rates. TF-IDF makes about fifteen percent errors there, compared with under three percent on texts of a hundred words or more. Separately, local AI coded forty fixed errors, tagging twenty short texts and four source or input truncations. These tags are exploratory and AI-assisted. We report no independent human agreement or causal explanation.",
+      "start": "4:15",
+      "end": "4:55",
+      "title": "The ReviewLens app",
+      "script": "We also built a small app so the filter can be tried on any set of reviews. This is a screenshot of it. On the first tab you upload or paste reviews, and each one gets a score and a flagged or kept label. The second tab, the one on screen, shows the average rating before and after filtering, along with how many reviews were kept. The third tab holds our saved results. This run uses a built-in sample of 200 benchmark reviews. It's a research prototype, so it shows what the filter does to a rating, not who is honest.",
       "sources": [
+        "reports/results_summary.json",
         "reports/error_analysis.json",
-        "reports/ai_assisted_coding.json"
+        "src/reviewlens/demo.py"
       ]
     },
     {
       "n": 9,
-      "start": "4:20",
-      "end": "5:05",
-      "title": "Local demonstration",
-      "script": "The app has three tabs. In Score reviews, I upload our synthetic CSV and use the trained TF-IDF model. Rating impact shows the original and estimated filtered averages, with retained and flagged counts. Results displays the saved benchmark metrics. The sample button can load two hundred local benchmark reviews. We can inspect term evidence, adjust the threshold, and export scored rows. An empty retained set has no filtered average. These synthetic examples demonstrate the interface and have no fraud ground truth.",
+      "start": "4:55",
+      "end": "5:30",
+      "title": "What to take away",
+      "script": "To wrap up. A simple text model finds generated reviews well, even in categories it never saw. Filtering cut the simulated rating error by about three quarters, but it also removes some real reviews, so the cost is real. And our labels mark original versus GPT-2 text, not fraud. The next tests are newer generators, other platforms, and real product histories. Thanks for watching.",
       "sources": [
-        "src/reviewlens/demo.py",
-        "examples/demo_reviews.csv"
-      ],
-      "action": "Pre-open the app and examples/demo_reviews.csv. Analyze in Score reviews, show averages/counts in Rating impact, then show Results. Briefly show retain-all or export if time permits. Return to slide 10."
-    },
-    {
-      "n": 10,
-      "start": "5:05",
-      "end": "5:35",
-      "title": "Conclusions and next steps",
-      "script": "ReviewLens makes the benefits and costs of filtering inspectable. A lexical baseline performs strongly, but category transfer can break a source exclusion constraint. Filtering improves simulated recovery while sometimes removing original feedback. The next tests need newer generators, independent platforms, and real product histories. Our supported claim is generated-source detection on this benchmark. Review honesty and true product quality remain beyond these data. Thank you.",
-      "sources": [
-        "report/main.tex",
-        "docs/MEASURED_RESULTS.md"
+        "reports/results_summary.json",
+        "reports/error_analysis.json",
+        "src/reviewlens/demo.py"
       ]
     }
   ],
   "page_id_status": "Original saved deck is read-only in current connection; current recording deliverable is the local PowerPoint copy.",
   "recording_deck": "docs/presentation/ReviewLens_Recording_Deck.pptx",
   "opening_order": [
+    "Project question",
     "Problem",
     "ReviewLens solution",
-    "Key findings"
+    "Evaluation",
+    "Findings"
   ],
-  "presenter_count": 1
+  "presenter_count": 1,
+  "latest_deck_source": "Ashok PR #17, commit 8883ff493fbf8f395032fc1565b239a5108d9c45; workbook literal roundoff repaired without slide/content changes."
 }
