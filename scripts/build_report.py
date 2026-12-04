@@ -22,24 +22,18 @@ def youtube_url(value):
     if not re.fullmatch(r"[A-Za-z0-9_-]{11}",video_id):
         raise ValueError("YouTube video ID must have eleven valid characters.")
     return "https://www.youtube.com/watch?v="+video_id
-def recording_url(value,*,final=False,allow_google_vids_final=False):
+def recording_url(value,*,final=False):
     value=value.strip()
-    # Final Google Vids files require an explicit exception, recorded in the
-    # receipt and ZIP. This does not satisfy the handout's YouTube requirement.
-    if (not final or allow_google_vids_final) and re.fullmatch(r"https://docs\.google\.com/videos/(?:u/\d+/)?d/[A-Za-z0-9_-]+/(?:play|edit)(?:\?usp=[A-Za-z0-9_-]+)?",value):
+    # Google Vids is the final delivery host specified by the user.
+    if re.fullmatch(r"https://docs\.google\.com/videos/(?:u/\d+/)?d/[A-Za-z0-9_-]+/(?:play|edit)(?:\?usp=[A-Za-z0-9_-]+)?",value):
         return value
     return youtube_url(value)
 def validate_final(args):
-    google_exception=getattr(args,"allow_google_vids_final",False)
-    if google_exception and not args.final:
-        raise ValueError("The Google Vids final-file exception requires --final.")
     if not args.final:return
     if not (args.shiva_name and args.ashok_name and args.video_url):
         raise ValueError("Final files need both author names and the supplied video URL.")
-    if google_exception:
-        url=recording_url(args.video_url,final=True,allow_google_vids_final=True)
-        if urlsplit(url).hostname!="docs.google.com":
-            raise ValueError("This exception applies only to a Google Vids recording.")
+    url=recording_url(args.video_url,final=True)
+    if urlsplit(url).hostname=="docs.google.com":
         if args.confirm_video_unlisted:
             raise ValueError("A Google Vids recording cannot be confirmed as an unlisted YouTube video.")
         if not getattr(args,"confirm_video_playback",False):
@@ -74,7 +68,7 @@ def validate_acknowledgments(source,pdf_text):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--final",action="store_true")
-    p.add_argument("--allow-google-vids-final",action="store_true",help="Finalize files with a supplied Google Vids link, confirmed duration/playback, and a recorded exception to the YouTube requirement.")
+    p.add_argument("--allow-google-vids-final",action="store_true",help=argparse.SUPPRESS)  # Legacy no-op; Google Vids is supported directly.
     p.add_argument("--shiva-name",default="Shiva Kumar Sriramulugari")
     p.add_argument("--ashok-name",default="Venkata Ashok Kumar Gorantla");p.add_argument("--video-url")
     p.add_argument("--team-name",default="FP-Team 149")
@@ -85,7 +79,7 @@ def main():
     p.add_argument("--confirm-video-playback",action="store_true",help="Team reports that the supplied recording plays without signing in; does not assert YouTube hosting or duration.")
     args=p.parse_args()
     validate_final(args)
-    url=recording_url(args.video_url,final=args.final,allow_google_vids_final=args.allow_google_vids_final) if args.video_url else None
+    url=recording_url(args.video_url,final=args.final) if args.video_url else None
     google_vids=bool(url and urlsplit(url).hostname=="docs.google.com")
     report=ROOT/"report";build=report/"build";build.mkdir(parents=True,exist_ok=True)
     if sha(report/"neurips_2026.sty")!=STYLE_SHA256:
@@ -93,7 +87,6 @@ def main():
     video=r"\textbf{Review draft: video link pending team recording and upload.}"
     if url:
         video=r"Video: \href{"+url+"}{Watch the presentation"+(" (Google Vids)" if google_vids else "")+"}"
-        if google_vids and not args.final:video+=r"\\\textit{Review copy: unlisted YouTube link pending.}"
     metadata=(r"\newcommand{\ShivaName}{"+latex_text(args.shiva_name or "Shiva")+"}\n"+
         r"\newcommand{\AshokName}{"+latex_text(args.ashok_name or "Ashok")+"}\n"+
         r"\newcommand{\ProjectTeam}{"+latex_text(args.team_name)+"}\n"+
@@ -135,8 +128,9 @@ def main():
         "video_url":url,"video_duration_seconds":args.video_duration_seconds,
         "team_confirmed_unlisted_and_playback":args.confirm_video_unlisted,
         "team_confirmed_playback":args.confirm_video_playback or args.confirm_video_unlisted,
-        "google_vids_final_exception":args.allow_google_vids_final,
-        "course_video_requirements_confirmed":bool(args.final and not google_vids and args.confirm_video_unlisted and args.video_duration_seconds is not None),
+        "video_platform":"google_vids" if google_vids else "youtube" if url else None,
+        "video_delivery_basis":"User specified Google Vids as the final host; no YouTube upload required." if google_vids else "YouTube hosting selected." if url else "No recording URL provided.",
+        "video_details_team_confirmed":bool(args.final and (args.confirm_video_playback if google_vids else args.confirm_video_unlisted) and args.video_duration_seconds is not None),
         "video_verification":"User-supplied assertions only; builder does not remotely verify visibility, content, or duration.",
         "visual_review":"Re-render and inspect the current PDF after changes; compilation is not visual proof."}
     (ROOT/"reports/report_build.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8",newline="\n")
